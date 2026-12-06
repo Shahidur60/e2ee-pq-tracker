@@ -237,6 +237,8 @@ def doc_scan(target: dict) -> dict:
             bytes=len(data),
             chars=len(norm),
             text_sha256=hashlib.sha256(norm.encode()).hexdigest(),
+            # PDFs: hash the file itself, since extracted text varies across pypdf versions
+            content_sha256=hashlib.sha256(data if res["format"] == "pdf" else norm.encode()).hexdigest(),
             keywords={k: len(re.findall(p, norm, re.I)) for k, p in CONFIG["doc_keywords"].items()},
         )
     except Exception as e:  # noqa: BLE001
@@ -293,7 +295,7 @@ def diff(prev: dict, cur: dict) -> list[dict]:
             parts = ", ".join(f"{k} {o['keywords'].get(k, 0)}->{r['keywords'].get(k, 0)}" for k in moved)
             lvl = "important" if any(o["keywords"].get(k, 0) == 0 for k in moved) else "notable"
             add("docs", r["title"], r.get("app"), f"Post-quantum wording changed: {parts}", lvl)
-        elif o.get("text_sha256") != r.get("text_sha256"):
+        elif o.get("content_sha256") and r.get("content_sha256") and o["content_sha256"] != r["content_sha256"]:
             add("docs", r["title"], r.get("app"), "Document text changed (no change in post-quantum wording)")
     return out
 

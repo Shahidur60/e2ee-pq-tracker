@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-06T19:03:43+00:00",
+ "generated_at": "2026-12-06T19:05:35+00:00",
  "openssl": "OpenSSL 3.5.10 1 Dec 2026 (Library: OpenSSL 3.5.10 1 Dec 2026)",
  "tls": [
   {
@@ -670,8 +670,9 @@
    "format": "pdf",
    "ok": true,
    "bytes": 1482217,
-   "chars": 76499,
-   "text_sha256": "e2a36f3afd6678b02a90478e105f24ad1318e6012b6320369e08887c961bebb3",
+   "chars": 76838,
+   "text_sha256": "03a1d1a57ae377740f46dc8d68a4da17494f8d2004943dc3baed3e9b4b717b65",
+   "content_sha256": "d4f7e87d2043246d4d4c9f20493114f335f5e68bda033ff30f5917da9af13546",
    "keywords": {
     "post-quantum": 0,
     "quantum": 0,
@@ -696,6 +697,7 @@
    "bytes": 69290,
    "chars": 38311,
    "text_sha256": "8516bbf4253c00411274cd0b213fc15bc9bde77280d81c618293b3644e0cd88a",
+   "content_sha256": "8516bbf4253c00411274cd0b213fc15bc9bde77280d81c618293b3644e0cd88a",
    "keywords": {
     "post-quantum": 33,
     "quantum": 50,
@@ -720,6 +722,7 @@
    "bytes": 99931,
    "chars": 62110,
    "text_sha256": "8c74d07fe10f062e61feb6f28fb4cb392f61b7f45bc5aa9bd3551b9539496680",
+   "content_sha256": "8c74d07fe10f062e61feb6f28fb4cb392f61b7f45bc5aa9bd3551b9539496680",
    "keywords": {
     "post-quantum": 34,
     "quantum": 38,
@@ -746,6 +749,7 @@
    "bytes": 3029387,
    "chars": 685374,
    "text_sha256": "b6bd9f67f5826539516ebdf9b6fa55f9524d19fc1992d406561745ce6aa69dbd",
+   "content_sha256": "b52f68820c1ea891c34bba5b9f54ded6f1160fc72561d75fdf5c230c64f83e67",
    "keywords": {
     "post-quantum": 3,
     "quantum": 32,
@@ -770,8 +774,9 @@
    "format": "pdf",
    "ok": true,
    "bytes": 312895,
-   "chars": 30003,
-   "text_sha256": "6a110163f2ba0a4b296014d022c2a765718e109b07a8c44c50c7cf6de1218c8d",
+   "chars": 30161,
+   "text_sha256": "2d6f51211870578c1ddcc8bc469f3d92c17b88159e4a8cceda7edeaca32f64a0",
+   "content_sha256": "0bf13bb5d443438ce985894c557373a66ea259ea876ebc67078f006e9a6bfbc2",
    "keywords": {
     "post-quantum": 0,
     "quantum": 0,
@@ -796,8 +801,9 @@
    "format": "pdf",
    "ok": true,
    "bytes": 553448,
-   "chars": 15603,
-   "text_sha256": "8c39f3de3cac06b0799052bfed3d5e74a1159c5db46c787782bef0be401a72a3",
+   "chars": 15632,
+   "text_sha256": "c4eb6d8f7348e1e6bc8df846e21b335eac3c7d1139102b088c037f4d461ccc8f",
+   "content_sha256": "264105546fb2939e9b7365a70f3b6efea2e3784321ba8b517436af149f27ec2d",
    "keywords": {
     "post-quantum": 0,
     "quantum": 0,
@@ -822,8 +828,9 @@
    "format": "pdf",
    "ok": true,
    "bytes": 268610,
-   "chars": 65009,
-   "text_sha256": "de73e9c48ffb92ba3f8443e2fdcff5d6ebb9f1c740999e503cff588c06f0e0f8",
+   "chars": 65171,
+   "text_sha256": "a0db4ae81ba885ab421adfc9e5fd38a8c47f88817841335daad52cb3d08e8696",
+   "content_sha256": "bf53c6b226221ee6b6f2dc710cefa1f1b60fb7e51cf29aace88e3126bc7fad76",
    "keywords": {
     "post-quantum": 0,
     "quantum": 1,
@@ -848,6 +855,7 @@
    "bytes": 27530,
    "chars": 15368,
    "text_sha256": "84b787dac783c41b8db4f3abe7cb5de52dc876f8f9d396e99a47d8c227ab5b7f",
+   "content_sha256": "84b787dac783c41b8db4f3abe7cb5de52dc876f8f9d396e99a47d8c227ab5b7f",
    "keywords": {
     "post-quantum": 0,
     "quantum": 0,
@@ -871,8 +879,9 @@
    "format": "pdf",
    "ok": true,
    "bytes": 627851,
-   "chars": 84754,
-   "text_sha256": "545ad04b514e3ba92f1d79ffc841ec6d38cb4841f746e598a8610940ef8e6d3f",
+   "chars": 84761,
+   "text_sha256": "4bfa68669183e380f1730ba789d1cd8901339bc71167c144735419070db6a2cf",
+   "content_sha256": "b61e9b29c2416398c178b0c807cf9f68c961cfc58e86c217d7c5bccc5d148229",
    "keywords": {
     "post-quantum": 0,
     "quantum": 0,
@@ -897,6 +906,7 @@
    "bytes": 3097777,
    "chars": 1096760,
    "text_sha256": "5308bb3237ec2db6ca3e24e10dddbfc8fcfe6876a4f247cf399e613b13a85c82",
+   "content_sha256": "5308bb3237ec2db6ca3e24e10dddbfc8fcfe6876a4f247cf399e613b13a85c82",
    "keywords": {
     "post-quantum": 0,
     "quantum": 0,
@@ -921,6 +931,7 @@
    "bytes": 20693,
    "chars": 20218,
    "text_sha256": "cb736973c99ccc09b5fb2603e2e5180b36e5b01c4bba9ad34d916cfe6cd93c9f",
+   "content_sha256": "cb736973c99ccc09b5fb2603e2e5180b36e5b01c4bba9ad34d916cfe6cd93c9f",
    "keywords": {
     "post-quantum": 19,
     "quantum": 25,

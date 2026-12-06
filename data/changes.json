@@ -9,46 +9,6 @@
  },
  {
   "date": "2026-12-06",
-  "kind": "docs",
-  "target": "WhatsApp Encryption Overview (technical white paper)",
-  "app": "whatsapp",
-  "summary": "Document text changed (no change in post-quantum wording)",
-  "level": "info"
- },
- {
-  "date": "2026-12-06",
-  "kind": "docs",
-  "target": "Messenger End-to-End Encryption Overview (Dec 2023)",
-  "app": "messenger",
-  "summary": "Document text changed (no change in post-quantum wording)",
-  "level": "info"
- },
- {
-  "date": "2026-12-06",
-  "kind": "docs",
-  "target": "Google Messages E2EE technical paper",
-  "app": "google-messages",
-  "summary": "Document text changed (no change in post-quantum wording)",
-  "level": "info"
- },
- {
-  "date": "2026-12-06",
-  "kind": "docs",
-  "target": "Threema Cryptography Whitepaper",
-  "app": "threema",
-  "summary": "Document text changed (no change in post-quantum wording)",
-  "level": "info"
- },
- {
-  "date": "2026-12-06",
-  "kind": "docs",
-  "target": "Session whitepaper (arXiv 2002.04609, 2020)",
-  "app": "session",
-  "summary": "Document text changed (no change in post-quantum wording)",
-  "level": "info"
- },
- {
-  "date": "2026-12-06",
   "kind": "baseline",
   "target": "all",
   "app": null,
