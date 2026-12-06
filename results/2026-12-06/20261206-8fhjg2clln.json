@@ -1,6 +1,6 @@
 {
  "id": "20261206-8fhjg2clln",
- "status": "running",
+ "status": "done",
  "started": "2026-12-06T23:21:06+00:00",
  "request": {
   "app": "WhatsApp",
@@ -158,5 +158,6 @@
    "reason": "The AI assessor is not configured yet (no API key)."
   }
  },
- "openssl": "OpenSSL 3.5.10 1 Dec 2026 (Library: OpenSSL 3.5.10 1 Dec 2026)"
+ "openssl": "OpenSSL 3.5.10 1 Dec 2026 (Library: OpenSSL 3.5.10 1 Dec 2026)",
+ "finished": "2026-12-06T23:21:18+00:00"
 }
