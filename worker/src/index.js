@@ -14,6 +14,7 @@ function cors(env, req) {
   const allowed = (env.ALLOWED_ORIGINS || "").split(",").map((s) => s.trim()).filter(Boolean);
   const ok = allowed.includes(origin) || /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(origin);
   return {
+    _ok: ok,
     "Access-Control-Allow-Origin": ok ? origin : allowed[0] || "null",
     "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
     "Access-Control-Allow-Headers": "Content-Type",
@@ -69,11 +70,13 @@ function newId() {
 export default {
   async fetch(req, env) {
     const url = new URL(req.url);
-    const h = cors(env, req);
+    const { _ok: originOk, ...h } = cors(env, req);
     if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: h });
     if (url.pathname === "/health") return json({ ok: true }, 200, h);
 
     if (url.pathname === "/scan" && req.method === "POST") {
+      // Only the tracker's own page may start scans (other sites would spend our runner minutes).
+      if (!originOk) return json({ error: "Scans can only be started from the tracker website." }, 403, h);
       const ip = req.headers.get("CF-Connecting-IP") || "unknown";
       if (env.LIMITER) {
         const { success } = await env.LIMITER.limit({ key: ip });
