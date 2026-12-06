@@ -1,0 +1,34 @@
+{
+ "id": "20261206-cafrr6i54p",
+ "status": "running",
+ "started": "2026-12-06T23:07:35+00:00",
+ "request": {
+  "app": "WhatsApp",
+  "hosts": [
+   "web.whatsapp.com"
+  ],
+  "apk": "",
+  "docs": [],
+  "repo": "",
+  "ai": true
+ },
+ "notes": [],
+ "run_url": "https://github.com/Shahidur60/e2ee-pq-tracker/actions/runs/47714248020",
+ "steps": {
+  "tls": {
+   "status": "pending"
+  },
+  "apk": {
+   "status": "skipped"
+  },
+  "code": {
+   "status": "skipped"
+  },
+  "rules": {
+   "status": "pending"
+  },
+  "ai": {
+   "status": "pending"
+  }
+ }
+}
