@@ -264,7 +264,8 @@
    }
   },
   "rules": {
-   "status": "pending"
+   "status": "running",
+   "started": "2026-12-06T23:15:11+00:00"
   },
   "ai": {
    "status": "pending"
