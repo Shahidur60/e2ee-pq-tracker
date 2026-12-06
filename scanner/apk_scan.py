@@ -26,19 +26,19 @@ MAX_APK_BYTES = 300 * 1024 * 1024        # download cap
 MAX_ENTRY_BYTES = 200 * 1024 * 1024      # per DEX / .so read cap (zip-bomb guard)
 MAX_TOTAL_READ = 1200 * 1024 * 1024      # total uncompressed bytes we will read
 
+# Short tokens such as "pq3" or "hqc" are left out: they also occur as obfuscated
+# identifiers in minified code (17 "pq3" hits in Signal 8.37.3, which has no PQ3).
 PQ_TERMS = {
     "ML-KEM / Kyber": rb"kyber|ml[-_]?kem|mlkem",
     "X-Wing": rb"x[-_]?wing",
     "sntrup761": rb"sntrup",
     "Classic McEliece": rb"mceliece",
     "FrodoKEM": rb"frodokem",
-    "HQC": rb"\bhqc\b",
     "ML-DSA / Dilithium": rb"dilithium|ml[-_]?dsa|mldsa",
     "SLH-DSA / SPHINCS+": rb"sphincs|slh[-_]?dsa",
     "Falcon / FN-DSA": rb"fn[-_]?dsa|falcon512|falcon1024|falcon-512|falcon-1024",
     "PQXDH": rb"pqxdh",
     "SPQR / Triple Ratchet": rb"\bspqr\b|sparse[_ ]?post[_ ]?quantum|triple[_ ]?ratchet",
-    "PQ3": rb"\bpq3\b",
     "liboqs": rb"liboqs|openquantumsafe",
     "libcrux": rb"libcrux",
 }
