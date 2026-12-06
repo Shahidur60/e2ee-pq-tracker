@@ -1,6 +1,6 @@
 {
  "id": "20261206-aahattwy7j",
- "status": "running",
+ "status": "done",
  "started": "2026-12-06T23:19:43+00:00",
  "request": {
   "app": "Signal",
@@ -323,5 +323,6 @@
   "ai": {
    "status": "skipped"
   }
- }
+ },
+ "finished": "2026-12-06T23:19:57+00:00"
 }
