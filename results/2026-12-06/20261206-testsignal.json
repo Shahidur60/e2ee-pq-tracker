@@ -16,8 +16,19 @@
  "run_url": "https://github.com/Shahidur60/e2ee-pq-tracker/actions/runs/47710311340",
  "steps": {
   "tls": {
-   "status": "running",
-   "started": "2026-12-06T22:29:05+00:00"
+   "status": "done",
+   "finished": "2026-12-06T22:29:07+00:00",
+   "result": [
+    {
+     "host": "chat.signal.org",
+     "ok": true,
+     "group": "X25519MLKEM768",
+     "pq": true,
+     "protocol": "TLSv1.3",
+     "leaf_signature": "ed25519",
+     "checked": "2026-12-06T22:29:07+00:00"
+    }
+   ]
   },
   "apk": {
    "status": "pending"
