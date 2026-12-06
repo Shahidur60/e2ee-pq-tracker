@@ -111,7 +111,7 @@
   const anyPqAuth = apps.filter((a) => authLayers.some((k) => layerStatus(a, k).status === "pq")).length;
   const pqL2 = apps.filter((a) => layerStatus(a, "L2").status === "pq").length;
   const tiles = [
-    ["Servers negotiating post-quantum TLS", tlsOk.filter((r) => r.pq).length, tlsOk.length, "Outer connection only (L1)", spark("tls_pq")],
+    ["Servers negotiating post-quantum TLS", tlsOk.filter((r) => r.pq).length, tlsOk.length, "Web and API servers. Often not the phone app's own connection, so L1 can stay unknown", spark("tls_pq")],
     ["Apps with post-quantum session setup", pqL2, apps.length, "End-to-end key agreement (L2)", ""],
     ["Apps with any post-quantum authentication", anyPqAuth, apps.length, "Identity, verification, linking, directory (L5–L8)", ""],
     ["Code repositories with post-quantum KEM", codeRows.filter((r) => r.pq_kem.count > 0).length, codeRows.length, "Files mention Kyber/ML-KEM, sntrup…", spark("repos_with_pq_kem")],
@@ -453,8 +453,16 @@
   $("check-form").addEventListener("submit", (ev) => {
     ev.preventDefault();
     const q = $("check-input").value;
+    if (!q.trim()) {
+      $("check-result").innerHTML = `<div class="result"><h4>Type an app name first</h4><p class="muted">For example WhatsApp, Signal or org.telegram.messenger.</p></div>`;
+      live.innerHTML = "";
+      $("check-input").focus();
+      return;
+    }
     $("check-result").innerHTML = check(q);
-    if (q.trim()) startScan(q);
+    startScan(q);
+    // the details panel can push the answer below the fold: bring it into view
+    $("check-result").scrollIntoView({ behavior: "smooth", block: "start" });
   });
   const scanParam = new URLSearchParams(location.search).get("scan");
   if (scanParam && /^\d{8}-[a-z0-9]{10}$/.test(scanParam) && API) { live.innerHTML = `<div class="result"><h4>Loading scan ${esc(scanParam)}…</h4></div>`; poll(scanParam, Date.now()); }
