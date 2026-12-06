@@ -57,3 +57,42 @@ Scans make one request per target per day and touch only public servers, documen
 ## Request an app
 
 Open an issue with the "Track an app, server or library" form.
+
+## Live scan (the Scan button)
+
+One Scan click runs up to four checks on GitHub's servers and shows the result on the page in about 1 to 3 minutes:
+
+| Step | What it does | Code |
+|---|---|---|
+| Server TLS test | Which key exchange each named server picks (OpenSSL 3.5+) | `scanner/scan.py` `tls_scan` |
+| APK scan | Reads an Android app from a direct https link, never runs it: package and version, signing keys, crypto libraries, post-quantum and classical algorithm names in the code | `scanner/apk_scan.py` |
+| Code scan | Shallow clone and git grep of a public repository | `scanner/scan.py` `code_scan` |
+| AI assessor | Standardized agent that drafts the 8-layer report card | `scanner/agent.py`, `agent/spec.json`, `agent/system_prompt.md` |
+
+How the pieces connect: the page sends the request to a Cloudflare Worker (`worker/`), which holds the only GitHub token and starts the `Live scan` workflow (`.github/workflows/live-scan.yml`). The workflow writes progress after every step to `results/<date>/<id>.json` on the `scan-results` branch, and the page reads it back through the Worker. Every result has a permanent link (`?scan=<id>`).
+
+### The AI assessor is standardized
+
+Every run follows the same versioned spec (`agent/spec.json`): the same four steps, rubric, limits, model and output schema. The model only does two of the steps; plain code does the rest:
+
+1. **Discover** (model): web search for the app's official security documents. Only URLs that really came back from search are kept.
+2. **Collect** (code): our scanner downloads the documents itself and records each one's SHA-256.
+3. **Assess** (model): fills the 8-layer rubric from those documents and the scan results only, in a fixed JSON format. Every status other than unknown must cite a document and quote it.
+4. **Verify** (code): each quote must appear word for word in the cited document, or that layer is reset to unknown. A server scan can support only L1, and an APK scan can never prove a layer post-quantum (code being shipped does not mean it is used). The grade is computed by the same rule as the website, never by the model.
+
+Results are labelled as drafts. They do not change the reviewed report cards; a researcher does that. The number of AI runs per day is capped (`daily_ai_runs`); each run costs roughly US$0.30 to $1.50 at list price, depending on document length.
+
+### Setup (once)
+
+Add these repository secrets (Settings → Secrets and variables → Actions):
+
+| Secret | What it is |
+|---|---|
+| `ANTHROPIC_API_KEY` | Claude API key for the AI assessor (console.anthropic.com). Without it, scans run with the AI step skipped. |
+| `CLOUDFLARE_API_TOKEN` | Cloudflare API token with the "Edit Cloudflare Workers" template |
+| `CLOUDFLARE_ACCOUNT_ID` | Your Cloudflare account ID (dashboard sidebar) |
+| `DISPATCH_TOKEN` | Fine-grained GitHub token for this repository only, with **Contents: read and write** |
+
+Then run the **Deploy scan Worker** workflow (Actions tab → Deploy scan Worker → Run workflow). It deploys the Worker and writes its address into `assets/config.js`, which switches the Scan button on.
+
+Limits: 3 scan requests per visitor per minute, at most 5 servers, 3 documents and a 300 MB APK per request. Scan requests and results are public in this repository.

@@ -360,7 +360,7 @@
       const r = await fetch(`${API}/scan`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
       const j = await r.json().catch(() => ({}));
       if (!r.ok || !j.id) throw new Error(j.error || `HTTP ${r.status}`);
-      history.replaceState(null, "", `?scan=${j.id}#check`);
+      window.history.replaceState(null, "", `?scan=${j.id}#check`);
       poll(j.id, Date.now());
     } catch (e) {
       live.innerHTML = `<div class="result"><h4>Could not start the scan</h4><p>${esc(e.message)}</p></div>`;
@@ -412,12 +412,14 @@
     if (!a.ok) return `<h5>APK</h5><p class="no">${esc(a.error || "scan failed")}</p>`;
     const m = a.manifest || {};
     const certs = Object.entries(a.signing || {}).filter(([k]) => k !== "error").flatMap(([scheme, list]) => (list || []).map((c) => ({ scheme, ...c })));
-    const cert = certs[0];
+    const uniq = [];
+    for (const c of certs) { const u = uniq.find((x) => x.sha256 && x.sha256 === c.sha256); if (u) u.schemes.push(c.scheme); else uniq.push({ ...c, schemes: [c.scheme] }); }
     const pq = Object.entries(a.pq_terms || {});
     const cl = Object.entries(a.classical_terms || {});
     let h = `<h5>APK: ${esc(m.package || "unknown package")} ${m.versionName ? `v${esc(m.versionName)}` : ""}</h5>
       <p class="muted small">${(a.download.bytes / 1e6).toFixed(1)} MB · SHA-256 <code>${esc(a.download.sha256.slice(0, 16))}…</code> · ${a.files.dex} DEX files, ${a.files.native_libs} native libraries</p>`;
-    if (cert) h += `<p>Signing key: <strong>${esc(cert.public_key || "?")}${cert.key_bits ? ` ${cert.key_bits}-bit` : ""}</strong> (${esc(cert.scheme)}) ${/rsa|ec|dsa/i.test(cert.public_key || "") ? '<span class="no">classical</span>' : ""} <span class="muted small">App updates are trusted because of this key. A classical key can be forged by an attacker who breaks its math.</span></p>`;
+    const keyName = (c) => `${/rsa/i.test(c.public_key || "") ? "RSA" : /ec/i.test(c.public_key || "") ? "Elliptic curve" : esc(c.public_key || "?")}${c.key_bits ? ` ${c.key_bits}-bit` : ""}`;
+    if (uniq.length) h += `<p>App signing key${uniq.length > 1 ? "s" : ""}: ${uniq.map((c) => `<strong>${keyName(c)}</strong> <span class="muted small">(${esc(c.schemes.join(", "))}${c.signature_algorithm ? ", " + esc(c.signature_algorithm) : ""})</span>`).join(" · ")} <span class="no">classical</span><br><span class="muted small">Phones trust app updates because of this key${uniq.length > 1 ? " (scheme v3.1 means the key was rotated; newer Android versions check the rotated key, older ones the original)" : ""}. Anyone who can break the key's math could sign a fake update.</span></p>`;
     h += `<p>Crypto libraries found: ${Object.keys(a.libraries || {}).length ? Object.entries(a.libraries).map(([k, v]) => `<span class="pill" title="${esc(v.note)}">${esc(k)}</span>`).join(" ") : '<span class="muted">none recognised</span>'}</p>`;
     h += `<p>Post-quantum names in the code: ${pq.length ? pq.map(([k, v]) => `<span class="yes">${esc(k)}</span> <span class="muted">(${v.dex} in Java/Kotlin code, ${v.native} in native code)</span>`).join("; ") : '<span class="no">none found</span>'}</p>`;
     h += `<p class="muted small">Classical names: ${cl.length ? cl.map(([k, v]) => `${esc(k)} ×${v.dex + v.native}`).join(", ") : "none"}. Finding a name shows the code is shipped, not that it is used.</p>`;
