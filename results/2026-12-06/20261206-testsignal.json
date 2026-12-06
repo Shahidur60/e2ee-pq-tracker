@@ -31,7 +31,8 @@
    ]
   },
   "apk": {
-   "status": "pending"
+   "status": "running",
+   "started": "2026-12-06T22:29:09+00:00"
   },
   "code": {
    "status": "skipped"
