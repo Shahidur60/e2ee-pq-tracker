@@ -1,0 +1,16 @@
+name = "e2ee-pq-scan"
+main = "src/index.js"
+compatibility_date = "2026-11-01"
+workers_dev = true
+
+[vars]
+REPO = "Shahidur60/e2ee-pq-tracker"
+ALLOWED_ORIGINS = "https://shahidur60.github.io"
+
+# At most 3 scan requests per visitor IP per minute.
+[[ratelimits]]
+name = "LIMITER"
+namespace_id = "1001"
+simple = { limit = 3, period = 60 }
+
+# Secret (set by the deploy workflow, never committed): GH_TOKEN

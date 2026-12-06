@@ -308,9 +308,148 @@
     if (out.length) return out.join("");
     const issue = `${REPO}/issues/new?template=track-request.yml&title=${encodeURIComponent("Track: " + raw)}`;
     const looksHost = /^[a-z0-9.-]+\.[a-z]{2,}$/.test(s.split("/")[0]) && !s.includes("github.com");
+    if (window.SCAN_API) return `<div class="result"><h4>Not in the tracker yet: ${esc(raw)}</h4><p class="muted">The live scan below tests it now. To add it to the reviewed tracker, <a href="${esc(issue)}">request tracking on GitHub</a>.</p></div>`;
     return `<div class="result"><h4>Not tracked yet: ${esc(raw)}</h4><p>${looksHost
       ? "A browser cannot test which key exchange a server negotiates, so new servers are added to the daily scan on request."
       : "New apps go through onboarding: we confirm it is end-to-end encrypted, identify its protocol family, add its servers, code and documents to the daily scans, then grade it."}</p><p><a href="${esc(issue)}">Request tracking on GitHub</a></p></div>`;
   }
-  $("check-form").addEventListener("submit", (ev) => { ev.preventDefault(); $("check-result").innerHTML = check($("check-input").value); });
+  // ---------------------------------------------------------------- live scan (Worker -> GitHub Action)
+  const API = (window.SCAN_API || "").replace(/\/+$/, "");
+  const live = $("live-result");
+  const STEP_NAME = { tls: "Server TLS test", apk: "APK scan", code: "Code scan", ai: "AI assessor" };
+  const SUB = { discover: "searching for official documents", collect: "downloading documents", assess: "filling the rubric" };
+  let pollTimer = null;
+
+  function resolveApp(raw) {
+    const s = raw.trim().toLowerCase();
+    if (!s) return null;
+    const pkg = PACKAGES[((raw.match(/[?&]id=([\w.]+)/) || [])[1] || s)];
+    return apps.find((a) => a.id === pkg || a.id === s || a.name.toLowerCase() === s) ||
+      apps.find((a) => a.name.toLowerCase().startsWith(s)) || null;
+  }
+  // Pre-fill known servers when a tracked app is typed.
+  $("check-input").addEventListener("change", () => {
+    const a = resolveApp($("check-input").value);
+    if (a && !$("f-hosts").value.trim()) $("f-hosts").value = tls.filter((r) => r.app === a.id).map((r) => r.host).join(", ");
+  });
+
+  function buildRequest(raw) {
+    const s = raw.trim();
+    const lower = s.toLowerCase().replace(/^https?:\/\//, "").replace(/\/+$/, "");
+    const a = resolveApp(s);
+    const lib = libs.find((l) => l.repo.toLowerCase() === lower.replace(/^github\.com\//, ""));
+    const isRepo = /^(github\.com\/)?[\w.-]+\/[\w.-]+$/.test(lower) && !/\.[a-z]{2,}\//.test(lower.split("/")[0] + "/");
+    const isHost = /^[a-z0-9-]+(\.[a-z0-9-]+)+$/.test(lower);
+    let hosts = $("f-hosts").value.split(/[,\s]+/).map((x) => x.trim()).filter(Boolean);
+    if (!hosts.length && a) hosts = tls.filter((r) => r.app === a.id).map((r) => r.host);
+    if (!hosts.length && isHost) hosts = [lower];
+    let repo = $("f-repo").value.trim();
+    if (!repo && isRepo) repo = lower.replace(/^github\.com\//, "");
+    const name = a ? a.name : lib ? lib.name : isHost ? lower : isRepo ? repo.split("/")[1] : s;
+    return { app: name.slice(0, 80), hosts: hosts.slice(0, 5), apk: $("f-apk").value.trim(),
+      docs: $("f-docs").value.split(/\s+/).filter(Boolean).slice(0, 3), repo, ai: $("f-ai").checked };
+  }
+
+  async function startScan(raw) {
+    clearTimeout(pollTimer);
+    if (!API) { live.innerHTML = `<div class="result"><h4>Live scanning is not switched on yet</h4><p class="muted">The tracker's own data is shown above. The live scan needs its backend (a Cloudflare Worker) to be deployed; see the project README.</p></div>`; return; }
+    const body = buildRequest(raw);
+    live.innerHTML = `<div class="result"><h4>Starting live scan of ${esc(body.app)}…</h4></div>`;
+    $("scan-btn").disabled = true;
+    try {
+      const r = await fetch(`${API}/scan`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+      const j = await r.json().catch(() => ({}));
+      if (!r.ok || !j.id) throw new Error(j.error || `HTTP ${r.status}`);
+      history.replaceState(null, "", `?scan=${j.id}#check`);
+      poll(j.id, Date.now());
+    } catch (e) {
+      live.innerHTML = `<div class="result"><h4>Could not start the scan</h4><p>${esc(e.message)}</p></div>`;
+    } finally { $("scan-btn").disabled = false; }
+  }
+
+  async function poll(id, t0) {
+    let data = null;
+    try { const r = await fetch(`${API}/result/${id}`, { cache: "no-store" }); data = await r.json(); } catch (e) { data = null; }
+    if (data) live.innerHTML = renderLive(id, data);
+    const done = data && (data.status === "done" || data.status === "error");
+    if (!done && Date.now() - t0 < 20 * 60 * 1000) pollTimer = setTimeout(() => poll(id, t0), 4000);
+    else if (!done) live.innerHTML += `<p class="muted">Still not finished after 20 minutes. Reload this page later; the link keeps working.</p>`;
+  }
+
+  const stepBadge = (st) => {
+    const s = st.status;
+    const label = s === "running" ? `running${st.substep ? ": " + SUB[st.substep] : ""}…` : s === "done" ? "done" : s === "error" ? "error" : s === "skipped" ? "skipped" : "waiting";
+    return `<span class="step step-${esc(s)}">${esc(label)}</span>`;
+  };
+
+  function renderLive(id, d) {
+    if (d.status === "queued") return `<div class="result live"><h4>Scan ${esc(id)} is queued</h4><p class="muted">Waiting for a GitHub runner to start (usually under a minute)…</p></div>`;
+    const req = d.request || {};
+    const steps = d.steps || {};
+    let h = `<div class="result live"><h4>Live scan: ${esc(req.app || "")} <span class="muted">· ${esc(d.status)}</span></h4>
+      <p class="muted small">Scan <code>${esc(id)}</code> · started ${esc(d.started || "")}${d.run_url ? ` · <a href="${esc(d.run_url)}">run log</a>` : ""} · <a href="?scan=${esc(id)}#check">link to this result</a></p>`;
+    if ((d.notes || []).length) h += `<p class="muted small">${d.notes.map(esc).join("; ")}</p>`;
+    if (d.error) h += `<p class="no">${esc(d.error)}</p>`;
+    h += `<ul class="steps">${Object.keys(STEP_NAME).map((k) => steps[k] ? `<li>${STEP_NAME[k]} ${stepBadge(steps[k])}${steps[k].reason ? ` <span class="muted">${esc(steps[k].reason)}</span>` : ""}${steps[k].error ? ` <span class="no">${esc(steps[k].error)}</span>` : ""}</li>` : "").join("")}</ul>`;
+
+    const t = steps.tls && steps.tls.result;
+    if (t) h += `<h5>Server key exchange</h5><div class="table-scroll"><table class="plain"><thead><tr><th>Server</th><th>Key exchange</th><th>Post-quantum</th><th>Leaf signature</th></tr></thead><tbody>` +
+      t.map((r) => `<tr><td><code>${esc(r.host)}</code></td><td>${r.ok ? `<code>${esc(r.group)}</code>` : `<span class="muted">${esc(r.error)}</span>`}</td><td>${r.ok ? (r.pq ? '<span class="yes">Yes</span>' : '<span class="no">No</span>') : "—"}</td><td>${esc(r.leaf_signature || "")}</td></tr>`).join("") +
+      `</tbody></table></div><p class="muted small">Covers only the connection to the server, not the end-to-end encryption inside it.</p>`;
+
+    const a = steps.apk && steps.apk.result;
+    if (a) h += renderApk(a);
+
+    const c = steps.code && steps.code.result;
+    if (c) h += `<h5>Code: ${esc(c.repo)}</h5><p>Files mentioning post-quantum key exchange: ${refs(c, "pq_kem")} · post-quantum signatures: ${refs(c, "pq_sig")}${c.commit ? ` <span class="muted">(commit ${esc(String(c.commit).slice(0, 10))})</span>` : ""}</p>`;
+
+    const ai = steps.ai && steps.ai.result;
+    if (ai) h += renderAi(ai, req.app);
+    return h + `</div>`;
+  }
+
+  function renderApk(a) {
+    if (!a.ok) return `<h5>APK</h5><p class="no">${esc(a.error || "scan failed")}</p>`;
+    const m = a.manifest || {};
+    const certs = Object.entries(a.signing || {}).filter(([k]) => k !== "error").flatMap(([scheme, list]) => (list || []).map((c) => ({ scheme, ...c })));
+    const cert = certs[0];
+    const pq = Object.entries(a.pq_terms || {});
+    const cl = Object.entries(a.classical_terms || {});
+    let h = `<h5>APK: ${esc(m.package || "unknown package")} ${m.versionName ? `v${esc(m.versionName)}` : ""}</h5>
+      <p class="muted small">${(a.download.bytes / 1e6).toFixed(1)} MB · SHA-256 <code>${esc(a.download.sha256.slice(0, 16))}…</code> · ${a.files.dex} DEX files, ${a.files.native_libs} native libraries</p>`;
+    if (cert) h += `<p>Signing key: <strong>${esc(cert.public_key || "?")}${cert.key_bits ? ` ${cert.key_bits}-bit` : ""}</strong> (${esc(cert.scheme)}) ${/rsa|ec|dsa/i.test(cert.public_key || "") ? '<span class="no">classical</span>' : ""} <span class="muted small">App updates are trusted because of this key. A classical key can be forged by an attacker who breaks its math.</span></p>`;
+    h += `<p>Crypto libraries found: ${Object.keys(a.libraries || {}).length ? Object.entries(a.libraries).map(([k, v]) => `<span class="pill" title="${esc(v.note)}">${esc(k)}</span>`).join(" ") : '<span class="muted">none recognised</span>'}</p>`;
+    h += `<p>Post-quantum names in the code: ${pq.length ? pq.map(([k, v]) => `<span class="yes">${esc(k)}</span> <span class="muted">(${v.dex} in Java/Kotlin code, ${v.native} in native code)</span>`).join("; ") : '<span class="no">none found</span>'}</p>`;
+    h += `<p class="muted small">Classical names: ${cl.length ? cl.map(([k, v]) => `${esc(k)} ×${v.dex + v.native}`).join(", ") : "none"}. Finding a name shows the code is shipped, not that it is used.</p>`;
+    return h;
+  }
+
+  function renderAi(ai, appName) {
+    if (!ai.ok) return `<h5>AI assessor</h5><p class="no">${esc(ai.error || "failed")}</p>`;
+    const tracked = resolveApp(appName || "");
+    const docs = (ai.documents || []).filter((x) => x.ok);
+    let h = `<h5>AI assessor draft <span class="grade g-${esc(ai.grade)}">${esc(ai.grade)}</span> <span class="tag notable">Not reviewed</span></h5>
+      <p class="muted small">${esc(ai.agent.name)} v${esc(ai.agent.version)} · ${esc(ai.agent.model)} · spec ${esc(ai.spec_sha256)} · ${ai.flag_count} automatic correction${ai.flag_count === 1 ? "" : "s"} · about $${ai.usage.estimated_cost_usd}</p>`;
+    const mA = ai.model_answer || {};
+    if (mA.e2ee) h += `<p>End-to-end encryption: <strong>${esc(mA.e2ee)}</strong>. ${esc(mA.e2ee_note || "")} ${mA.protocol ? `<span class="muted">Protocol: ${esc(mA.protocol)}.</span>` : ""}</p>`;
+    h += `<div class="table-scroll"><table class="plain"><thead><tr><th>Layer</th><th>AI draft</th>${tracked ? "<th>Tracker (reviewed)</th>" : ""}<th>Evidence</th><th>Quote and reasoning</th></tr></thead><tbody>` +
+      ai.layers.map((l) => {
+        const L = LAYERS.find((x) => x.id === l.id) || { name: "" };
+        const tr = tracked ? layerStatus(tracked, l.id) : null;
+        return `<tr><td>${esc(l.id)} ${esc(L.name)}</td><td><span class="chip s-${esc(l.status)}">${esc(LABEL[l.status] || l.status)}</span></td>${tracked ? `<td><span class="chip s-${esc(tr.status)}">${esc(LABEL[tr.status] || tr.status)}</span></td>` : ""}<td>${esc(l.evidence)}${l.source && l.source !== "none" ? `<br><span class="muted small">${l.source_url ? `<a href="${esc(l.source_url)}">${esc(l.source)}</a>` : esc(l.source)}</span>` : ""}</td>
+          <td>${l.quote ? `<q>${esc(l.quote)}</q><br>` : ""}<span class="muted small">${esc(l.reasoning)}</span>${(l.flags || []).length ? `<br><span class="no small">${l.flags.map(esc).join("; ")}</span>` : ""}</td></tr>`;
+      }).join("") + `</tbody></table></div>`;
+    h += `<p class="muted small">Documents read: ${docs.length ? docs.map((x) => `${esc(x.id)} <a href="${esc(x.url)}">${esc(x.title || x.url)}</a>${x.truncated ? " (first part only)" : ""}`).join(" · ") : "none could be downloaded"}.
+      Every quote was checked word for word against these documents by code; quotes that did not match were discarded. ${esc(mA.overall_note || "")}</p>`;
+    return h;
+  }
+
+  $("check-form").addEventListener("submit", (ev) => {
+    ev.preventDefault();
+    const q = $("check-input").value;
+    $("check-result").innerHTML = check(q);
+    if (q.trim()) startScan(q);
+  });
+  const scanParam = new URLSearchParams(location.search).get("scan");
+  if (scanParam && /^\d{8}-[a-z0-9]{10}$/.test(scanParam) && API) { live.innerHTML = `<div class="result"><h4>Loading scan ${esc(scanParam)}…</h4></div>`; poll(scanParam, Date.now()); }
 })();

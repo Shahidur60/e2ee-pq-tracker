@@ -6,7 +6,7 @@
 <title>E2EE Post-Quantum Tracker</title>
 <meta name="description" content="Which end-to-end encrypted messaging apps are safe against quantum computers, layer by layer, with daily scans and cited evidence.">
 <script>try{var t=localStorage.getItem("theme");if(t==="dark")document.documentElement.dataset.theme="dark";}catch(e){}</script>
-<link rel="stylesheet" href="assets/style.css?v=2">
+<link rel="stylesheet" href="assets/style.css?v=3">
 <link rel="alternate" type="application/atom+xml" title="Tracker changes" href="feed.xml">
 </head>
 <body>
@@ -48,12 +48,30 @@
 
   <section id="check">
     <h2>Check an app</h2>
-    <p class="muted">Type an app name, an Android package ID, a server name or a GitHub repository.</p>
-    <form id="check-form" class="check" autocomplete="off">
-      <input id="check-input" type="text" placeholder="e.g. WhatsApp, org.telegram.messenger, chat.signal.org, signalapp/libsignal" aria-label="App, package, server or repository">
-      <button type="submit">Check</button>
+    <p class="muted">Type an app name, an Android package ID, a server name or a GitHub repository, then press Scan. You see what the tracker already knows straight away; the live scan runs on GitHub's servers and takes about 1 to 3 minutes.</p>
+    <form id="check-form" class="scanform" autocomplete="off">
+      <div class="check">
+        <input id="check-input" type="text" placeholder="e.g. WhatsApp, org.telegram.messenger, chat.signal.org, signalapp/libsignal" aria-label="App, package, server or repository">
+        <button type="submit" id="scan-btn">Scan</button>
+      </div>
+      <details id="scan-more">
+        <summary>Add details for the live scan (optional)</summary>
+        <div class="fields">
+          <label>Servers to test <span class="muted">(up to 5, comma separated; known servers are filled in for tracked apps)</span>
+            <input id="f-hosts" type="text" placeholder="chat.signal.org, web.whatsapp.com"></label>
+          <label>Direct APK link <span class="muted">(https link to an .apk file, such as the vendor's own download)</span>
+            <input id="f-apk" type="url" placeholder="https://example.org/app.apk"></label>
+          <label>Security documents <span class="muted">(up to 3 https links, one per line; the AI also searches on its own)</span>
+            <textarea id="f-docs" rows="2" placeholder="https://example.org/security-whitepaper.pdf"></textarea></label>
+          <label>GitHub repository <span class="muted">(owner/name)</span>
+            <input id="f-repo" type="text" placeholder="signalapp/libsignal"></label>
+          <label class="inline"><input id="f-ai" type="checkbox" checked> Run the AI assessor (standardized agent, results are a draft until a researcher reviews them)</label>
+        </div>
+      </details>
+      <p class="muted small">Scan requests and their results are stored publicly in this project's GitHub repository. Do not enter private links.</p>
     </form>
     <div id="check-result" aria-live="polite"></div>
+    <div id="live-result" aria-live="polite"></div>
   </section>
 
   <section id="apps">
@@ -140,6 +158,7 @@
   <p class="muted">Scans make one request per target per day and touch only public servers, documents and code.</p>
 </footer>
 
-<script src="assets/app.js?v=2"></script>
+<script src="assets/config.js?v=3"></script>
+<script src="assets/app.js?v=3"></script>
 </body>
 </html>

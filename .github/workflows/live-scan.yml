@@ -1,0 +1,38 @@
+name: Live scan
+
+# Started by the Cloudflare Worker (worker/) when someone presses Scan on the website.
+on:
+  repository_dispatch:
+    types: [live-scan]
+
+permissions:
+  contents: write   # write results/<date>/<id>.json to the scan-results branch
+
+concurrency:
+  group: live-scan-${{ github.event.client_payload.id }}
+  cancel-in-progress: false
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    # Alpine ships OpenSSL 3.5+, which can offer the X25519MLKEM768 key share
+    container: python:3.12-alpine
+    timeout-minutes: 25
+    steps:
+      - name: Install git and OpenSSL
+        run: apk add --no-cache git openssl
+
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Install Python packages
+        run: pip install --no-cache-dir -r scanner/requirements.txt
+
+      - name: Run live scan
+        env:
+          # Passed through the environment, never pasted into the script, so request text cannot run as shell code
+          SCAN_PAYLOAD: ${{ toJSON(github.event.client_payload) }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: python scanner/live_scan.py

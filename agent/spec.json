@@ -1,0 +1,34 @@
+{
+  "name": "e2ee-pq-assessor",
+  "version": "1.0.0",
+  "description": "Standardized agent that drafts an 8-layer post-quantum report card for an end-to-end encrypted app. Every run follows the same four steps, the same rubric, the same limits and the same output schema. Its output is a draft: a researcher reviews it before anything enters the tracker.",
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "fallbacks": "default",
+  "steps": [
+    {"id": "discover", "kind": "model", "what": "Find the app's official security documents with web search (max_searches). Output: a list of candidate URLs."},
+    {"id": "collect", "kind": "code", "what": "Download user-supplied documents first, then discovered ones, up to max_documents. Record SHA-256 and size of each. No model involved."},
+    {"id": "assess", "kind": "model", "what": "Fill the rubric from the collected documents and the scan results only. Every status other than unknown must cite a source and give an exact quote."},
+    {"id": "verify", "kind": "code", "what": "Check every quote appears word for word in the cited document; apply the evidence rules below; compute the grade with the tracker's own grading code. No model involved."}
+  ],
+  "limits": {
+    "max_searches": 5,
+    "max_documents": 4,
+    "max_chars_per_document": 150000,
+    "max_tokens_discover": 8000,
+    "max_tokens_assess": 32000,
+    "daily_ai_runs": 15
+  },
+  "tools": {
+    "web_search": "web_search_20250305"
+  },
+  "tool_note": "The basic web_search variant is used on purpose: its raw result list (URL and title) stays visible in the response, so every discovered URL can be logged and checked. Page text is downloaded by our own code in the collect step, not by the model, so quotes can be verified against bytes we hold.",
+  "evidence_rules": [
+    "A status other than unknown needs a source (a collected document D1..Dn, or scan:tls, scan:apk) and, for documents, a quote of at most 40 words that appears verbatim in that document.",
+    "If the quote is not found in the cited document, the layer is reset to unknown and flagged.",
+    "scan:tls can support only L1 (transport).",
+    "scan:apk shows code is shipped, not that it is used: a layer supported only by scan:apk is capped at partial.",
+    "Evidence 'documented' requires the document to state the algorithm for that layer; 'inferred' means it follows from a stated algorithm; 'claimed' means an announcement without technical detail.",
+    "The grade is computed by code from the verified statuses, never by the model."
+  ]
+}

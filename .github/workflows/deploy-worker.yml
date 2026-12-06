@@ -1,0 +1,55 @@
+name: Deploy scan Worker
+
+# Deploys worker/ to Cloudflare and writes its address into assets/config.js,
+# so the website's Scan button knows where to send requests.
+# Needs repository secrets: CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID, DISPATCH_TOKEN.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["worker/**"]
+
+permissions:
+  contents: write
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check secrets
+        env:
+          CF: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          ACC: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          DT: ${{ secrets.DISPATCH_TOKEN }}
+        run: |
+          missing=""
+          [ -z "$CF" ] && missing="$missing CLOUDFLARE_API_TOKEN"
+          [ -z "$ACC" ] && missing="$missing CLOUDFLARE_ACCOUNT_ID"
+          [ -z "$DT" ] && missing="$missing DISPATCH_TOKEN"
+          if [ -n "$missing" ]; then echo "::error::Add these repository secrets first:$missing"; exit 1; fi
+
+      - name: Deploy
+        id: deploy
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          workingDirectory: worker
+          secrets: |
+            GH_TOKEN
+        env:
+          GH_TOKEN: ${{ secrets.DISPATCH_TOKEN }}
+
+      - name: Point the website at the Worker
+        env:
+          URL: ${{ steps.deploy.outputs.deployment-url }}
+        run: |
+          echo "Worker URL: $URL"
+          [ -z "$URL" ] && { echo "::error::wrangler did not report a URL"; exit 1; }
+          printf 'window.SCAN_API = "%s";\n' "$URL" > assets/config.js
+          git config user.name "e2ee-pq-tracker bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/config.js
+          git diff --cached --quiet || { git commit -m "Point Scan button at the deployed Worker"; git push; }
