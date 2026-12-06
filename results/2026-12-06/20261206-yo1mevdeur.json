@@ -1,6 +1,6 @@
 {
  "id": "20261206-yo1mevdeur",
- "status": "running",
+ "status": "done",
  "started": "2026-12-06T23:14:47+00:00",
  "request": {
   "app": "Signal",
@@ -395,5 +395,6 @@
    "reason": "The AI assessor is not configured yet (no API key)."
   }
  },
- "openssl": "OpenSSL 3.5.10 1 Dec 2026 (Library: OpenSSL 3.5.10 1 Dec 2026)"
+ "openssl": "OpenSSL 3.5.10 1 Dec 2026 (Library: OpenSSL 3.5.10 1 Dec 2026)",
+ "finished": "2026-12-06T23:15:15+00:00"
 }
