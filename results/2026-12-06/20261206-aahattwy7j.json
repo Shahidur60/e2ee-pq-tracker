@@ -194,8 +194,131 @@
    "status": "skipped"
   },
   "rules": {
-   "status": "running",
-   "started": "2026-12-06T23:19:55+00:00"
+   "status": "done",
+   "finished": "2026-12-06T23:19:56+00:00",
+   "result": {
+    "ok": true,
+    "kind": "rules",
+    "agent": {
+     "name": "e2ee-pq-rules",
+     "version": "1.6.0",
+     "model": "fixed rules (no AI)",
+     "effort": "-"
+    },
+    "spec_sha256": "acdd753ea944523f",
+    "documents": [
+     {
+      "id": "D1",
+      "url": "https://signal.org/docs/specifications/pqxdh/",
+      "title": "Signal PQXDH specification",
+      "origin": "tracker",
+      "ok": true,
+      "final_url": "https://signal.org/docs/specifications/pqxdh/",
+      "sha256": "f1fcfe6ffbf88528689b33b5bc59abb966802f27d3c7ce69b2d6db2a3e87f721",
+      "bytes": 69290,
+      "chars": 39698,
+      "truncated": false
+     },
+     {
+      "id": "D2",
+      "url": "https://signal.org/docs/specifications/doubleratchet/",
+      "title": "Signal Double Ratchet specification",
+      "origin": "tracker",
+      "ok": true,
+      "final_url": "https://signal.org/docs/specifications/doubleratchet/",
+      "sha256": "8df37e8845a1e29e6e62eb641ae984cf0ec45e6122bc05ddb14d8cd19e4137e2",
+      "bytes": 99931,
+      "chars": 63982,
+      "truncated": false
+     }
+    ],
+    "model_answer": {
+     "overall_note": ""
+    },
+    "usage": {
+     "estimated_cost_usd": 0
+    },
+    "layers": [
+     {
+      "id": "L1",
+      "status": "unknown",
+      "evidence": "none",
+      "source": "none",
+      "quote": "",
+      "reasoning": "No matching sentence in the documents.",
+      "flags": []
+     },
+     {
+      "id": "L2",
+      "status": "pq",
+      "evidence": "documented",
+      "source": "D2",
+      "quote": "Typically the parties will use some key agreement protocol (such as PQXDH [1] ) to agree on the shared secret key.",
+      "reasoning": "Sentence mentions this layer's topic and 'PQXDH'.",
+      "source_url": "https://signal.org/docs/specifications/doubleratchet/",
+      "flags": []
+     },
+     {
+      "id": "L3",
+      "status": "pq",
+      "evidence": "documented",
+      "source": "D2",
+      "quote": "The AD output from PQXDH becomes the AD input to ratchet protocol encryption and decryption (see Section 3.4 and Section 3.5 ).",
+      "reasoning": "Sentence mentions this layer's topic and 'PQXDH'.",
+      "source_url": "https://signal.org/docs/specifications/doubleratchet/",
+      "flags": []
+     },
+     {
+      "id": "L4",
+      "status": "unknown",
+      "evidence": "none",
+      "source": "none",
+      "quote": "",
+      "reasoning": "No matching sentence in the documents.",
+      "flags": []
+     },
+     {
+      "id": "L5",
+      "status": "classical",
+      "evidence": "documented",
+      "source": "D1",
+      "quote": "Authentication in PQXDH is not quantum-secure.",
+      "reasoning": "Sentence mentions this layer's topic and 'not quantum-secure'.",
+      "source_url": "https://signal.org/docs/specifications/pqxdh/",
+      "flags": []
+     },
+     {
+      "id": "L6",
+      "status": "classical",
+      "evidence": "inferred",
+      "source": "D1",
+      "quote": "For example, they may compare public key fingerprints manually, or by scanning a QR code.",
+      "reasoning": "Identity keys (L5) are classical and this describes the layer with no post-quantum signature, so it inherits classical authentication.",
+      "source_url": "https://signal.org/docs/specifications/pqxdh/",
+      "flags": []
+     },
+     {
+      "id": "L7",
+      "status": "unknown",
+      "evidence": "none",
+      "source": "none",
+      "quote": "",
+      "reasoning": "No matching sentence in the documents.",
+      "flags": []
+     },
+     {
+      "id": "L8",
+      "status": "unknown",
+      "evidence": "none",
+      "source": "none",
+      "quote": "",
+      "reasoning": "No matching sentence in the documents.",
+      "flags": []
+     }
+    ],
+    "grade": "B",
+    "flag_count": 0
+   }
   },
   "ai": {
    "status": "skipped"
