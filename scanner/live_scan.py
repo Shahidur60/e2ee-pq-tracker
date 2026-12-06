@@ -157,6 +157,7 @@ def main():
            "steps": {"tls": {"status": "pending" if req["hosts"] else "skipped"},
                      "apk": {"status": "pending" if req["apk"] else "skipped"},
                      "code": {"status": "pending" if req["repo"] else "skipped"},
+                     "rules": {"status": "pending"},
                      "ai": {"status": "pending" if req["ai"] else "skipped"}}}
     if not req["app"]:
         res.update(status="error", error="; ".join(notes))
@@ -185,6 +186,13 @@ def main():
         scans["apk"] = step("apk", lambda: scan_apk(req["apk"], UA))
     if req["repo"]:
         step("code", lambda: code_scan({"repo": req["repo"]}))
+    # Free rule-based assessment: always runs, no AI, no cost
+    import agent as _agent
+    import rules_assess
+    apps = json.load(open(os.path.join(os.path.dirname(__file__), "..", "data", "apps.json"), encoding="utf-8"))["apps"]
+    key = req["app"].lower()
+    app_id = next((a["id"] for a in apps if a["id"] == key or a["name"].lower() == key), None) or next((a["id"] for a in apps if a["name"].lower().startswith(key)), None)
+    step("rules", lambda: rules_assess.run(req["app"], app_id, req["docs"], scans, _agent.collect, _agent.verify))
     if req["ai"]:
         from agent import SPEC
         cap = SPEC["limits"]["daily_ai_runs"]

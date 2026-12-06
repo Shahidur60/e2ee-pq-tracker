@@ -6,7 +6,7 @@
 <title>E2EE Post-Quantum Tracker</title>
 <meta name="description" content="Which end-to-end encrypted messaging apps are safe against quantum computers, layer by layer, with daily scans and cited evidence.">
 <script>try{var t=localStorage.getItem("theme");if(t==="dark")document.documentElement.dataset.theme="dark";}catch(e){}</script>
-<link rel="stylesheet" href="assets/style.css?v=3">
+<link rel="stylesheet" href="assets/style.css?v=4">
 <link rel="alternate" type="application/atom+xml" title="Tracker changes" href="feed.xml">
 </head>
 <body>
@@ -65,7 +65,7 @@
             <textarea id="f-docs" rows="2" placeholder="https://example.org/security-whitepaper.pdf"></textarea></label>
           <label>GitHub repository <span class="muted">(owner/name)</span>
             <input id="f-repo" type="text" placeholder="signalapp/libsignal"></label>
-          <label class="inline"><input id="f-ai" type="checkbox" checked> Run the AI assessor (standardized agent, results are a draft until a researcher reviews them)</label>
+          <label class="inline"><input id="f-ai" type="checkbox" checked> Also run the AI assessor if it is switched on (a free rule-based check always runs)</label>
         </div>
       </details>
       <p class="muted small">Scan requests and their results are stored publicly in this project's GitHub repository. Do not enter private links.</p>
@@ -159,6 +159,6 @@
 </footer>
 
 <script src="assets/config.js?v=3"></script>
-<script src="assets/app.js?v=3"></script>
+<script src="assets/app.js?v=4"></script>
 </body>
 </html>

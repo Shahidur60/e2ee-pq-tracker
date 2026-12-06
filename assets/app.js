@@ -316,7 +316,7 @@
   // ---------------------------------------------------------------- live scan (Worker -> GitHub Action)
   const API = (window.SCAN_API || "").replace(/\/+$/, "");
   const live = $("live-result");
-  const STEP_NAME = { tls: "Server TLS test", apk: "APK scan", code: "Code scan", ai: "AI assessor" };
+  const STEP_NAME = { tls: "Server TLS test", apk: "APK scan", code: "Code scan", rules: "Rule-based check (free)", ai: "AI assessor" };
   const SUB = { discover: "searching for official documents", collect: "downloading documents", assess: "filling the rubric" };
   let pollTimer = null;
 
@@ -403,6 +403,8 @@
     const c = steps.code && steps.code.result;
     if (c) h += `<h5>Code: ${esc(c.repo)}</h5><p>Files mentioning post-quantum key exchange: ${refs(c, "pq_kem")} · post-quantum signatures: ${refs(c, "pq_sig")}${c.commit ? ` <span class="muted">(commit ${esc(String(c.commit).slice(0, 10))})</span>` : ""}</p>`;
 
+    const ru = steps.rules && steps.rules.result;
+    if (ru) h += renderAi(ru, req.app);
     const ai = steps.ai && steps.ai.result;
     if (ai) h += renderAi(ai, req.app);
     return h + `</div>`;
@@ -427,11 +429,13 @@
   }
 
   function renderAi(ai, appName) {
-    if (!ai.ok) return `<h5>AI assessor</h5><p class="no">${esc(ai.error || "failed")}</p>`;
+    const isRules = ai.kind === "rules";
+    if (!ai.ok) return `<h5>${isRules ? "Rule-based check" : "AI assessor"}</h5><p class="no">${esc(ai.error || "failed")}</p>`;
     const tracked = resolveApp(appName || "");
     const docs = (ai.documents || []).filter((x) => x.ok);
-    let h = `<h5>AI assessor draft <span class="grade g-${esc(ai.grade)}">${esc(ai.grade)}</span> <span class="tag notable">Not reviewed</span></h5>
-      <p class="muted small">${esc(ai.agent.name)} v${esc(ai.agent.version)} · ${esc(ai.agent.model)} · spec ${esc(ai.spec_sha256)} · ${ai.flag_count} automatic correction${ai.flag_count === 1 ? "" : "s"} · about $${ai.usage.estimated_cost_usd}</p>`;
+    let h = `<h5>${isRules ? "Rule-based draft" : "AI assessor draft"} <span class="grade g-${esc(ai.grade)}">${esc(ai.grade)}</span> <span class="tag notable">Not reviewed</span></h5>
+      <p class="muted small">${esc(ai.agent.name)} v${esc(ai.agent.version)} · ${esc(ai.agent.model)} · rules ${esc(ai.spec_sha256)} · ${ai.flag_count} automatic correction${ai.flag_count === 1 ? "" : "s"}${ai.usage && ai.usage.estimated_cost_usd ? ` · about $${ai.usage.estimated_cost_usd}` : " · free"}</p>
+      ${isRules ? `<p class="muted small">Fixed keyword rules (<a href="${REPO}/blob/main/agent/rules.json">agent/rules.json</a>): the same documents always give the same answer. Rules cannot understand meaning, so treat this as a first pass.</p>` : ""}`;
     const mA = ai.model_answer || {};
     if (mA.e2ee) h += `<p>End-to-end encryption: <strong>${esc(mA.e2ee)}</strong>. ${esc(mA.e2ee_note || "")} ${mA.protocol ? `<span class="muted">Protocol: ${esc(mA.protocol)}.</span>` : ""}</p>`;
     h += `<div class="table-scroll"><table class="plain"><thead><tr><th>Layer</th><th>AI draft</th>${tracked ? "<th>Tracker (reviewed)</th>" : ""}<th>Evidence</th><th>Quote and reasoning</th></tr></thead><tbody>` +
@@ -442,7 +446,7 @@
           <td>${l.quote ? `<q>${esc(l.quote)}</q><br>` : ""}<span class="muted small">${esc(l.reasoning)}</span>${(l.flags || []).length ? `<br><span class="no small">${l.flags.map(esc).join("; ")}</span>` : ""}</td></tr>`;
       }).join("") + `</tbody></table></div>`;
     h += `<p class="muted small">Documents read: ${docs.length ? docs.map((x) => `${esc(x.id)} <a href="${esc(x.url)}">${esc(x.title || x.url)}</a>${x.truncated ? " (first part only)" : ""}`).join(" · ") : "none could be downloaded"}.
-      Every quote was checked word for word against these documents by code; quotes that did not match were discarded. ${esc(mA.overall_note || "")}</p>`;
+      Every quote was checked word for word against these documents by code. ${esc(mA.overall_note || "")}</p>`;
     return h;
   }
 

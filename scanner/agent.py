@@ -17,8 +17,6 @@ import re
 import unicodedata
 from pathlib import Path
 
-import anthropic
-
 from scan import ROOT, UA, fetch, html_text, pdf_text
 
 SPEC = json.loads((ROOT / "agent" / "spec.json").read_text(encoding="utf-8"))
@@ -153,8 +151,10 @@ def discover(client, usage: Usage, app: str, hint_hosts: list[str]) -> dict:
 
 
 # ------------------------------------------------------------------ step 2: collect (no model)
-def collect(urls: list[dict]) -> list[dict]:
+def collect(urls: list[dict], max_chars: int | None = None, max_docs: int | None = None) -> list[dict]:
     lim = SPEC["limits"]
+    max_chars = max_chars or lim["max_chars_per_document"]
+    max_docs = max_docs or lim["max_documents"]
     docs, done = [], set()
     for u in urls:
         url = (u.get("url") or "").strip()
@@ -175,12 +175,12 @@ def collect(urls: list[dict]) -> list[dict]:
                 continue
             text = re.sub(r"[ \t]+", " ", text)
             d.update(ok=True, final_url=final, sha256=hashlib.sha256(data).hexdigest(), bytes=len(data), chars=len(text),
-                     truncated=len(text) > lim["max_chars_per_document"])
-            d["text"] = text[: lim["max_chars_per_document"]]
+                     truncated=len(text) > max_chars)
+            d["text"] = text[:max_chars]
         except Exception as e:  # noqa: BLE001
             d.update(ok=False, error=f"{type(e).__name__}: {e}"[:200])
         docs.append(d)
-        if sum(1 for x in docs if x.get("ok")) >= lim["max_documents"]:
+        if sum(1 for x in docs if x.get("ok")) >= max_docs:
             break
     # renumber so ids are contiguous over usable documents
     usable = [d for d in docs if d.get("ok")]
@@ -315,6 +315,7 @@ def run(app: str, user_docs: list[str], scans: dict, hint_hosts: list[str], prog
     usage = Usage()
     out = {"agent": {k: SPEC[k] for k in ("name", "version", "model", "effort")},
            "spec_sha256": hashlib.sha256((ROOT / "agent" / "spec.json").read_bytes() + (ROOT / "agent" / "system_prompt.md").read_bytes()).hexdigest()[:16]}
+    import anthropic
     client = anthropic.Anthropic(max_retries=3, timeout=600)
     try:
         progress("discover", {"status": "running"})
@@ -330,11 +331,8 @@ def run(app: str, user_docs: list[str], scans: dict, hint_hosts: list[str], prog
         out["model_answer"] = {k: raw.get(k) for k in ("e2ee", "e2ee_note", "protocol", "overall_note")}
         out.update(verify(raw, docs, scans))
         out["ok"] = True
-    except anthropic.APIStatusError as e:
-        out.update(ok=False, error=f"AI service error {e.status_code}")
-    except anthropic.APIConnectionError:
-        out.update(ok=False, error="could not reach the AI service")
     except Exception as e:  # noqa: BLE001
-        out.update(ok=False, error=f"{type(e).__name__}: {e}"[:200])
+        code = getattr(e, "status_code", None)
+        out.update(ok=False, error=(f"AI service error {code}" if code else f"{type(e).__name__}: {e}"[:200]))
     out["usage"] = usage.report()
     return out

@@ -1,0 +1,83 @@
+{
+  "name": "e2ee-pq-rules",
+  "version": "1.5.0",
+  "description": "Free, deterministic assessor. Same input always gives the same output. It reads the documents sentence by sentence and applies the fixed patterns below; the server and APK scans fill in what documents cannot. Keyword rules cannot understand meaning, so its results are a baseline, labelled as drafts, and reviewed by a researcher before anything enters the tracker.",
+  "method": [
+    "Split each document into sentences.",
+    "Skip sentences that cannot be read reliably: hypothetical or future wording (could, would, might, tempting, consider, future, propose, plan), bibliography entries, headings shorter than 6 words, and text whose words are run together by the PDF extractor.",
+    "All algorithm and topic names are matched as whole words, so 'RSA' does not match inside 'RSAT'.",
+    "A sentence is evidence for a layer when it matches that layer's topic pattern and an algorithm pattern.",
+    "Multi-product documents: if the app is mentioned at least 5 times, a sentence counts only when the app's name (or an alias) appears within 1,200 characters of it. Documents that rarely name the app are treated as dedicated to it.",
+    "Bullet points count as separate sentences, and a sentence about another technology (SSH, VPN, TLS, Wi-Fi, Bluetooth, hardware security chips and similar, see other_tech) is skipped unless it also names the app.",
+    "Post-quantum evidence wins over classical evidence for the same layer, because hybrid designs name both (for example X25519 plus ML-KEM). A sentence with an 'optional' word gives partial instead of pq.",
+    "A sentence that says something is not post-quantum (a negation such as not, no, without or cannot up to six words before 'post-quantum') counts as classical, not post-quantum.",
+    "For authentication layers (L5-L8), only post-quantum signature names count; KEM names such as ML-KEM protect secrecy, not identity.",
+    "L1 comes from the server TLS scan. If documents say nothing about L2 or L3 but the APK ships post-quantum KEM code, the layer is partial with evidence 'observed (code shipped)'.",
+    "Inference: if identity keys (L5) are classical and a sentence describes verification codes (L6) or device linking (L7) without post-quantum signatures, that layer is classical with evidence 'inferred'.",
+    "The quote is the matching sentence itself (cut to 40 words), so every quote is verbatim by construction; it still passes the same verifier as the AI.",
+    "The grade is computed by the same rule as the website."
+  ],
+  "max_quote_words": 40,
+  "topics": {
+    "L2": "session|key agreement|key exchange|handshake|x3dh|pqxdh|initial key|prekey|pre-key|key establishment|key package|welcome message|encapsulat",
+    "L3": "ratchet|rekey|re-key|key update|forward secrecy|post-compromise|self-heal|healing|epoch",
+    "L4": "backup|history sync|message history|chat history|transfer|restore|archive",
+    "L5": "identity key|long-term key|long term key|identity public key|signing key|mutual authentication|authenticat",
+    "L6": "safety number|security code|security number|fingerprint|key verification|verification code|verify (?:the |a |their |your )?(?:contact|identity|safety|security|keys? of)|scan(?:ning)? (?:a |the )?qr code|compare (?:the )?(?:codes|numbers|keys)",
+    "L7": "link(?:ed|ing)? (?:a )?(?:new )?device|companion device|device linking|add(?:ing)? (?:a )?(?:new )?device|secondary device|linked device",
+    "L8": "key transparency|key directory|auditable key|transparency log|key server|key distribution"
+  },
+  "pq_kem": "ml-kem|mlkem|kyber|x-wing|xwing|sntrup|mceliece|frodokem|pqxdh|pq3|spqr|triple ratchet|pq double ratchet|post-quantum double ratchet",
+  "pq_sig": "ml-dsa|mldsa|dilithium|slh-dsa|sphincs|fn-dsa|falcon-512|falcon-1024|post-quantum signature|pq signature|quantum-resistant signature",
+  "pq_generic": "post-quantum|post quantum|quantum-resistant|quantum resistant|quantum-secure|quantum-safe",
+  "classical": "curve25519|x25519|ed25519|xeddsa|curve448|x448|ed448|ecdh|ecdsa|eddsa|p-256|secp256r1|elliptic curve|elliptic-curve|rsa|diffie-hellman|discrete log|x3dh|dh|finite-field|2048-bit (?:prime|modulus)|ecies",
+  "negation": "(?:not|no|without|cannot|can't|lacks?|isn't|aren't|neither|nor)(?:\\W+\\w+){0,6}?\\W+(?:post-quantum|post quantum|quantum[- ](?:resistant|safe|secure))",
+  "optional": "optional|opt-in|opt in|experimental|beta|when both|if both|if supported|can be enabled|not (?:yet )?enabled by default",
+  "skip_hedge": "\\b(?:could|would|might|tempting|consider(?:ed|ing)?|future|we propose|proposal|plan(?:s|ned)? to|will be|may be added|hypothetical|hope|open (?:research )?problem|for example, if)\\b",
+  "skip_reference": "(?:\\bet al\\b|\\beprint\\b|\\bproceedings\\b|\\barxiv\\b|\\bdoi\\b|\\bcryptology\\b|\\bpp\\. ?\\d|\\bvol\\. ?\\d|^\\s*\\[\\d+\\]|\\(\\d{4}\\)\\.?$|\\b(?:19|20)\\d\\d\\.\\s*$)",
+  "min_words": 6,
+  "max_avg_word_length": 13,
+  "app_context": {
+    "window_chars": 1200,
+    "min_mentions": 5,
+    "aliases": {
+      "imessage": [
+        "imessage",
+        "pq3"
+      ],
+      "google-messages": [
+        "google messages",
+        "rcs"
+      ],
+      "messenger": [
+        "messenger"
+      ],
+      "whatsapp": [
+        "whatsapp"
+      ],
+      "telegram": [
+        "telegram",
+        "secret chat"
+      ],
+      "threema": [
+        "threema"
+      ],
+      "element": [
+        "matrix",
+        "olm",
+        "megolm"
+      ],
+      "simplex": [
+        "simplex"
+      ],
+      "session": [
+        "session"
+      ],
+      "signal": [
+        "signal",
+        "pqxdh"
+      ]
+    }
+  },
+  "other_tech": "ssh|vpn|tls|https|ipsec|wi-?fi|wpa|hotspot|bluetooth|keychain|boot ?rom|secure enclave|filevault|airdrop|apple pay|passkeys?|face id|touch id|optic id|configurator|mdm|webauthn|kerberos|smart card|disk encryption"
+}
