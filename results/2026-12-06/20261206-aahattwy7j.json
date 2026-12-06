@@ -194,7 +194,8 @@
    "status": "skipped"
   },
   "rules": {
-   "status": "pending"
+   "status": "running",
+   "started": "2026-12-06T23:19:55+00:00"
   },
   "ai": {
    "status": "skipped"
