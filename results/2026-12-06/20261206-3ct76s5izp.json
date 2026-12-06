@@ -150,7 +150,8 @@
    }
   },
   "ai": {
-   "status": "pending"
+   "status": "skipped",
+   "reason": "The AI assessor is not configured yet (no API key)."
   }
  }
 }
