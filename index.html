@@ -5,16 +5,19 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>E2EE Post-Quantum Tracker</title>
 <meta name="description" content="Which end-to-end encrypted messaging apps are safe against quantum computers, layer by layer, with daily scans and cited evidence.">
+<script>try{var t=localStorage.getItem("theme");if(t==="dark")document.documentElement.dataset.theme="dark";}catch(e){}</script>
 <link rel="stylesheet" href="assets/style.css">
 <link rel="alternate" type="application/atom+xml" title="Tracker changes" href="feed.xml">
 </head>
 <body>
 <header class="top">
   <div class="wrap">
+    <button id="theme-btn" class="theme-btn" type="button" aria-label="Switch colour theme">Dark mode</button>
     <p class="eyebrow">Research tracker · updated daily</p>
     <h1>E2EE Post-Quantum Tracker</h1>
     <p class="lead" id="lead">Loading the latest scan…</p>
     <nav class="toc">
+      <a href="#glance">At a glance</a>
       <a href="#check">Check an app</a>
       <a href="#apps">Report cards</a>
       <a href="#libraries">Libraries</a>
@@ -31,6 +34,16 @@
   <section id="finding" class="callout">
     <h2>What the evidence shows so far</h2>
     <ul id="findings"></ul>
+  </section>
+
+  <section id="glance">
+    <h2>At a glance</h2>
+    <div class="tiles" id="tiles"></div>
+    <div class="charts2">
+      <div class="chart" id="layer-chart"></div>
+      <div class="chart" id="grade-chart"></div>
+      <div class="chart" id="tls-chart"></div>
+    </div>
   </section>
 
   <section id="check">
@@ -112,7 +125,7 @@
     <h2>Limits</h2>
     <ul>
       <li>The TLS scan sees only servers that speak TLS. Several apps use their own transport (Noise for WhatsApp mobile, MTProto for Telegram), which this scan cannot observe.</li>
-      <li>The code scan covers each repository.s default branch. Code that exists may be disabled, and minified names can hide code.</li>
+      <li>The code scan covers each repository's default branch. Code that exists may be disabled, and minified names can hide code.</li>
       <li>A document that does not mention post-quantum cryptography is evidence it is not described, not proof it is absent from the shipping app.</li>
       <li>Private, enterprise and government apps cannot be scanned directly. The library table covers the shared code most of them are built on.</li>
       <li>Results can depend on where the scan runs: content-delivery networks can answer differently by region. The daily scan runs from GitHub's cloud servers.</li>
