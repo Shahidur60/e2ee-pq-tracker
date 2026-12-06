@@ -1,0 +1,34 @@
+{
+ "id": "20261206-yo1mevdeur",
+ "status": "running",
+ "started": "2026-12-06T23:14:47+00:00",
+ "request": {
+  "app": "Signal",
+  "hosts": [
+   "chat.signal.org"
+  ],
+  "apk": "https://updates.signal.org/android/Signal-Android-website-prod-universal-release-8.37.3.apk",
+  "docs": [],
+  "repo": "signalapp/libsignal",
+  "ai": true
+ },
+ "notes": [],
+ "run_url": "https://github.com/Shahidur60/e2ee-pq-tracker/actions/runs/47714995537",
+ "steps": {
+  "tls": {
+   "status": "pending"
+  },
+  "apk": {
+   "status": "pending"
+  },
+  "code": {
+   "status": "pending"
+  },
+  "rules": {
+   "status": "pending"
+  },
+  "ai": {
+   "status": "pending"
+  }
+ }
+}
