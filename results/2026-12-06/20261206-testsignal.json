@@ -31,8 +31,195 @@
    ]
   },
   "apk": {
-   "status": "running",
-   "started": "2026-12-06T22:29:09+00:00"
+   "status": "done",
+   "finished": "2026-12-06T22:29:26+00:00",
+   "result": {
+    "url": "https://updates.signal.org/android/Signal-Android-website-prod-universal-release-8.37.3.apk",
+    "ok": true,
+    "download": {
+     "bytes": 116400893,
+     "sha256": "20468c91c2ffa3ed18d84c675d10a999c207f69faecd7ffb06e6b2c1dcf0bc49",
+     "final_url": "https://updates.signal.org/android/Signal-Android-website-prod-universal-release-8.37.3.apk"
+    },
+    "manifest": {
+     "versionCode": 178601,
+     "versionName": "8.37.3",
+     "package": "org.thoughtcrime.securesms",
+     "minSdkVersion": 23,
+     "targetSdkVersion": 36
+    },
+    "signing": {
+     "v1": [
+      {
+       "public_key": "rsaEncryption",
+       "key_bits": 1024,
+       "signature_algorithm": "sha1WithRSAEncryption",
+       "subject": "C=US, ST=PA, L=Pittsburgh, O=Whisper Systems, OU=Research and Development, CN=Whisper Systems",
+       "sha256": "29f34e5f27f211b424bc5bf9d67162c0eafba2da35af35c16416fc446276ba26"
+      }
+     ],
+     "v2": [
+      {
+       "public_key": "rsaEncryption",
+       "key_bits": 1024,
+       "signature_algorithm": "sha1WithRSAEncryption",
+       "subject": "C=US, ST=PA, L=Pittsburgh, O=Whisper Systems, OU=Research and Development, CN=Whisper Systems",
+       "sha256": "29f34e5f27f211b424bc5bf9d67162c0eafba2da35af35c16416fc446276ba26"
+      }
+     ],
+     "v3.1": [
+      {
+       "public_key": "rsaEncryption",
+       "key_bits": 4096,
+       "signature_algorithm": "sha256WithRSAEncryption",
+       "subject": "C=US, ST=California, L=Mountain View, jurisdictionC=US, jurisdictionST=Delaware, O=Signal Messenger, LLC, businessCategory=Private Organization, serialNumber=67",
+       "sha256": "4be4f6cd5be844083e900279dc822af65a547fecc26aba7ff1f5203a45518cd8"
+      }
+     ],
+     "v3": [
+      {
+       "public_key": "rsaEncryption",
+       "key_bits": 1024,
+       "signature_algorithm": "sha1WithRSAEncryption",
+       "subject": "C=US, ST=PA, L=Pittsburgh, O=Whisper Systems, OU=Research and Development, CN=Whisper Systems",
+       "sha256": "29f34e5f27f211b424bc5bf9d67162c0eafba2da35af35c16416fc446276ba26"
+      }
+     ]
+    },
+    "files": {
+     "dex": 6,
+     "native_libs": 48,
+     "abis": [
+      "arm64-v8a",
+      "armeabi-v7a",
+      "x86",
+      "x86_64"
+     ]
+    },
+    "bytes_scanned": 79400228,
+    "libraries": {
+     "libsignal": {
+      "note": "Signal Protocol library (PQXDH and SPQR in recent versions)",
+      "found_in": [
+       "native library name",
+       "dex"
+      ]
+     },
+     "Conscrypt / BoringSSL": {
+      "note": "TLS provider; may offer ML-KEM hybrids for transport",
+      "found_in": [
+       "native library name",
+       "dex"
+      ]
+     },
+     "WebRTC": {
+      "note": "Calls; DTLS-SRTP transport",
+      "found_in": [
+       "dex"
+      ]
+     }
+    },
+    "pq_terms": {
+     "ML-KEM / Kyber": {
+      "dex": 394,
+      "native": 183,
+      "examples": [
+       "classes.dex",
+       "classes2.dex",
+       "classes3.dex"
+      ]
+     },
+     "X-Wing": {
+      "dex": 30,
+      "native": 14,
+      "examples": [
+       "classes2.dex",
+       "lib/arm64-v8a/libconscrypt_jni.so",
+       "lib/arm64-v8a/libringrtc_rffi.so"
+      ]
+     },
+     "HQC": {
+      "dex": 1,
+      "native": 1,
+      "examples": [
+       "classes5.dex",
+       "lib/arm64-v8a/libsignal_jni.so"
+      ]
+     },
+     "ML-DSA / Dilithium": {
+      "dex": 94,
+      "native": 218,
+      "examples": [
+       "classes2.dex",
+       "classes4.dex",
+       "lib/arm64-v8a/libconscrypt_jni.so"
+      ]
+     },
+     "SLH-DSA / SPHINCS+": {
+      "dex": 18,
+      "native": 49,
+      "examples": [
+       "classes2.dex",
+       "lib/arm64-v8a/libconscrypt_jni.so",
+       "lib/arm64-v8a/libsignal_jni.so"
+      ]
+     },
+     "PQXDH": {
+      "dex": 0,
+      "native": 1,
+      "examples": [
+       "lib/arm64-v8a/libsignal_jni.so"
+      ]
+     },
+     "SPQR / Triple Ratchet": {
+      "dex": 7,
+      "native": 34,
+      "examples": [
+       "classes2.dex",
+       "classes3.dex",
+       "lib/arm64-v8a/libsignal_jni.so"
+      ]
+     },
+     "PQ3": {
+      "dex": 12,
+      "native": 5,
+      "examples": [
+       "classes.dex",
+       "classes3.dex",
+       "classes4.dex"
+      ]
+     },
+     "libcrux": {
+      "dex": 0,
+      "native": 11,
+      "examples": [
+       "lib/arm64-v8a/libsignal_jni.so"
+      ]
+     }
+    },
+    "classical_terms": {
+     "X25519 / Curve25519": {
+      "dex": 51,
+      "native": 58
+     },
+     "Ed25519": {
+      "dex": 37,
+      "native": 16
+     },
+     "P-256 / secp256r1": {
+      "dex": 5,
+      "native": 16
+     },
+     "RSA": {
+      "dex": 29,
+      "native": 17
+     },
+     "Finite-field DH": {
+      "dex": 2,
+      "native": 6
+     }
+    }
+   }
   },
   "code": {
    "status": "skipped"
