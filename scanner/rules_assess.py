@@ -55,20 +55,26 @@ def _cut(sentence: str, m: re.Match) -> str:
     return " ".join(words[start:start + n])
 
 
+def _topic_apart(lid: str, s: str, m: re.Match) -> bool:
+    """The layer's topic must be named separately from the algorithm: 'PQXDH has deniability'
+    names PQXDH (both a topic and an algorithm word) but says nothing about session setup."""
+    return any(t.end() <= m.start() or t.start() >= m.end() for t in TOPIC[lid].finditer(s))
+
+
 def classify(lid: str, s: str):
     """Return (kind, match) for one sentence and layer, kind in pq/partial/classical, or None."""
     if not TOPIC[lid].search(s):
         return None
-    if RX["negation"].search(s):
-        m = RX["negation"].search(s)
-        return "classical", m
+    neg = RX["negation"].search(s)
+    if neg:
+        return ("classical", neg) if _topic_apart(lid, s, neg) else None
     pq = RX["pq_sig"].search(s) if lid in AUTH else (RX["pq_kem"].search(s) or RX["pq_sig"].search(s))
     if not pq and RX["pq_generic"].search(s) and not (lid in AUTH and RX["pq_kem"].search(s)):
         pq = RX["pq_generic"].search(s)
-    if pq:
+    if pq and _topic_apart(lid, s, pq):
         return ("partial" if RX["optional"].search(s) else "pq"), pq
     cl = RX["classical"].search(s)
-    if cl:
+    if cl and not pq and _topic_apart(lid, s, cl):
         return "classical", cl
     return None
 
@@ -119,8 +125,9 @@ def assess(docs: list[dict], scans: dict, names: list[str] | None = None) -> dic
                 rank = {"pq": 3, "partial": 2, "classical": 1}[kind]
                 cur = best.get(lid)
                 # higher kind wins; on a tie the shorter (more specific) sentence wins; then document order
-                if not cur or rank > cur["rank"] or (rank == cur["rank"] and len(s) < cur["len"]):
-                    best[lid] = {"rank": rank, "len": len(s), "status": kind, "source": d["id"], "quote": _cut(s, m),
+                key = (rank, -len(s))
+                if not cur or key > cur["key"]:
+                    best[lid] = {"key": key, "status": kind, "source": d["id"], "quote": _cut(s, m),
                                  "reasoning": f"Sentence mentions this layer's topic and '{m.group(0)}'."}
     layers = []
     for l in LAYERS:

@@ -438,7 +438,7 @@
       ${isRules ? `<p class="muted small">Fixed keyword rules (<a href="${REPO}/blob/main/agent/rules.json">agent/rules.json</a>): the same documents always give the same answer. Rules cannot understand meaning, so treat this as a first pass.</p>` : ""}`;
     const mA = ai.model_answer || {};
     if (mA.e2ee) h += `<p>End-to-end encryption: <strong>${esc(mA.e2ee)}</strong>. ${esc(mA.e2ee_note || "")} ${mA.protocol ? `<span class="muted">Protocol: ${esc(mA.protocol)}.</span>` : ""}</p>`;
-    h += `<div class="table-scroll"><table class="plain"><thead><tr><th>Layer</th><th>AI draft</th>${tracked ? "<th>Tracker (reviewed)</th>" : ""}<th>Evidence</th><th>Quote and reasoning</th></tr></thead><tbody>` +
+    h += `<div class="table-scroll"><table class="plain"><thead><tr><th>Layer</th><th>${isRules ? "Rule draft" : "AI draft"}</th>${tracked ? "<th>Tracker (reviewed)</th>" : ""}<th>Evidence</th><th>Quote and reasoning</th></tr></thead><tbody>` +
       ai.layers.map((l) => {
         const L = LAYERS.find((x) => x.id === l.id) || { name: "" };
         const tr = tracked ? layerStatus(tracked, l.id) : null;
