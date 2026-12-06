@@ -2,7 +2,7 @@
  {
   "date": "2026-12-06",
   "tls_scanned": 15,
-  "tls_pq": 15,
+  "tls_pq": 14,
   "repos_with_pq_kem": 6,
   "repos_with_pq_sig": 3,
   "docs_mentioning_pq": 4
