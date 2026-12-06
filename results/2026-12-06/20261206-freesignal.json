@@ -37,7 +37,8 @@
    "status": "skipped"
   },
   "rules": {
-   "status": "pending"
+   "status": "running",
+   "started": "2026-12-06T22:46:38+00:00"
   },
   "ai": {
    "status": "pending"
