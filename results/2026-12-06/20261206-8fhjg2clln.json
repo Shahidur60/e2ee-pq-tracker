@@ -37,8 +37,121 @@
    "status": "skipped"
   },
   "rules": {
-   "status": "running",
-   "started": "2026-12-06T23:21:10+00:00"
+   "status": "done",
+   "finished": "2026-12-06T23:21:16+00:00",
+   "result": {
+    "ok": true,
+    "kind": "rules",
+    "agent": {
+     "name": "e2ee-pq-rules",
+     "version": "1.6.0",
+     "model": "fixed rules (no AI)",
+     "effort": "-"
+    },
+    "spec_sha256": "acdd753ea944523f",
+    "documents": [
+     {
+      "id": "D1",
+      "url": "https://www.whatsapp.com/security/WhatsApp-Security-Whitepaper.pdf",
+      "title": "WhatsApp Encryption Overview (technical white paper)",
+      "origin": "tracker",
+      "pages": 40,
+      "ok": true,
+      "final_url": "https://scontent.xx.fbcdn.net/v/t39.8562-6/871795314_1758118625263288_7193349538318804642_n.pdf?_nc_cat=111&ccb=1-7&_nc_sid=e280be&_nc_ohc=qXzhk8lAMWsQ7kNvwHvlBH2&_nc_oc=AdqcMsabgCskv7PQ2orFnEO97fc2ExK1x8OfQH_3bZAhPVq1tWGL78FX9Ie3ud9a0iA&_nc_zt=14&_nc_ht=scontent.xx&_nc_gid=_97x7y518IROWZfN2rlO2w&_nc_ss=7b30f&oh=00_AQWFV-UE_wHmyT2cees6wWG3tqpA-5Y7gdXPcMyMamy7AQ&oe=6B1BCC76",
+      "sha256": "d4f7e87d2043246d4d4c9f20493114f335f5e68bda033ff30f5917da9af13546",
+      "bytes": 1482217,
+      "chars": 100118,
+      "truncated": false
+     }
+    ],
+    "model_answer": {
+     "overall_note": ""
+    },
+    "usage": {
+     "estimated_cost_usd": 0
+    },
+    "layers": [
+     {
+      "id": "L1",
+      "status": "pq",
+      "evidence": "observed",
+      "source": "scan:tls",
+      "quote": "",
+      "reasoning": "Key exchange negotiated by the servers tested.",
+      "flags": []
+     },
+     {
+      "id": "L2",
+      "status": "classical",
+      "evidence": "documented",
+      "source": "D1",
+      "quote": "The lower entropy C companion is used to facilitate an encrypted ECDH Key exchange between primary and companion to yield a high entropy AES256 shared key (linkCodePairingKeyBundleEncryptionKey) .",
+      "reasoning": "Sentence mentions this layer's topic and 'ECDH'.",
+      "source_url": "https://www.whatsapp.com/security/WhatsApp-Security-Whitepaper.pdf",
+      "flags": []
+     },
+     {
+      "id": "L3",
+      "status": "classical",
+      "evidence": "documented",
+      "source": "D1",
+      "quote": "OCTOBER 30, 2026 provides forward secrecy through the combination of both an immediate “hash ratchet” and a round trip “DH ratchet.” Calculating a Message Key from a Chain Key Each time a new Message Key is needed by a message",
+      "reasoning": "Sentence mentions this layer's topic and 'DH'.",
+      "source_url": "https://www.whatsapp.com/security/WhatsApp-Security-Whitepaper.pdf",
+      "flags": []
+     },
+     {
+      "id": "L4",
+      "status": "unknown",
+      "evidence": "none",
+      "source": "none",
+      "quote": "",
+      "reasoning": "No matching sentence in the documents.",
+      "flags": []
+     },
+     {
+      "id": "L5",
+      "status": "classical",
+      "evidence": "documented",
+      "source": "D1",
+      "quote": "Identity Key Pair – A long-term Curve25519 key pair, generated at install time.",
+      "reasoning": "Sentence mentions this layer's topic and 'Curve25519'.",
+      "source_url": "https://www.whatsapp.com/security/WhatsApp-Security-Whitepaper.pdf",
+      "flags": []
+     },
+     {
+      "id": "L6",
+      "status": "classical",
+      "evidence": "inferred",
+      "source": "D1",
+      "quote": "The transmission of this key from companion devices to the primary device is done by scanning a QR code.",
+      "reasoning": "Identity keys (L5) are classical and this describes the layer with no post-quantum signature, so it inherits classical authentication.",
+      "source_url": "https://www.whatsapp.com/security/WhatsApp-Security-Whitepaper.pdf",
+      "flags": []
+     },
+     {
+      "id": "L7",
+      "status": "classical",
+      "evidence": "documented",
+      "source": "D1",
+      "quote": "Account Signature A Curve25519 signature computed over a ﬁxed preﬁx, Linking Metadata, and companion device’s public Identity Key using a primary device’s Identity Key .",
+      "reasoning": "Sentence mentions this layer's topic and 'Curve25519'.",
+      "source_url": "https://www.whatsapp.com/security/WhatsApp-Security-Whitepaper.pdf",
+      "flags": []
+     },
+     {
+      "id": "L8",
+      "status": "unknown",
+      "evidence": "none",
+      "source": "none",
+      "quote": "",
+      "reasoning": "No matching sentence in the documents.",
+      "flags": []
+     }
+    ],
+    "grade": "D",
+    "flag_count": 0
+   }
   },
   "ai": {
    "status": "pending"
