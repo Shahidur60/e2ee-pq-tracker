@@ -154,7 +154,8 @@
    }
   },
   "ai": {
-   "status": "pending"
+   "status": "skipped",
+   "reason": "The AI assessor is not configured yet (no API key)."
   }
  },
  "openssl": "OpenSSL 3.5.10 1 Dec 2026 (Library: OpenSSL 3.5.10 1 Dec 2026)"
