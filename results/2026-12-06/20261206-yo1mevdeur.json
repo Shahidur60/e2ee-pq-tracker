@@ -222,8 +222,46 @@
    }
   },
   "code": {
-   "status": "running",
-   "started": "2026-12-06T23:15:07+00:00"
+   "status": "done",
+   "finished": "2026-12-06T23:15:10+00:00",
+   "result": {
+    "repo": "signalapp/libsignal",
+    "commit": "10415b1cce9e96880e6c0161d0380ec133790efc",
+    "branch": "main",
+    "commit_date": "2026-12-04T16:09:07-05:00",
+    "files": 1868,
+    "pq_kem": {
+     "count": 119,
+     "source_files": 68,
+     "examples": [
+      {
+       "path": "java/client/src/main/java/org/signal/libsignal/net/AuthKeysService.kt",
+       "url": "https://github.com/signalapp/libsignal/blob/10415b1cce9e96880e6c0161d0380ec133790efc/java/client/src/main/java/org/signal/libsignal/net/AuthKeysService.kt"
+      },
+      {
+       "path": "java/shared/java/org/signal/libsignal/internal/Native.kt",
+       "url": "https://github.com/signalapp/libsignal/blob/10415b1cce9e96880e6c0161d0380ec133790efc/java/shared/java/org/signal/libsignal/internal/Native.kt"
+      },
+      {
+       "path": "java/shared/java/org/signal/libsignal/protocol/kem/KEMKeyPair.kt",
+       "url": "https://github.com/signalapp/libsignal/blob/10415b1cce9e96880e6c0161d0380ec133790efc/java/shared/java/org/signal/libsignal/protocol/kem/KEMKeyPair.kt"
+      },
+      {
+       "path": "java/shared/java/org/signal/libsignal/protocol/kem/KEMKeyType.kt",
+       "url": "https://github.com/signalapp/libsignal/blob/10415b1cce9e96880e6c0161d0380ec133790efc/java/shared/java/org/signal/libsignal/protocol/kem/KEMKeyType.kt"
+      },
+      {
+       "path": "java/shared/java/org/signal/libsignal/protocol/kem/KEMPublicKey.kt",
+       "url": "https://github.com/signalapp/libsignal/blob/10415b1cce9e96880e6c0161d0380ec133790efc/java/shared/java/org/signal/libsignal/protocol/kem/KEMPublicKey.kt"
+      }
+     ]
+    },
+    "pq_sig": {
+     "count": 0,
+     "source_files": 0,
+     "examples": []
+    }
+   }
   },
   "rules": {
    "status": "pending"
