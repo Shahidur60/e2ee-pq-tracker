@@ -37,8 +37,131 @@
    "status": "skipped"
   },
   "rules": {
-   "status": "running",
-   "started": "2026-12-06T23:09:05+00:00"
+   "status": "done",
+   "finished": "2026-12-06T23:09:06+00:00",
+   "result": {
+    "ok": true,
+    "kind": "rules",
+    "agent": {
+     "name": "e2ee-pq-rules",
+     "version": "1.5.0",
+     "model": "fixed rules (no AI)",
+     "effort": "-"
+    },
+    "spec_sha256": "7956a9b88c4a6b7c",
+    "documents": [
+     {
+      "id": "D1",
+      "url": "https://signal.org/docs/specifications/pqxdh/",
+      "title": "Signal PQXDH specification",
+      "origin": "tracker",
+      "ok": true,
+      "final_url": "https://signal.org/docs/specifications/pqxdh/",
+      "sha256": "3f5d344826e2c18cbbc773479c5a410a6b4e0941b61605e555fc3f3acce43def",
+      "bytes": 69290,
+      "chars": 39698,
+      "truncated": false
+     },
+     {
+      "id": "D2",
+      "url": "https://signal.org/docs/specifications/doubleratchet/",
+      "title": "Signal Double Ratchet specification",
+      "origin": "tracker",
+      "ok": true,
+      "final_url": "https://signal.org/docs/specifications/doubleratchet/",
+      "sha256": "45a79334e1b41841a7d6de50d43faf40b018bf89e6329dc653cbb2c4c899fe81",
+      "bytes": 99931,
+      "chars": 63982,
+      "truncated": false
+     }
+    ],
+    "model_answer": {
+     "overall_note": ""
+    },
+    "usage": {
+     "estimated_cost_usd": 0
+    },
+    "layers": [
+     {
+      "id": "L1",
+      "status": "pq",
+      "evidence": "observed",
+      "source": "scan:tls",
+      "quote": "",
+      "reasoning": "Key exchange negotiated by the servers tested.",
+      "flags": []
+     },
+     {
+      "id": "L2",
+      "status": "pq",
+      "evidence": "documented",
+      "source": "D1",
+      "quote": "PQXDH has some forms of cryptographic deniability.",
+      "reasoning": "Sentence mentions this layer's topic and 'PQXDH'.",
+      "source_url": "https://signal.org/docs/specifications/pqxdh/",
+      "flags": []
+     },
+     {
+      "id": "L3",
+      "status": "pq",
+      "evidence": "documented",
+      "source": "D2",
+      "quote": "The hybridization technique used to construct the Triple Ratchet was introduced and analyzed in [17] .",
+      "reasoning": "Sentence mentions this layer's topic and 'Triple Ratchet'.",
+      "source_url": "https://signal.org/docs/specifications/doubleratchet/",
+      "flags": []
+     },
+     {
+      "id": "L4",
+      "status": "unknown",
+      "evidence": "none",
+      "source": "none",
+      "quote": "",
+      "reasoning": "No matching sentence in the documents.",
+      "flags": []
+     },
+     {
+      "id": "L5",
+      "status": "classical",
+      "evidence": "documented",
+      "source": "D1",
+      "quote": "Authentication in PQXDH is not quantum-secure.",
+      "reasoning": "Sentence mentions this layer's topic and 'not quantum-secure'.",
+      "source_url": "https://signal.org/docs/specifications/pqxdh/",
+      "flags": []
+     },
+     {
+      "id": "L6",
+      "status": "classical",
+      "evidence": "inferred",
+      "source": "D1",
+      "quote": "For example, they may compare public key fingerprints manually, or by scanning a QR code.",
+      "reasoning": "Identity keys (L5) are classical and this describes the layer with no post-quantum signature, so it inherits classical authentication.",
+      "source_url": "https://signal.org/docs/specifications/pqxdh/",
+      "flags": []
+     },
+     {
+      "id": "L7",
+      "status": "unknown",
+      "evidence": "none",
+      "source": "none",
+      "quote": "",
+      "reasoning": "No matching sentence in the documents.",
+      "flags": []
+     },
+     {
+      "id": "L8",
+      "status": "unknown",
+      "evidence": "none",
+      "source": "none",
+      "quote": "",
+      "reasoning": "No matching sentence in the documents.",
+      "flags": []
+     }
+    ],
+    "grade": "B",
+    "flag_count": 0
+   }
   },
   "ai": {
    "status": "pending"
