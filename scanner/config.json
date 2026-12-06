@@ -1,0 +1,69 @@
+{
+  "user_agent": "e2ee-pq-tracker/0.1 (+https://github.com/Shahidur60/e2ee-pq-tracker; research scanner, one request per target per day)",
+  "tls_targets": [
+    {"host": "web.whatsapp.com", "app": "whatsapp", "role": "web client"},
+    {"host": "chat.signal.org", "app": "signal", "role": "app transport"},
+    {"host": "www.messenger.com", "app": "messenger", "role": "web client"},
+    {"host": "messages.google.com", "app": "google-messages", "role": "web client"},
+    {"host": "web.telegram.org", "app": "telegram", "role": "web client"},
+    {"host": "app.wire.com", "app": "wire", "role": "web client"},
+    {"host": "prod-nginz-https.wire.com", "app": "wire", "role": "app transport"},
+    {"host": "web.threema.ch", "app": "threema", "role": "web client"},
+    {"host": "app.element.io", "app": "element", "role": "web client"},
+    {"host": "matrix-client.matrix.org", "app": "element", "role": "app transport (matrix.org homeserver)"},
+    {"host": "discord.com", "app": "discord", "role": "web client"},
+    {"host": "getsession.org", "app": "session", "role": "project site"},
+    {"host": "simplex.chat", "app": "simplex", "role": "project site"},
+    {"host": "www.viber.com", "app": "viber", "role": "project site"},
+    {"host": "www.icloud.com", "app": "imessage", "role": "web (iCloud)"}
+  ],
+  "code_targets": [
+    {"repo": "signalapp/libsignal", "library": "libsignal", "used_by": "Signal; Signal Protocol implementations"},
+    {"repo": "signalapp/Signal-Android", "app": "signal"},
+    {"repo": "matrix-org/vodozemac", "library": "vodozemac", "used_by": "Element and Matrix clients (Olm/Megolm)"},
+    {"repo": "element-hq/element-web", "app": "element"},
+    {"repo": "openmls/openmls", "library": "OpenMLS", "used_by": "MLS-based apps"},
+    {"repo": "wireapp/core-crypto", "library": "Wire core-crypto", "used_by": "Wire (MLS)"},
+    {"repo": "simplex-chat/simplexmq", "library": "simplexmq", "used_by": "SimpleX Chat"},
+    {"repo": "threema-ch/threema-android", "app": "threema"},
+    {"repo": "session-foundation/session-android", "app": "session"},
+    {"repo": "briar/briar", "app": "briar"},
+    {"repo": "jedisct1/libsodium", "library": "libsodium", "used_by": "many custom E2EE apps"},
+    {"repo": "telegramdesktop/tdesktop", "app": "telegram"}
+  ],
+  "code_patterns": {
+    "pq_kem": "kyber|ml[-_]?kem|xwing|sntrup|mceliece",
+    "pq_sig": "dilithium|ml[-_]?dsa|sphincs|slh[-_]?dsa"
+  },
+  "web_targets": [
+    {"url": "https://web.whatsapp.com/", "app": "whatsapp"},
+    {"url": "https://app.element.io/", "app": "element"},
+    {"url": "https://web.telegram.org/a/", "app": "telegram"},
+    {"url": "https://app.wire.com/", "app": "wire"}
+  ],
+  "doc_targets": [
+    {"id": "whatsapp-whitepaper", "app": "whatsapp", "title": "WhatsApp Encryption Overview (technical white paper)", "url": "https://www.whatsapp.com/security/WhatsApp-Security-Whitepaper.pdf"},
+    {"id": "signal-pqxdh", "app": "signal", "title": "Signal PQXDH specification", "url": "https://signal.org/docs/specifications/pqxdh/"},
+    {"id": "signal-doubleratchet", "app": "signal", "title": "Signal Double Ratchet specification", "url": "https://signal.org/docs/specifications/doubleratchet/"},
+    {"id": "apple-platform-security", "app": "imessage", "title": "Apple Platform Security guide", "url": "https://help.apple.com/pdf/security/en_US/apple-platform-security-guide.pdf"},
+    {"id": "messenger-e2ee", "app": "messenger", "title": "Messenger End-to-End Encryption Overview (Dec 2023)", "url": "https://engineering.fb.com/wp-content/uploads/2023/12/MessengerEnd-to-endEncryptionOverview_12-6-2023.pdf"},
+    {"id": "google-messages-e2ee", "app": "google-messages", "title": "Google Messages E2EE technical paper", "url": "https://www.gstatic.com/messages/papers/messages_e2ee.pdf"},
+    {"id": "threema-crypto", "app": "threema", "title": "Threema Cryptography Whitepaper", "url": "https://threema.com/assets/documents/threema-cryptography-whitepaper.pdf"},
+    {"id": "telegram-e2e", "app": "telegram", "title": "Telegram end-to-end encryption (Secret Chats)", "url": "https://core.telegram.org/api/end-to-end"},
+    {"id": "session-whitepaper", "app": "session", "title": "Session whitepaper (arXiv 2002.04609, 2020)", "url": "https://arxiv.org/pdf/2002.04609"},
+    {"id": "matrix-cs-spec", "app": "element", "title": "Matrix Client-Server API specification", "url": "https://spec.matrix.org/latest/client-server-api/"},
+    {"id": "simplex-pqdr", "app": "simplex", "title": "SimpleX post-quantum double ratchet (pqdr.md)", "url": "https://raw.githubusercontent.com/simplex-chat/simplexmq/stable/protocol/pqdr.md"}
+  ],
+  "doc_keywords": {
+    "post-quantum": "post[- ]?quantum",
+    "quantum": "quantum",
+    "ML-KEM/Kyber": "ml[- _]?kem|kyber",
+    "ML-DSA/Dilithium": "ml[- _]?dsa|dilithium",
+    "PQXDH": "pqxdh",
+    "PQ3": "\\bpq3\\b",
+    "SPQR": "\\bspqr\\b",
+    "sntrup": "sntrup",
+    "Curve25519/X25519": "curve25519|x25519",
+    "P-256/ECDSA": "p-256|ecdsa|secp256r1"
+  }
+}

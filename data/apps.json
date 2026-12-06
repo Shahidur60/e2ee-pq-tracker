@@ -1,0 +1,231 @@
+{
+  "updated": "2026-12-06",
+  "layers": [
+    {"id": "L1", "name": "Transport", "group": "secrecy", "question": "Is the app-to-server connection post-quantum (TLS with ML-KEM, or a post-quantum Noise handshake)?"},
+    {"id": "L2", "name": "Session setup", "group": "secrecy", "question": "Is the first end-to-end key agreement post-quantum (PQXDH, PQ3, a PQ MLS cipher suite)?"},
+    {"id": "L3", "name": "Ratchet", "group": "secrecy", "question": "Does the ongoing ratchet keep mixing in post-quantum secrets (SPQR, PQ3 rekeying, PQ double ratchet)?"},
+    {"id": "L4", "name": "History and backup", "group": "secrecy", "question": "Are device-to-device history sync and encrypted backups post-quantum?"},
+    {"id": "L5", "name": "Identity keys", "group": "auth", "question": "Are long-term identity keys and the signatures over them post-quantum?"},
+    {"id": "L6", "name": "Verification", "group": "auth", "question": "Does the safety number or QR verification cover post-quantum identity material, so that a quantum attacker cannot pass it?"},
+    {"id": "L7", "name": "Device linking", "group": "auth", "question": "Is adding a new device (QR or code linking) authenticated with post-quantum crypto?"},
+    {"id": "L8", "name": "Key directory", "group": "auth", "question": "Are key-transparency or key-directory signatures post-quantum?"}
+  ],
+  "sources": {
+    "wa-wp": {"title": "WhatsApp Encryption Overview, v10 (Oct 30, 2026)", "url": "https://www.whatsapp.com/security/WhatsApp-Security-Whitepaper.pdf"},
+    "eff-2026": {"title": "EFF: What This Week's Cryptography News Means for You (Dec 3, 2026)", "url": "https://www.eff.org/deeplinks/2026/12/what-weeks-cryptography-news-means-you"},
+    "signal-pqxdh": {"title": "Signal PQXDH specification", "url": "https://signal.org/docs/specifications/pqxdh/"},
+    "signal-dr": {"title": "Signal Double Ratchet specification (Triple Ratchet with SPQR)", "url": "https://signal.org/docs/specifications/doubleratchet/"},
+    "codaspy24": {"title": "Alatawi and Saxena, Automating Key Fingerprint Comparisons in Secure Mobile Messaging Apps, CODASPY 2024", "url": "https://doi.org/10.1145/3626232.3653251"},
+    "apple-psg": {"title": "Apple Platform Security guide", "url": "https://help.apple.com/pdf/security/en_US/apple-platform-security-guide.pdf"},
+    "messenger-wp": {"title": "Messenger End-to-End Encryption Overview (Dec 2023)", "url": "https://engineering.fb.com/wp-content/uploads/2023/12/MessengerEnd-to-endEncryptionOverview_12-6-2023.pdf"},
+    "gmsg-wp": {"title": "Google Messages E2EE technical paper", "url": "https://www.gstatic.com/messages/papers/messages_e2ee.pdf"},
+    "threema-wp": {"title": "Threema Cryptography Whitepaper", "url": "https://threema.com/assets/documents/threema-cryptography-whitepaper.pdf"},
+    "telegram-e2e": {"title": "Telegram end-to-end encryption (Secret Chats)", "url": "https://core.telegram.org/api/end-to-end"},
+    "matrix-spec": {"title": "Matrix Client-Server API specification", "url": "https://spec.matrix.org/latest/client-server-api/"},
+    "session-wp": {"title": "Session whitepaper (arXiv 2002.04609, 2020)", "url": "https://arxiv.org/abs/2002.04609"},
+    "simplex-pqdr": {"title": "SimpleX post-quantum double ratchet (pqdr.md)", "url": "https://github.com/simplex-chat/simplexmq/blob/stable/protocol/pqdr.md"}
+  },
+  "apps": [
+    {
+      "id": "whatsapp", "name": "WhatsApp", "tier": "Mass market", "protocol": "Signal Protocol (Meta implementation)",
+      "summary": "Every end-to-end layer in the v10 whitepaper is Curve25519; the whitepaper never mentions post-quantum. Meta told EFF in Dec 2026 a post-quantum rollout is in progress, with no details published.",
+      "layers": {
+        "L1": {"status": "partial", "evidence": "documented", "note": "Mobile app transport is Noise Pipes with Curve25519 (p.35). The web client's outer TLS (web.whatsapp.com) negotiates X25519MLKEM768 in our scan.", "sources": ["wa-wp"], "scan_hosts": ["web.whatsapp.com"]},
+        "L2": {"status": "classical", "evidence": "documented", "note": "Session setup is four Curve25519 ECDH operations (X3DH-style), p.14.", "sources": ["wa-wp"]},
+        "L3": {"status": "classical", "evidence": "documented", "note": "\"A new ECDH agreement is performed with each message roundtrip\" (p.15). No post-quantum ratchet.", "sources": ["wa-wp"]},
+        "L4": {"status": "classical", "evidence": "documented", "note": "History sync to a new device reuses the same Signal-session encryption (p.20). Encrypted backups have a separate whitepaper, not yet assessed.", "sources": ["wa-wp"]},
+        "L5": {"status": "classical", "evidence": "documented", "note": "Identity Key, Signed Pre Key and One-Time Pre Keys are Curve25519 key pairs (p.4).", "sources": ["wa-wp"]},
+        "L6": {"status": "classical", "evidence": "documented", "note": "The 60-digit number is SHA-512 over the Curve25519 identity keys (p.33). A quantum attacker who derives the private identity key keeps the same public key, so the number still matches.", "sources": ["wa-wp"]},
+        "L7": {"status": "classical", "evidence": "documented", "note": "Account and Device Signatures are Curve25519 signatures; the 8-character code option uses Curve25519 ECDH (pp.4-10).", "sources": ["wa-wp"]},
+        "L8": {"status": "unknown", "evidence": "none", "note": "Key transparency signatures not yet assessed.", "sources": []}
+      },
+      "claims": [{"text": "Meta confirmed to EFF it is \"in the process of rolling out post-quantum protections for WhatsApp\".", "source": "eff-2026"}]
+    },
+    {
+      "id": "signal", "name": "Signal", "tier": "Mass market", "protocol": "Signal Protocol (PQXDH + Triple Ratchet)",
+      "summary": "Secrecy is post-quantum (PQXDH, SPQR). Authentication is not: the PQXDH spec says it \"still relies on the hardness of the discrete log problem for mutual authentication\".",
+      "layers": {
+        "L1": {"status": "auto", "evidence": "observed", "note": "The app talks to chat.signal.org over TLS; status comes from our daily scan.", "sources": [], "scan_hosts": ["chat.signal.org"]},
+        "L2": {"status": "pq", "evidence": "documented", "note": "PQXDH adds a post-quantum KEM to the initial key agreement and is designed against \"harvest now, decrypt later\".", "sources": ["signal-pqxdh"]},
+        "L3": {"status": "pq", "evidence": "documented", "note": "The ratchet spec defines a Triple Ratchet: the elliptic-curve Double Ratchet plus a Sparse Post-Quantum Ratchet (SPQR, ML-KEM Braid).", "sources": ["signal-dr"]},
+        "L4": {"status": "unknown", "evidence": "none", "note": "Device transfer and backups not yet assessed.", "sources": []},
+        "L5": {"status": "classical", "evidence": "documented", "note": "PQXDH \"still relies on the hardness of the discrete log problem for mutual authentication in this revision of the protocol\".", "sources": ["signal-pqxdh"]},
+        "L6": {"status": "classical", "evidence": "documented", "note": "Safety numbers are generated from users' (elliptic-curve) identity public keys, so they keep matching under a quantum attacker who derives the private key.", "sources": ["codaspy24", "signal-pqxdh"]},
+        "L7": {"status": "unknown", "evidence": "none", "note": "Linked-device provisioning not yet assessed.", "sources": []},
+        "L8": {"status": "unknown", "evidence": "none", "note": "Not yet assessed.", "sources": []}
+      },
+      "claims": [{"text": "EFF: \"when you chat on iMessage or Signal, your chats are already using post-quantum cryptography\".", "source": "eff-2026"}]
+    },
+    {
+      "id": "imessage", "name": "iMessage", "tier": "Mass market", "protocol": "Apple PQ3",
+      "summary": "Apple deployed iMessage PQ3 in iOS 17.4. Authentication layers are not yet assessed here.",
+      "layers": {
+        "L1": {"status": "unknown", "evidence": "none", "note": "App transport not yet assessed.", "sources": [], "scan_hosts": ["www.icloud.com"]},
+        "L2": {"status": "pq", "evidence": "documented", "note": "\"Apple deployed iMessage PQ3 in iOS 17.4, iPadOS 17.4, macOS 14.4, and watchOS 10.4\".", "sources": ["apple-psg"]},
+        "L3": {"status": "claimed", "evidence": "claimed", "note": "PQ3 is described by Apple as including periodic post-quantum rekeying (Apple Security Blog); not yet verified by us.", "sources": ["apple-psg"]},
+        "L4": {"status": "unknown", "evidence": "none", "note": "Not yet assessed.", "sources": []},
+        "L5": {"status": "unknown", "evidence": "none", "note": "Identity signatures not yet assessed.", "sources": []},
+        "L6": {"status": "unknown", "evidence": "none", "note": "Contact Key Verification not yet assessed.", "sources": []},
+        "L7": {"status": "unknown", "evidence": "none", "note": "Not yet assessed.", "sources": []},
+        "L8": {"status": "unknown", "evidence": "none", "note": "Not yet assessed.", "sources": []}
+      },
+      "claims": []
+    },
+    {
+      "id": "messenger", "name": "Facebook Messenger", "tier": "Mass market", "protocol": "Signal-based (Labyrinth for history)",
+      "summary": "The Dec 2023 overview uses Curve25519 keys and describes no post-quantum mechanism.",
+      "layers": {
+        "L1": {"status": "unknown", "evidence": "none", "note": "App transport not yet assessed.", "sources": [], "scan_hosts": ["www.messenger.com"]},
+        "L2": {"status": "classical", "evidence": "inferred", "note": "Curve25519 keys; no post-quantum key exchange in the Dec 2023 overview (document may be outdated).", "sources": ["messenger-wp"]},
+        "L3": {"status": "unknown", "evidence": "none", "note": "", "sources": []},
+        "L4": {"status": "unknown", "evidence": "none", "note": "", "sources": []},
+        "L5": {"status": "classical", "evidence": "inferred", "note": "Curve25519 identity keys per the Dec 2023 overview.", "sources": ["messenger-wp"]},
+        "L6": {"status": "unknown", "evidence": "none", "note": "", "sources": []},
+        "L7": {"status": "unknown", "evidence": "none", "note": "", "sources": []},
+        "L8": {"status": "unknown", "evidence": "none", "note": "", "sources": []}
+      },
+      "claims": []
+    },
+    {
+      "id": "google-messages", "name": "Google Messages (RCS)", "tier": "Mass market", "protocol": "Signal Protocol (per technical paper)",
+      "summary": "The technical paper describes Signal Protocol with Curve25519 keys and no post-quantum mechanism. RCS is moving to MLS, so this may change.",
+      "layers": {
+        "L1": {"status": "unknown", "evidence": "none", "note": "", "sources": [], "scan_hosts": ["messages.google.com"]},
+        "L2": {"status": "classical", "evidence": "documented", "note": "\"Messages uses the Signal Protocol\"; the client generates Curve25519 identity, signed and unsigned prekeys.", "sources": ["gmsg-wp"]},
+        "L3": {"status": "unknown", "evidence": "none", "note": "", "sources": []},
+        "L4": {"status": "unknown", "evidence": "none", "note": "", "sources": []},
+        "L5": {"status": "classical", "evidence": "documented", "note": "Long-term Curve25519 identity key per device.", "sources": ["gmsg-wp"]},
+        "L6": {"status": "unknown", "evidence": "none", "note": "", "sources": []},
+        "L7": {"status": "unknown", "evidence": "none", "note": "", "sources": []},
+        "L8": {"status": "unknown", "evidence": "none", "note": "", "sources": []}
+      },
+      "claims": []
+    },
+    {
+      "id": "telegram", "name": "Telegram (Secret Chats)", "tier": "Mass market", "protocol": "MTProto 2.0",
+      "summary": "End-to-end encryption is opt-in (Secret Chats) and uses 2048-bit finite-field Diffie-Hellman, which a quantum computer breaks.",
+      "layers": {
+        "L1": {"status": "unknown", "evidence": "none", "note": "Mobile transport is MTProto, not TLS.", "sources": [], "scan_hosts": ["web.telegram.org"]},
+        "L2": {"status": "classical", "evidence": "documented", "note": "\"Keys are generated using the Diffie-Hellman protocol\" over a safe 2048-bit prime.", "sources": ["telegram-e2e"]},
+        "L3": {"status": "unknown", "evidence": "none", "note": "", "sources": []},
+        "L4": {"status": "unknown", "evidence": "none", "note": "", "sources": []},
+        "L5": {"status": "unknown", "evidence": "none", "note": "", "sources": []},
+        "L6": {"status": "unknown", "evidence": "none", "note": "", "sources": []},
+        "L7": {"status": "unknown", "evidence": "none", "note": "", "sources": []},
+        "L8": {"status": "unknown", "evidence": "none", "note": "", "sources": []}
+      },
+      "claims": []
+    },
+    {
+      "id": "threema", "name": "Threema", "tier": "Privacy and business", "protocol": "NaCl / Ibex",
+      "summary": "The cryptography whitepaper uses Curve25519 and describes no post-quantum mechanism.",
+      "layers": {
+        "L1": {"status": "unknown", "evidence": "none", "note": "", "sources": [], "scan_hosts": ["web.threema.ch"]},
+        "L2": {"status": "classical", "evidence": "inferred", "note": "Curve25519-based key agreement; no post-quantum mechanism in the whitepaper.", "sources": ["threema-wp"]},
+        "L3": {"status": "unknown", "evidence": "none", "note": "", "sources": []},
+        "L4": {"status": "unknown", "evidence": "none", "note": "", "sources": []},
+        "L5": {"status": "classical", "evidence": "inferred", "note": "Curve25519 identity keys.", "sources": ["threema-wp"]},
+        "L6": {"status": "unknown", "evidence": "none", "note": "", "sources": []},
+        "L7": {"status": "unknown", "evidence": "none", "note": "", "sources": []},
+        "L8": {"status": "unknown", "evidence": "none", "note": "", "sources": []}
+      },
+      "claims": []
+    },
+    {
+      "id": "element", "name": "Element / Matrix", "tier": "Privacy, government", "protocol": "Olm / Megolm (vodozemac)",
+      "summary": "The Matrix spec's end-to-end encryption is Curve25519-based with no post-quantum mechanism. Used by government deployments such as BwMessenger and Tchap.",
+      "layers": {
+        "L1": {"status": "auto", "evidence": "observed", "note": "Clients talk HTTPS to their homeserver; status shown is for the matrix.org homeserver and varies by deployment.", "sources": [], "scan_hosts": ["matrix-client.matrix.org"]},
+        "L2": {"status": "classical", "evidence": "documented", "note": "Olm session setup uses Curve25519; the spec contains no post-quantum key exchange.", "sources": ["matrix-spec"]},
+        "L3": {"status": "classical", "evidence": "inferred", "note": "Olm/Megolm ratchets are elliptic-curve or symmetric only.", "sources": ["matrix-spec"]},
+        "L4": {"status": "unknown", "evidence": "none", "note": "Server-side key backup not yet assessed.", "sources": []},
+        "L5": {"status": "classical", "evidence": "documented", "note": "Ed25519 / Curve25519 device and cross-signing keys.", "sources": ["matrix-spec"]},
+        "L6": {"status": "unknown", "evidence": "none", "note": "", "sources": []},
+        "L7": {"status": "unknown", "evidence": "none", "note": "", "sources": []},
+        "L8": {"status": "unknown", "evidence": "none", "note": "", "sources": []}
+      },
+      "claims": []
+    },
+    {
+      "id": "simplex", "name": "SimpleX Chat", "tier": "Privacy", "protocol": "SimpleX double ratchet + sntrup761",
+      "summary": "Adds a sntrup761 KEM to its double ratchet; the spec describes it as optional per connection.",
+      "layers": {
+        "L1": {"status": "unknown", "evidence": "none", "note": "", "sources": [], "scan_hosts": ["simplex.chat"]},
+        "L2": {"status": "partial", "evidence": "documented", "note": "Invitation carries two X448 keys and, \"optionally, a sntrup761 KEM key pair\".", "sources": ["simplex-pqdr"]},
+        "L3": {"status": "partial", "evidence": "documented", "note": "Post-quantum double ratchet with sntrup761 when the KEM is enabled.", "sources": ["simplex-pqdr"]},
+        "L4": {"status": "unknown", "evidence": "none", "note": "", "sources": []},
+        "L5": {"status": "unknown", "evidence": "none", "note": "No long-term user identifiers; per-connection keys.", "sources": []},
+        "L6": {"status": "unknown", "evidence": "none", "note": "", "sources": []},
+        "L7": {"status": "unknown", "evidence": "none", "note": "", "sources": []},
+        "L8": {"status": "unknown", "evidence": "none", "note": "", "sources": []}
+      },
+      "claims": []
+    },
+    {
+      "id": "wire", "name": "Wire", "tier": "Business, government", "protocol": "MLS (core-crypto)",
+      "summary": "Moving to MLS. Post-quantum status of its cipher suites not yet assessed.",
+      "layers": {
+        "L1": {"status": "auto", "evidence": "observed", "note": "App backend over HTTPS; status from our daily scan.", "sources": [], "scan_hosts": ["prod-nginz-https.wire.com"]},
+        "L2": {"status": "unknown", "evidence": "none", "note": "", "sources": []},
+        "L3": {"status": "unknown", "evidence": "none", "note": "", "sources": []},
+        "L4": {"status": "unknown", "evidence": "none", "note": "", "sources": []},
+        "L5": {"status": "unknown", "evidence": "none", "note": "", "sources": []},
+        "L6": {"status": "unknown", "evidence": "none", "note": "", "sources": []},
+        "L7": {"status": "unknown", "evidence": "none", "note": "", "sources": []},
+        "L8": {"status": "unknown", "evidence": "none", "note": "", "sources": []}
+      },
+      "claims": []
+    },
+    {
+      "id": "session", "name": "Session", "tier": "Privacy", "protocol": "Session protocol (onion routed)",
+      "summary": "The 2020 whitepaper uses X25519 and has no post-quantum mechanism; newer protocol versions not yet assessed.",
+      "layers": {
+        "L1": {"status": "unknown", "evidence": "none", "note": "Onion-routed transport, not TLS to one server.", "sources": []},
+        "L2": {"status": "unknown", "evidence": "none", "note": "2020 whitepaper is classical (X25519); current protocol not yet verified.", "sources": ["session-wp"]},
+        "L3": {"status": "unknown", "evidence": "none", "note": "", "sources": []},
+        "L4": {"status": "unknown", "evidence": "none", "note": "", "sources": []},
+        "L5": {"status": "unknown", "evidence": "none", "note": "", "sources": []},
+        "L6": {"status": "unknown", "evidence": "none", "note": "", "sources": []},
+        "L7": {"status": "unknown", "evidence": "none", "note": "", "sources": []},
+        "L8": {"status": "unknown", "evidence": "none", "note": "", "sources": []}
+      },
+      "claims": []
+    },
+    {
+      "id": "viber", "name": "Viber", "tier": "Mass market", "protocol": "Not yet assessed",
+      "summary": "Not yet assessed; its encryption overview is behind bot protection.",
+      "layers": {
+        "L1": {"status": "unknown", "evidence": "none", "note": "", "sources": [], "scan_hosts": ["www.viber.com"]},
+        "L2": {"status": "unknown", "evidence": "none", "note": "", "sources": []}, "L3": {"status": "unknown", "evidence": "none", "note": "", "sources": []},
+        "L4": {"status": "unknown", "evidence": "none", "note": "", "sources": []}, "L5": {"status": "unknown", "evidence": "none", "note": "", "sources": []},
+        "L6": {"status": "unknown", "evidence": "none", "note": "", "sources": []}, "L7": {"status": "unknown", "evidence": "none", "note": "", "sources": []},
+        "L8": {"status": "unknown", "evidence": "none", "note": "", "sources": []}
+      },
+      "claims": []
+    },
+    {
+      "id": "discord", "name": "Discord (calls)", "tier": "Mass market", "protocol": "MLS-based, calls only (per reports)",
+      "summary": "End-to-end encryption covers voice and video calls. Not yet assessed.",
+      "layers": {
+        "L1": {"status": "unknown", "evidence": "none", "note": "", "sources": [], "scan_hosts": ["discord.com"]},
+        "L2": {"status": "unknown", "evidence": "none", "note": "", "sources": []}, "L3": {"status": "unknown", "evidence": "none", "note": "", "sources": []},
+        "L4": {"status": "unknown", "evidence": "none", "note": "", "sources": []}, "L5": {"status": "unknown", "evidence": "none", "note": "", "sources": []},
+        "L6": {"status": "unknown", "evidence": "none", "note": "", "sources": []}, "L7": {"status": "unknown", "evidence": "none", "note": "", "sources": []},
+        "L8": {"status": "unknown", "evidence": "none", "note": "", "sources": []}
+      },
+      "claims": []
+    },
+    {
+      "id": "briar", "name": "Briar", "tier": "Privacy, activists", "protocol": "Bramble",
+      "summary": "Peer-to-peer over Tor, Wi-Fi and Bluetooth. Not yet assessed.",
+      "layers": {
+        "L1": {"status": "unknown", "evidence": "none", "note": "No central server.", "sources": []},
+        "L2": {"status": "unknown", "evidence": "none", "note": "", "sources": []}, "L3": {"status": "unknown", "evidence": "none", "note": "", "sources": []},
+        "L4": {"status": "unknown", "evidence": "none", "note": "", "sources": []}, "L5": {"status": "unknown", "evidence": "none", "note": "", "sources": []},
+        "L6": {"status": "unknown", "evidence": "none", "note": "", "sources": []}, "L7": {"status": "unknown", "evidence": "none", "note": "", "sources": []},
+        "L8": {"status": "unknown", "evidence": "none", "note": "", "sources": []}
+      },
+      "claims": []
+    }
+  ]
+}

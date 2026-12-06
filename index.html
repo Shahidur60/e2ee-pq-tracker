@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>E2EE Post-Quantum Tracker</title>
+<meta name="description" content="Which end-to-end encrypted messaging apps are safe against quantum computers, layer by layer, with daily scans and cited evidence.">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="alternate" type="application/atom+xml" title="Tracker changes" href="feed.xml">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <p class="eyebrow">Research tracker · updated daily</p>
+    <h1>E2EE Post-Quantum Tracker</h1>
+    <p class="lead" id="lead">Loading the latest scan…</p>
+    <nav class="toc">
+      <a href="#check">Check an app</a>
+      <a href="#apps">Report cards</a>
+      <a href="#libraries">Libraries</a>
+      <a href="#scans">Latest scans</a>
+      <a href="#changes">Changes</a>
+      <a href="#method">Method</a>
+      <a href="#limits">Limits</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section id="finding" class="callout">
+    <h2>What the evidence shows so far</h2>
+    <ul id="findings"></ul>
+  </section>
+
+  <section id="check">
+    <h2>Check an app</h2>
+    <p class="muted">Type an app name, an Android package ID, a server name or a GitHub repository.</p>
+    <form id="check-form" class="check" autocomplete="off">
+      <input id="check-input" type="text" placeholder="e.g. WhatsApp, org.telegram.messenger, chat.signal.org, signalapp/libsignal" aria-label="App, package, server or repository">
+      <button type="submit">Check</button>
+    </form>
+    <div id="check-result" aria-live="polite"></div>
+  </section>
+
+  <section id="apps">
+    <h2>Report cards</h2>
+    <p class="muted">Each app is checked on eight layers. Secrecy layers protect recorded traffic from being decrypted later. Authentication layers stop a quantum attacker from pretending to be someone. Select any cell for the evidence.</p>
+    <div class="legend" id="legend"></div>
+    <div class="table-scroll">
+      <table class="grid" id="grid"></table>
+    </div>
+    <div id="detail" class="detail" hidden></div>
+  </section>
+
+  <section id="grades">
+    <h2>How grades work</h2>
+    <table class="plain">
+      <thead><tr><th>Grade</th><th>Meaning</th></tr></thead>
+      <tbody>
+        <tr><td><span class="grade g-A">A</span></td><td>Post-quantum secrecy and authentication: session setup (L2) and identity keys (L5) are post-quantum and no end-to-end layer is classical.</td></tr>
+        <tr><td><span class="grade g-B">B</span></td><td>Post-quantum secrecy, but authentication is classical or not yet verified. Recorded traffic is protected; a quantum attacker could still impersonate users.</td></tr>
+        <tr><td><span class="grade g-C">C</span></td><td>Partly post-quantum: some end-to-end layer is post-quantum or optional post-quantum, but session setup is not fully post-quantum.</td></tr>
+        <tr><td><span class="grade g-D">D</span></td><td>Classical: every assessed end-to-end layer is classical. Traffic recorded today could be decrypted once a large quantum computer exists.</td></tr>
+        <tr><td><span class="grade g-U">U</span></td><td>Not enough public evidence to grade.</td></tr>
+      </tbody>
+    </table>
+    <p class="muted">Transport (L1) is shown but not graded: almost every server already negotiates post-quantum TLS, and TLS protects only the outer connection, not the end-to-end encrypted message inside it.</p>
+  </section>
+
+  <section id="libraries">
+    <h2>Shared libraries</h2>
+    <p class="muted" id="lib-note"></p>
+    <div class="table-scroll"><table class="plain" id="lib-table"></table></div>
+  </section>
+
+  <section id="scans">
+    <h2>Latest scans</h2>
+    <p class="muted" id="scan-meta"></p>
+    <h3>Server key exchange (TLS)</h3>
+    <p class="muted">One handshake per server offering X25519MLKEM768 (post-quantum hybrid) and X25519 (classical). The table shows which one the server picked.</p>
+    <div class="table-scroll"><table class="plain" id="tls-table"></table></div>
+    <h3>Security documents</h3>
+    <p class="muted">Each whitepaper or spec is downloaded daily, its text is hashed and post-quantum terms are counted. A new term appearing is flagged for review.</p>
+    <div class="table-scroll"><table class="plain" id="doc-table"></table></div>
+    <h3>Source code</h3>
+    <p class="muted">Each repository is shallow-cloned and searched with git grep for post-quantum primitives (Kyber/ML-KEM, X-Wing, sntrup, McEliece, Dilithium/ML-DSA, SPHINCS+/SLH-DSA). Counts are files that mention them.</p>
+    <div class="table-scroll"><table class="plain" id="code-table"></table></div>
+    <h3>Web client bundles</h3>
+    <p class="muted">The JavaScript a browser downloads for each web client, searched for post-quantum names. Finding them shows the code exists, not that it is switched on.</p>
+    <div class="table-scroll"><table class="plain" id="web-table"></table></div>
+  </section>
+
+  <section id="changes">
+    <h2>Changes</h2>
+    <p class="muted">Every difference between two daily scans. Grades change only after a researcher reviews the evidence. <a href="feed.xml">Atom feed</a>.</p>
+    <ul class="changes" id="change-list"></ul>
+  </section>
+
+  <section id="method">
+    <h2>Method</h2>
+    <ol>
+      <li><strong>Eight-layer criteria.</strong> Every app is assessed on the same eight layers (L1–L8), split by threat: harvest-now-decrypt-later (secrecy) and impersonation (authentication).</li>
+      <li><strong>Evidence levels.</strong> Each cell carries one of: <em>documented</em> (stated in an official whitepaper or spec), <em>observed</em> (seen in our own measurement), <em>tested</em> (passed a lab test), <em>inferred</em> (follows from documented algorithms, not stated outright), or <em>claimed</em> (announced, not verified).</li>
+      <li><strong>Daily automatic scans.</strong> A GitHub Action runs three scans every day: a TLS handshake per server with OpenSSL 3.5 or later, a document scan of each security whitepaper, and a code scan (shallow clone and git grep) of public repositories, plus web-client bundles.</li>
+      <li><strong>Human review.</strong> Scans flag changes; a researcher reads the evidence before any status or grade changes.</li>
+      <li><strong>Lab tests (planned).</strong> Handshake-size measurements on our own test devices, and a quantum-attacker ceremony test: give a simulated attacker the identity private key and check whether safety numbers and device linking still pass.</li>
+    </ol>
+  </section>
+
+  <section id="limits">
+    <h2>Limits</h2>
+    <ul>
+      <li>The TLS scan sees only servers that speak TLS. Several apps use their own transport (Noise for WhatsApp mobile, MTProto for Telegram), which this scan cannot observe.</li>
+      <li>The code scan covers each repository.s default branch. Code that exists may be disabled, and minified names can hide code.</li>
+      <li>A document that does not mention post-quantum cryptography is evidence it is not described, not proof it is absent from the shipping app.</li>
+      <li>Private, enterprise and government apps cannot be scanned directly. The library table covers the shared code most of them are built on.</li>
+      <li>Statuses marked <em>claimed</em> or <em>inferred</em> are weaker than <em>documented</em> or <em>observed</em>.</li>
+    </ul>
+  </section>
+
+</main>
+
+<footer class="wrap foot">
+  <p>Data: <a href="data/apps.json">apps.json</a> · <a href="data/scans/latest.json">latest scan</a> · <a href="data/changes.json">changes</a> · <a href="https://github.com/Shahidur60/e2ee-pq-tracker">source and scanner</a> · <a href="https://github.com/Shahidur60/e2ee-pq-tracker/issues/new?template=track-request.yml">request an app</a></p>
+  <p class="muted">Scans make one request per target per day and touch only public servers, documents and code.</p>
+</footer>
+
+<script src="assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,51 @@
+name: Daily scan
+
+on:
+  schedule:
+    - cron: "17 6 * * *"   # every day at 06:17 UTC
+  workflow_dispatch:
+    inputs:
+      only:
+        description: "Scans to run (comma separated: tls,code,web,docs)"
+        default: "tls,code,web,docs"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-scan
+  cancel-in-progress: false
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    # Alpine ships OpenSSL 3.5+, which can offer the X25519MLKEM768 key share
+    container: python:3.12-alpine
+    timeout-minutes: 45
+    steps:
+      - name: Install git and OpenSSL
+        run: apk add --no-cache git openssl
+
+      - uses: actions/checkout@v4
+
+      - name: Install Python packages
+        run: pip install --no-cache-dir -r scanner/requirements.txt
+
+      - name: Show OpenSSL version
+        run: openssl version
+
+      - name: Run scans
+        run: python scanner/scan.py --only "${{ github.event.inputs.only || 'tls,code,web,docs' }}"
+
+      - name: Commit results
+        run: |
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          git config user.name "e2ee-pq-tracker bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data feed.xml
+          if git diff --cached --quiet; then
+            echo "No changes"
+          else
+            git commit -m "Daily scan $(date -u +%F)"
+            git push
+          fi

@@ -1,0 +1,27 @@
+name: Track an app, server or library
+description: Ask for an end-to-end encrypted app, server or crypto library to be added to the tracker.
+title: "Track: "
+labels: ["track-request"]
+body:
+  - type: input
+    id: name
+    attributes:
+      label: App, server or library
+      description: Name, app-store link, Android package ID, server name or GitHub repository.
+    validations:
+      required: true
+  - type: input
+    id: docs
+    attributes:
+      label: Security documentation
+      description: Link to a whitepaper, protocol spec or security page, if one exists.
+  - type: input
+    id: code
+    attributes:
+      label: Source code
+      description: Link to public source code, if any.
+  - type: textarea
+    id: notes
+    attributes:
+      label: Anything else
+      description: Who uses it, which protocol it is built on (Signal Protocol, MLS, Matrix, custom), and why it matters.

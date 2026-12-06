@@ -1,0 +1,11 @@
+{
+  "note": "Most E2EE apps, including private enterprise, government and in-house apps, are built on a few shared libraries. A library's post-quantum status is a strong hint for every app built on it, including apps we cannot see.",
+  "libraries": [
+    {"id": "libsignal", "name": "libsignal", "repo": "signalapp/libsignal", "protocol": "Signal Protocol (X3DH/PQXDH, Double/Triple Ratchet)", "used_by": "Signal; the reference Signal Protocol implementation", "note": "Signal's specs document PQXDH (post-quantum session setup) and SPQR (post-quantum ratchet). Mutual authentication still relies on discrete log per the PQXDH spec."},
+    {"id": "vodozemac", "name": "vodozemac", "repo": "matrix-org/vodozemac", "protocol": "Olm / Megolm (Matrix)", "used_by": "Element and Matrix clients; Matrix-based government messengers", "note": "Implements Matrix's Curve25519/Ed25519-based Olm and Megolm."},
+    {"id": "openmls", "name": "OpenMLS", "repo": "openmls/openmls", "protocol": "MLS (RFC 9420)", "used_by": "MLS-based messengers", "note": "Post-quantum status depends on which MLS cipher suites are offered."},
+    {"id": "core-crypto", "name": "Wire core-crypto", "repo": "wireapp/core-crypto", "protocol": "MLS and Proteus", "used_by": "Wire", "note": "Wire's cryptography core."},
+    {"id": "simplexmq", "name": "simplexmq", "repo": "simplex-chat/simplexmq", "protocol": "SimpleX messaging protocol", "used_by": "SimpleX Chat", "note": "Specifies a double ratchet with an optional sntrup761 KEM."},
+    {"id": "libsodium", "name": "libsodium", "repo": "jedisct1/libsodium", "protocol": "General-purpose crypto library", "used_by": "Many custom and in-house E2EE apps", "note": "Building block used by many smaller apps."}
+  ]
+}

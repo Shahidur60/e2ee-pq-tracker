@@ -1,0 +1,10 @@
+[
+ {
+  "date": "2026-12-06",
+  "kind": "baseline",
+  "target": "all",
+  "app": null,
+  "summary": "First scan: baseline recorded for every server, repository and document.",
+  "level": "info"
+ }
+]
