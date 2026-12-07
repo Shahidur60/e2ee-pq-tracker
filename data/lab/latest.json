@@ -1,10 +1,11 @@
 {
- "generated": "2026-12-07T01:33:16+00:00",
- "started": "2026-12-07T01:25:51+00:00",
+ "generated": "2026-12-07T01:41:00+00:00",
+ "started": "2026-12-07T01:34:39+00:00",
  "emulator": {
   "abis": "x86_64,arm64-v8a",
   "sdk": "34",
-  "image": "google/sdk_gphone64_x86_64/emu64xa:14/UE1A.230829.050/12077443:userdebug/dev-keys"
+  "image": "google/sdk_gphone64_x86_64/emu64xa:14/UE1A.230829.050/12077443:userdebug/dev-keys",
+  "capture_interface": "eth0"
  },
  "launch_seconds": 75,
  "chrome_p256_distrust": "2027-03-15T00:00:00Z",
@@ -226,14 +227,21 @@
     ]
    },
    "run": {
-    "started": "2026-12-07T01:28:44+00:00",
+    "started": "2026-12-07T01:36:43+00:00",
     "install": "Performing Streamed Install\nSuccess",
-    "t0": 1796606943.8365755,
+    "t0": 1796607418.2468894,
     "launched": true,
     "foreground": "org.thoughtcrime.securesms/org.signal.registration.RegistrationActivity",
     "crashed": false,
-    "t1": 1796607019.561546,
-    "seconds": 76
+    "t1": 1796607493.9584143,
+    "seconds": 76,
+    "pcap_bytes": 173712446
+   },
+   "traffic": {
+    "tls": [],
+    "other_tcp": [],
+    "dns_names": [],
+    "pcap_bytes": 173712446
    },
    "summary": {
     "version": "8.37.3",
@@ -448,14 +456,21 @@
     ]
    },
    "run": {
-    "started": "2026-12-07T01:30:20+00:00",
+    "started": "2026-12-07T01:38:14+00:00",
     "install": "Performing Streamed Install\nSuccess",
-    "t0": 1796607034.9707952,
+    "t0": 1796607502.424265,
     "launched": true,
     "foreground": "com.whatsapp/.registration.app.EULA",
     "crashed": false,
-    "t1": 1796607110.6919045,
-    "seconds": 76
+    "t1": 1796607577.7089632,
+    "seconds": 75,
+    "pcap_bytes": 21389266
+   },
+   "traffic": {
+    "tls": [],
+    "other_tcp": [],
+    "dns_names": [],
+    "pcap_bytes": 21389266
    },
    "summary": {
     "version": "2.26.48.71",
@@ -648,14 +663,21 @@
     ]
    },
    "run": {
-    "started": "2026-12-07T01:31:51+00:00",
+    "started": "2026-12-07T01:39:38+00:00",
     "install": "Performing Streamed Install\nSuccess",
-    "t0": 1796607114.953306,
+    "t0": 1796607582.2293696,
     "launched": true,
     "foreground": "org.telegram.messenger.web/org.telegram.messenger.DefaultIcon",
     "crashed": false,
-    "t1": 1796607190.3926115,
-    "seconds": 75
+    "t1": 1796607657.4432092,
+    "seconds": 75,
+    "pcap_bytes": 521258
+   },
+   "traffic": {
+    "tls": [],
+    "other_tcp": [],
+    "dns_names": [],
+    "pcap_bytes": 521258
    },
    "summary": {
     "version": "13.4.4",
