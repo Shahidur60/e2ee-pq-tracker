@@ -99,6 +99,7 @@
     `<strong>Safety numbers would not catch a quantum attacker.</strong> Verification codes are hashes of classical identity public keys. An attacker who derives the private key from the public key keeps the same public key, so the codes still match.`,
     `<strong>WhatsApp is classical end to end.</strong> Its v10 whitepaper (Oct 30, 2026) uses Curve25519 for session setup, ratchet, identity, verification and device linking, and in our lab the Android app used classical X25519 to its own servers.`,
   ];
+  $("quick").innerHTML += apps.map((a) => `<button type="button" class="pill-btn" data-app="${esc(a.id)}">${esc(a.name.replace(/ \(.*\)$/, ""))}</button>`).join("");
   $("findings").innerHTML = findings.map((f) => `<li>${f}</li>`).join("");
 
 
@@ -131,8 +132,6 @@
     ["Servers that accept post-quantum TLS", tlsOk.filter((r) => r.pq).length, tlsOk.length, "Web and API servers. Often not the phone app's own connection, so L1 can stay unknown", spark("tls_pq")],
     ["Apps with post-quantum session setup", pqL2, apps.length, "End-to-end key agreement (L2)", ""],
     ["Apps with any post-quantum authentication", anyPqAuth, apps.length, "Identity, verification, linking, directory (L5–L8)", ""],
-    ["Code repositories with post-quantum KEM", codeRows.filter((r) => r.pq_kem.count > 0).length, codeRows.length, "Files mention Kyber/ML-KEM, sntrup…", spark("repos_with_pq_kem")],
-    ["Security documents mentioning post-quantum", docPq, docRows.length, "Whitepapers and specs, downloaded daily", spark("docs_mentioning_pq")],
   ];
   $("tiles").innerHTML = tiles.map(([label, n, d, sub, sp]) => `<div class="tile"><div class="label">${esc(label)}</div><div class="value">${n} <small>of ${d}</small></div><div class="sub">${esc(sub)}</div>${sp}</div>`).join("");
 
@@ -258,6 +257,7 @@
 
   const detail = $("detail");
   function showCell(appId, layerId) {
+    if (window.showTab) window.showTab("apps");
     const a = apps.find((x) => x.id === appId);
     const l = LAYERS.find((x) => x.id === layerId);
     const L = layerStatus(a, layerId);
@@ -275,6 +275,7 @@
     detail.scrollIntoView({ behavior: "smooth", block: "nearest" });
   }
   function showApp(appId) {
+    if (window.showTab) window.showTab("apps");
     const a = apps.find((x) => x.id === appId);
     detail.hidden = false;
     detail.innerHTML = `<button class="close" aria-label="Close">×</button>${appCard(a)}`;

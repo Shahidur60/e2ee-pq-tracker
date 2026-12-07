@@ -123,9 +123,9 @@
         (h.own ? `<span class="muted">used its own protocol instead of TLS</span>` : `<span class="muted">app offered</span> ${esc(h.offered.join(", "))} <span class="muted">· server chose</span> <strong>${esc(h.selected)}</strong>`);
       cap.style.opacity = 1;
     }, 180);
-    const land = () => { n.classList.add("ping"); setTimeout(() => n.classList.remove("ping"), 700); setTimeout(() => p.classList.remove("hot"), 1300); };
-    if (still || !dot) { setTimeout(land, 500); return; }
-    const len = p.getTotalLength(), t0 = performance.now(), dur = 1000;
+    const land = () => { n.classList.add("ping"); setTimeout(() => n.classList.remove("ping"), 700); setTimeout(() => p.classList.remove("hot"), 900); };
+    if (still || !dot) { setTimeout(land, 300); return; }
+    const len = p.getTotalLength(), t0 = performance.now(), dur = 620;
     dot.setAttribute("fill", COL[h.st]); dot.style.opacity = 1;
     (function step(now) {
       const x = Math.min(1, (now - t0) / dur), pt = p.getPointAtLength(len * ease(x));
@@ -135,7 +135,7 @@
   }
   if (shakes.length) {
     setTimeout(() => fire(k++ % shakes.length), 600);
-    setInterval(() => { if (!paused && !hover && !document.hidden) fire(k++ % shakes.length); }, 2300);
+    setInterval(() => { if (!paused && !hover && !document.hidden) fire(k++ % shakes.length); }, 1250);
   }
 
   // ---- is a run in progress right now? (public GitHub API, no login; checked every 2 minutes)
