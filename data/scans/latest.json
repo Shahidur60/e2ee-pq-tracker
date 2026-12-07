@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-06T19:06:10+00:00",
+ "generated_at": "2026-12-07T02:30:28+00:00",
  "openssl": "OpenSSL 3.5.10 1 Dec 2026 (Library: OpenSSL 3.5.10 1 Dec 2026)",
  "tls": [
   {
@@ -11,7 +11,7 @@
    "leaf_signature": "ecdsa_secp256r1_sha256",
    "app": "whatsapp",
    "role": "web client",
-   "checked": "2026-12-06"
+   "checked": "2026-12-07"
   },
   {
    "host": "chat.signal.org",
@@ -22,7 +22,7 @@
    "leaf_signature": "ed25519",
    "app": "signal",
    "role": "app transport",
-   "checked": "2026-12-06"
+   "checked": "2026-12-07"
   },
   {
    "host": "www.messenger.com",
@@ -33,7 +33,7 @@
    "leaf_signature": "ecdsa_secp256r1_sha256",
    "app": "messenger",
    "role": "web client",
-   "checked": "2026-12-06"
+   "checked": "2026-12-07"
   },
   {
    "host": "messages.google.com",
@@ -44,7 +44,7 @@
    "leaf_signature": "ecdsa_secp256r1_sha256",
    "app": "google-messages",
    "role": "web client",
-   "checked": "2026-12-06"
+   "checked": "2026-12-07"
   },
   {
    "host": "web.telegram.org",
@@ -55,7 +55,7 @@
    "leaf_signature": "rsa_pss_rsae_sha256",
    "app": "telegram",
    "role": "web client",
-   "checked": "2026-12-06"
+   "checked": "2026-12-07"
   },
   {
    "host": "app.wire.com",
@@ -66,7 +66,7 @@
    "leaf_signature": "rsa_pss_rsae_sha256",
    "app": "wire",
    "role": "web client",
-   "checked": "2026-12-06"
+   "checked": "2026-12-07"
   },
   {
    "host": "prod-nginz-https.wire.com",
@@ -77,7 +77,7 @@
    "leaf_signature": "rsa_pss_rsae_sha256",
    "app": "wire",
    "role": "app transport",
-   "checked": "2026-12-06"
+   "checked": "2026-12-07"
   },
   {
    "host": "web.threema.ch",
@@ -88,7 +88,7 @@
    "leaf_signature": "ecdsa_secp256r1_sha256",
    "app": "threema",
    "role": "web client",
-   "checked": "2026-12-06"
+   "checked": "2026-12-07"
   },
   {
    "host": "app.element.io",
@@ -99,7 +99,7 @@
    "leaf_signature": "ecdsa_secp256r1_sha256",
    "app": "element",
    "role": "web client",
-   "checked": "2026-12-06"
+   "checked": "2026-12-07"
   },
   {
    "host": "matrix-client.matrix.org",
@@ -110,7 +110,7 @@
    "leaf_signature": "ecdsa_secp256r1_sha256",
    "app": "element",
    "role": "app transport (matrix.org homeserver)",
-   "checked": "2026-12-06"
+   "checked": "2026-12-07"
   },
   {
    "host": "discord.com",
@@ -121,7 +121,7 @@
    "leaf_signature": "ecdsa_secp256r1_sha256",
    "app": "discord",
    "role": "web client",
-   "checked": "2026-12-06"
+   "checked": "2026-12-07"
   },
   {
    "host": "getsession.org",
@@ -132,7 +132,7 @@
    "leaf_signature": "ecdsa_secp256r1_sha256",
    "app": "session",
    "role": "project site",
-   "checked": "2026-12-06"
+   "checked": "2026-12-07"
   },
   {
    "host": "simplex.chat",
@@ -143,7 +143,7 @@
    "leaf_signature": "rsa_pss_rsae_sha256",
    "app": "simplex",
    "role": "project site",
-   "checked": "2026-12-06"
+   "checked": "2026-12-07"
   },
   {
    "host": "www.viber.com",
@@ -154,7 +154,7 @@
    "leaf_signature": "rsa_pss_rsae_sha256",
    "app": "viber",
    "role": "project site",
-   "checked": "2026-12-06"
+   "checked": "2026-12-07"
   },
   {
    "host": "www.icloud.com",
@@ -165,7 +165,73 @@
    "leaf_signature": "rsa_pss_rsae_sha256",
    "app": "imessage",
    "role": "web (iCloud)",
-   "checked": "2026-12-06"
+   "checked": "2026-12-07"
+  },
+  {
+   "host": "cdn.signal.org",
+   "ok": true,
+   "group": "X25519MLKEM768",
+   "pq": true,
+   "protocol": "TLSv1.3",
+   "leaf_signature": "rsa_pss_rsae_sha256",
+   "app": "signal",
+   "role": "Android app server (seen in lab)",
+   "checked": "2026-12-07"
+  },
+  {
+   "host": "grpc.chat.signal.org",
+   "ok": true,
+   "group": "X25519MLKEM768",
+   "pq": true,
+   "protocol": "TLSv1.3",
+   "leaf_signature": "ed25519",
+   "app": "signal",
+   "role": "Android app server (seen in lab)",
+   "checked": "2026-12-07"
+  },
+  {
+   "host": "updates2.signal.org",
+   "ok": true,
+   "group": "X25519MLKEM768",
+   "pq": true,
+   "protocol": "TLSv1.3",
+   "leaf_signature": "rsa_pss_rsae_sha256",
+   "app": "signal",
+   "role": "Android app server (seen in lab)",
+   "checked": "2026-12-07"
+  },
+  {
+   "host": "api.whatsapp.net",
+   "ok": true,
+   "group": "X25519MLKEM768",
+   "pq": true,
+   "protocol": "TLSv1.3",
+   "leaf_signature": "ecdsa_secp256r1_sha256",
+   "app": "whatsapp",
+   "role": "Android app server (seen in lab)",
+   "checked": "2026-12-07"
+  },
+  {
+   "host": "static.whatsapp.net",
+   "ok": true,
+   "group": "X25519MLKEM768",
+   "pq": true,
+   "protocol": "TLSv1.3",
+   "leaf_signature": "ecdsa_secp256r1_sha256",
+   "app": "whatsapp",
+   "role": "Android app server (seen in lab)",
+   "checked": "2026-12-07"
+  },
+  {
+   "host": "v.whatsapp.net",
+   "ok": true,
+   "group": "X25519MLKEM768",
+   "pq": true,
+   "protocol": "TLSv1.3",
+   "leaf_signature": "ecdsa_secp256r1_sha256",
+   "app": "whatsapp",
+   "role": "Android app server (seen in lab)",
+   "checked": "2026-12-07"
   }
  ],
  "code": [
