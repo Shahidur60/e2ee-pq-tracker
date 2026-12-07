@@ -87,10 +87,17 @@
     `<span class="muted">Last scan: ${esc(scanned)}.</span>`;
 
   const findings = [
-    `<strong>Outer connections are already post-quantum.</strong> ${tlsOk.filter((r) => r.pq).length} of ${tlsOk.length} app servers we scanned negotiate X25519MLKEM768 TLS. That protects only the connection to the server, not the end-to-end encrypted message inside it.`,
+    (() => {
+      const la = Object.entries((lab && lab.apps) || []).map(([id, r]) => [id, r.summary]).filter(([, x]) => x && x.app_tls);
+      const full = la.filter(([, x]) => x.app_tls_pq_selected === x.app_tls).map(([id]) => (apps.find((a) => a.id === id) || {}).name || id);
+      const none = la.filter(([, x]) => !x.app_tls_pq_selected).length;
+      return `<strong>Servers are ready for post-quantum; most apps do not ask for it.</strong> ${tlsOk.filter((r) => r.pq).length} of ${tlsOk.length} app servers we scanned accept X25519MLKEM768. ` +
+        (la.length ? `But in our lab, ${none} of ${la.length} real Android apps used no post-quantum key exchange to their own servers${full.length ? `; only ${esc(full.join(", "))} used it on every connection` : ""}. ` : "") +
+        `This outer connection protects only the link to the server, not the end-to-end encrypted message inside it.`;
+    })(),
     `<strong>Secrecy is moving, authentication is not.</strong> Apps with post-quantum session setup (Signal's PQXDH, Apple's PQ3) still authenticate users with classical keys. Signal's own spec says PQXDH "still relies on the hardness of the discrete log problem for mutual authentication".`,
     `<strong>Safety numbers would not catch a quantum attacker.</strong> Verification codes are hashes of classical identity public keys. An attacker who derives the private key from the public key keeps the same public key, so the codes still match.`,
-    `<strong>WhatsApp is classical end to end.</strong> Its v10 whitepaper (Oct 30, 2026) uses Curve25519 for session setup, ratchet, identity, verification and device linking, and never mentions post-quantum cryptography.`,
+    `<strong>WhatsApp is classical end to end.</strong> Its v10 whitepaper (Oct 30, 2026) uses Curve25519 for session setup, ratchet, identity, verification and device linking, and in our lab the Android app used classical X25519 to its own servers.`,
   ];
   $("findings").innerHTML = findings.map((f) => `<li>${f}</li>`).join("");
 

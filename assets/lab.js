@@ -8,15 +8,6 @@
   const names = Object.fromEntries(((appsData && appsData.apps) || []).map((a) => [a.id, a.name]));
   const chip = (cls, text, title) => `<span class="chip s-${cls}"${title ? ` title="${esc(title)}"` : ""}>${esc(text)}</span>`;
 
-  // ---- countdown to Chrome's P-256 CA distrust
-  const deadline = Date.parse((lab && lab.chrome_p256_distrust) || "2027-03-15T00:00:00Z");
-  const tick = () => {
-    const ms = Math.max(0, deadline - Date.now());
-    const d = Math.floor(ms / 864e5), h = Math.floor(ms / 36e5) % 24, m = Math.floor(ms / 6e4) % 60, s = Math.floor(ms / 1e3) % 60;
-    const el = $("lab-countdown");
-    if (el) el.textContent = `${d} days, ${String(h).padStart(2, "0")}:${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
-  };
-
   if (!lab) {
     box.innerHTML = `<p class="muted">The first lab run has not finished yet. Results appear here after the daily run.</p>`;
     return;
@@ -33,10 +24,9 @@
   const tiles = [
     ["Apps downloaded and run today", ran, measured.length, "Official APKs, launched in an Android emulator with no account"],
     ["App connections that used post-quantum key exchange", pqSel, conns, "TLS/QUIC connections the apps opened, server's choice"],
-    ["App servers whose certificate chain has a P-256 CA key", p256, chainVals.length, `Chrome blocks these from 15 Mar 2027`],
+    ["App servers whose certificate chain has a P-256 CA key", p256, chainVals.length, "Server certificates only (L1), not end-to-end keys"],
   ];
-  let h = `<div class="tiles">${tiles.map(([l, n, d, sub]) => `<div class="tile"><div class="label">${esc(l)}</div><div class="value">${n} <small>of ${d}</small></div><div class="sub">${esc(sub)}</div></div>`).join("")}
-    <div class="tile"><div class="label">Until Chrome stops trusting P-256 CA keys</div><div class="value lab-cd" id="lab-countdown"></div><div class="sub">15 March 2027, 00:00 UTC. Affects server certificates (L1) only, not end-to-end keys.</div></div></div>`;
+  let h = `<div class="tiles">${tiles.map(([l, n, d, sub]) => `<div class="tile"><div class="label">${esc(l)}</div><div class="value">${n} <small>of ${d}</small></div><div class="sub">${esc(sub)}</div></div>`).join("")}</div>`;
 
   // ---- web app vs Android app, read together
   const webBy = {};
@@ -81,14 +71,14 @@
     return `${chip(tag[0], tag[1])} <span class="small">${esc(web[0].toUpperCase() + web.slice(1))}; ${esc(and)}.</span>`;
   };
   const ids = [...new Set([...Object.keys(lab.apps), ...Object.keys(webBy)])];
-  h += `<h3>Web app vs Android app</h3><p class="muted small">Two separate measurements of the outer TLS connection (L1), read together. <strong>Web app</strong>: our daily scan connects to the browser version's server.
+  h += `<h4>Web app vs Android app</h4><p class="muted small">Two separate measurements of the outer TLS connection (L1), read together. <strong>Web app</strong>: our daily scan connects to the browser version's server.
     <strong>Android app</strong>: the real app, run in the lab, and the key exchange its servers picked. Neither shows the end-to-end encryption inside.</p>
     <div class="table-scroll"><table class="plain lab"><thead><tr><th>App</th><th>Web app (browser)</th><th>Android app (real client)</th><th>Together</th></tr></thead><tbody>`;
   for (const id of ids) {
     const w = webState(id), a = androidState(lab.apps[id]);
     h += `<tr><td><strong>${esc(names[id] || id)}</strong></td><td>${w.html}</td><td>${a.html}</td><td>${together(w.s, a.s)}</td></tr>`;
   }
-  h += `</tbody></table></div><h3>Android app details</h3>`;
+  h += `</tbody></table></div><details class="fold"><summary>Android app details</summary>`;
 
   // ---- per-app table
   const signTxt = (keys) => keys.map((k) => {
@@ -109,12 +99,12 @@
       <td>${s.ran ? '<span class="yes">Yes</span>' : `<span class="no">No</span><div class="muted small">${esc(s.run_error || (s.apk_ok ? "did not start" : "download failed"))}</div>`}</td>
       <td>${conn}</td><td>${other}</td><td class="small">${s.apk_ok ? signTxt(s.signing_keys) : "-"}</td><td>${p}</td><td class="small">${code}</td></tr>`;
   }
-  h += `</tbody></table></div>`;
+  h += `</tbody></table></div></details>`;
   const skipped = apps.filter(([, r]) => r.not_measured);
   if (skipped.length) h += `<p class="muted small">Not measured: ${skipped.map(([id, r]) => `${esc(names[id] || id)} (${esc(r.not_measured)})`).join(" · ")}</p>`;
 
   // ---- connection details
-  h += `<details class="lab-detail"><summary>Every connection the apps opened</summary>`;
+  h += `<details class="fold"><summary>Every connection the apps opened</summary>`;
   for (const [id, r] of measured) {
     const t = (r.traffic && r.traffic.tls) || [];
     const o = (r.traffic && r.traffic.other_tcp) || [];
@@ -135,6 +125,4 @@
   h += `<p class="muted small">Run ${esc(lab.generated)} on Android ${esc((lab.emulator || {}).sdk || "?")} (emulator, ${esc((lab.emulator || {}).abis || "")}). Each app was installed from its official APK, opened, and watched for ${lab.launch_seconds} seconds without signing in.
     Recordings and screenshots are kept for 14 days in the <a href="https://github.com/Shahidur60/e2ee-pq-tracker/actions/workflows/app-lab.yml">App lab runs</a>. Raw data: <a href="data/lab/latest.json">latest.json</a>.</p>`;
   box.innerHTML = h;
-  tick();
-  setInterval(tick, 1000);
 })();

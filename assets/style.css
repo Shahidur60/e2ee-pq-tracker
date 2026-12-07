@@ -157,3 +157,13 @@ table.lab td { vertical-align: top; }
 .seg.k-none { background: repeating-linear-gradient(135deg, var(--st-off) 0 4px, var(--viz-surface) 4px 6px); color: var(--st-off-ink); }
 
 .src-quote{white-space:pre-wrap;font-style:italic}
+
+/* page structure: numbered steps, sub-blocks, folds */
+.kicker { margin: 0 0 .2rem; font-size: .78rem; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); font-weight: 600; }
+#overview { border-top: none; }
+#overview .callout { margin: 12px 0 0; }
+.block { margin-top: 22px; padding: 18px 20px 8px; border: 1px solid var(--rule); border-radius: 10px; }
+.block > h3:first-child { margin-top: 0; }
+.fold { margin: 12px 0; border-top: 1px solid var(--rule); padding-top: 10px; }
+.fold > summary { cursor: pointer; font-weight: 600; color: var(--accent); }
+.fold[open] > summary { margin-bottom: 6px; }
