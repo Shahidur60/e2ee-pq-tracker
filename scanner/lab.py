@@ -248,8 +248,8 @@ def analyse(pcap: Path, app: str) -> dict:
             continue
         host = o["host"] or o["ip"]
         cat = category(app, o["host"])
-        if cat == "system":
-            continue
+        if cat == "system" or (o["port"] == "80" and cat != "vendor"):
+            continue                               # background, or plain-HTTP connectivity checks
         k = (host, o["port"])
         other[k] = other.get(k, 0) + 1
     order = {"vendor": 0, "third": 1, "system": 2}
@@ -352,7 +352,7 @@ def summarise(rec: dict) -> dict:
     for scheme, certs in sig.items():
         if isinstance(certs, list):
             for c in certs:
-                k = f"{c.get('public_key', '').replace('rsaEncryption', 'RSA').replace('id-ecPublicKey', 'EC')} {c.get('key_bits', '')}".strip()
+                k = f"{c.get('public_key', '').replace('rsaEncryption', 'RSA').replace('id-ecPublicKey', 'EC').replace('dsaEncryption', 'DSA')} {c.get('key_bits', '')}".strip()
                 keys.setdefault(c.get("sha256"), {"key": k, "schemes": []})["schemes"].append(scheme)
     allc = (rec.get("traffic") or {}).get("tls", [])
     tls = [c for c in allc if c["category"] == "vendor"]          # the app's own servers only

@@ -144,3 +144,11 @@ table.plain td code { font-size: .85em; }
 q { font-style: italic; }
 .foot { padding: 30px 20px 50px; border-top: 1px solid var(--rule); margin-top: 30px; font-size: .9rem; }
 @media (max-width: 640px) { h1 { font-size: 1.8rem; } .check { flex-direction: column; } .check button { padding: 10px; } .detail dl { grid-template-columns: 1fr; } }
+
+/* live lab */
+table.lab .chip, .lab-detail .chip { cursor: default; min-width: 0; }
+table.lab td { vertical-align: top; }
+.lab-cd { font-variant-numeric: tabular-nums; font-size: 1.5rem; }
+.lab-detail { margin: 10px 0; }
+.lab-detail summary { cursor: pointer; font-weight: 600; }
+.lab-detail h4 { margin: 14px 0 4px; }

@@ -10,7 +10,7 @@
     "app_tls": 3,
     "app_tls_pq_offered": 2,
     "app_tls_pq_selected": 2,
-    "other_tcp": 1,
+    "other_tcp": 0,
     "third_party_tls": 13,
     "signing_keys": [
      {
@@ -47,11 +47,11 @@
     "app_tls": 3,
     "app_tls_pq_offered": 0,
     "app_tls_pq_selected": 0,
-    "other_tcp": 1,
+    "other_tcp": 0,
     "third_party_tls": 8,
     "signing_keys": [
      {
-      "key": "dsaEncryption 1024",
+      "key": "DSA 1024",
       "schemes": [
        "v1",
        "v2",

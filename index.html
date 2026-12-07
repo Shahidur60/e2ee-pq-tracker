@@ -6,7 +6,7 @@
 <title>E2EE Post-Quantum Tracker</title>
 <meta name="description" content="Which end-to-end encrypted messaging apps are safe against quantum computers, layer by layer, with daily scans and cited evidence.">
 <script>try{var t=localStorage.getItem("theme");if(t==="dark")document.documentElement.dataset.theme="dark";}catch(e){}</script>
-<link rel="stylesheet" href="assets/style.css?v=4">
+<link rel="stylesheet" href="assets/style.css?v=5">
 <link rel="alternate" type="application/atom+xml" title="Tracker changes" href="feed.xml">
 </head>
 <body>
@@ -18,6 +18,7 @@
     <p class="lead" id="lead">Loading the latest scan…</p>
     <nav class="toc">
       <a href="#glance">At a glance</a>
+      <a href="#lab">Live lab</a>
       <a href="#check">Check an app</a>
       <a href="#apps">Report cards</a>
       <a href="#libraries">Libraries</a>
@@ -44,6 +45,14 @@
       <div class="chart" id="grade-chart"></div>
       <div class="chart" id="tls-chart"></div>
     </div>
+  </section>
+
+  <section id="lab">
+    <h2>Live lab: the real apps, measured daily</h2>
+    <p class="muted">Every day we download each app's official Android APK, open it on an Android 14 emulator and record its network traffic.
+      The start of every TLS or QUIC connection is unencrypted, so we can read which key exchange the <em>app</em> offers and which one its <em>server</em> picks.
+      This shows what the apps actually do, not what their documents say. It is a fresh install before sign-in: it covers the app-to-server connection (L1) and shipped code, not the end-to-end encryption between users, and apps may behave differently after sign-in or on other Android versions.</p>
+    <div id="lab-body"><p class="muted">Loading…</p></div>
   </section>
 
   <section id="check">
@@ -155,10 +164,11 @@
 
 <footer class="wrap foot">
   <p>Data: <a href="data/apps.json">apps.json</a> · <a href="data/scans/latest.json">latest scan</a> · <a href="data/changes.json">changes</a> · <a href="https://github.com/Shahidur60/e2ee-pq-tracker">source and scanner</a> · <a href="https://github.com/Shahidur60/e2ee-pq-tracker/issues/new?template=track-request.yml">request an app</a></p>
-  <p class="muted">Scans make one request per target per day and touch only public servers, documents and code.</p>
+  <p class="muted">Scans make one request per target per day and touch only public servers, documents and code. The app lab downloads each official APK once a day and runs it on an emulator without an account.</p>
 </footer>
 
 <script src="assets/config.js?v=5"></script>
 <script src="assets/app.js?v=6"></script>
+<script src="assets/lab.js?v=1"></script>
 </body>
 </html>
