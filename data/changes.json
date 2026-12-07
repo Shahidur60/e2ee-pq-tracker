@@ -1,5 +1,13 @@
 [
  {
+  "date": "2026-12-07",
+  "kind": "code",
+  "target": "jedisct1/libsodium",
+  "app": "libsodium",
+  "summary": "post-quantum signature references: 38 -> 43",
+  "level": "info"
+ },
+ {
   "date": "2026-12-06",
   "kind": "tls",
   "target": "app.wire.com",
