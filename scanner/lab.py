@@ -132,18 +132,27 @@ def play_enabled() -> bool:
     return bool(os.environ.get("GOOGLE_PLAY_EMAIL") and os.environ.get("GOOGLE_PLAY_AAS_TOKEN"))
 
 
+PLAY_PROFILE: dict = {}
+
+
 def fetch_play(app: str, s: dict) -> tuple[Path, list[Path]]:
     """Download from Google Play with apkeep. Returns (base APK, split APKs)."""
     exe = WORK / "apkeep"
     if not exe.exists():
         exe.write_bytes(get(APKEEP, timeout=120))
         exe.chmod(0o755)
-    out = WORK / f"{app}-play"
-    out.mkdir(exist_ok=True)
-    r = subprocess.run([str(exe), "-a", s["pkg"], "-d", "google-play", "-o", "split_apk=1",
-                        "-e", os.environ["GOOGLE_PLAY_EMAIL"], "-t", os.environ["GOOGLE_PLAY_AAS_TOKEN"], str(out)],
-                       capture_output=True, text=True, timeout=900)
-    apks = sorted(out.rglob("*.apk"), key=lambda p: -p.stat().st_size)
+    # Ask Play for an x86_64 build first (the emulator is x86_64; ARM builds need translation, which crashes
+    # some apps and is missing on the plain image), then fall back to apkeep's default ARM phone profile.
+    for profile in ("google_kiwi_x86_64", "px_9a"):
+        out = WORK / f"{app}-play-{profile}"
+        out.mkdir(exist_ok=True)
+        r = subprocess.run([str(exe), "-a", s["pkg"], "-d", "google-play", "-o", f"split_apk=1,device={profile}",
+                            "-e", os.environ["GOOGLE_PLAY_EMAIL"], "-t", os.environ["GOOGLE_PLAY_AAS_TOKEN"], str(out)],
+                           capture_output=True, text=True, timeout=900)
+        apks = sorted(out.rglob("*.apk"), key=lambda p: -p.stat().st_size)
+        if apks:
+            PLAY_PROFILE[app] = profile
+            break
     if not apks:
         raise RuntimeError("Google Play download failed: " + (r.stderr or r.stdout).strip()[-160:])
     base = next((p for p in apks if p.name == f"{s['pkg']}.apk"), apks[0])
@@ -172,6 +181,7 @@ def cmd_fetch(apps: list[str]):
             try:
                 log(app, "download from Google Play")
                 base, splits = fetch_play(app, s)
+                rec["source"]["device_profile"] = PLAY_PROFILE.get(app)
                 res = scan_apk(f"play:{s['pkg']}", UA, local=base)
                 rec["apk"] = {k: res.get(k) for k in ("ok", "error", "download", "manifest", "signing", "files", "libraries",
                                                       "pq_terms", "classical_terms", "hosts_in_code")}
