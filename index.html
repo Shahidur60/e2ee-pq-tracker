@@ -6,7 +6,7 @@
 <title>E2EE Post-Quantum Tracker</title>
 <meta name="description" content="Which end-to-end encrypted messaging apps are safe against quantum computers, layer by layer, with daily scans and cited evidence.">
 <script>try{var t=localStorage.getItem("theme");if(t==="dark")document.documentElement.dataset.theme="dark";}catch(e){}</script>
-<link rel="stylesheet" href="assets/style.css?v=12">
+<link rel="stylesheet" href="assets/style.css?v=13">
 <link rel="alternate" type="application/atom+xml" title="Tracker changes" href="feed.xml">
 </head>
 <body>
@@ -43,12 +43,12 @@
     </div>
     <div id="check-result" aria-live="polite"></div>
     <div id="live-result" aria-live="polite"></div>
-    <nav class="tabs" id="tabs" aria-label="Sections">
-      <a href="#overview" data-tab="overview">Overview</a>
-      <a href="#apps" data-tab="apps">Report cards</a>
-      <a href="#evidence" data-tab="evidence">Evidence</a>
-      <a href="#changes" data-tab="changes">Changes</a>
-      <a href="#about" data-tab="about">Method and limits</a>
+    <nav class="toc">
+      <a href="#overview">Overview</a>
+      <a href="#apps">Report cards</a>
+      <a href="#evidence">Evidence</a>
+      <a href="#changes">Changes</a>
+      <a href="#about">Method and limits</a>
     </nav>
   </div>
 </header>
@@ -178,27 +178,6 @@
   <p class="muted">Scans make one request per target per day and touch only public servers, documents and code. The app lab downloads each official APK once a day and runs it on an emulator without an account.</p>
 </footer>
 
-<script>
-/* Tabs: one section at a time. Any #id inside a section opens that section. */
-(function () {
-  var secs = [].slice.call(document.querySelectorAll("main > section"));
-  window.showTab = function (id, scrollTo) {
-    var el = document.getElementById(id); if (!el) return;
-    var sec = el.closest("main > section") || document.getElementById("overview");
-    secs.forEach(function (x) { x.hidden = x !== sec; });
-    [].forEach.call(document.querySelectorAll("#tabs a"), function (a) { a.classList.toggle("on", a.dataset.tab === sec.id); if (a.dataset.tab === sec.id) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
-    if (scrollTo && el !== sec) el.scrollIntoView({ block: "start" });
-  };
-  document.addEventListener("click", function (ev) {
-    var a = ev.target.closest('a[href^="#"]'); if (!a) return;
-    var id = a.getAttribute("href").slice(1); if (!id || !document.getElementById(id)) return;
-    if (id === "check") return;
-    ev.preventDefault(); history.replaceState(null, "", "#" + id); window.showTab(id, !a.dataset.tab);
-  });
-  var h = location.hash.slice(1);
-  window.showTab(h && document.getElementById(h) && h !== "check" ? h : "overview", true);
-})();
-</script>
 <script src="assets/config.js?v=5"></script>
 <script src="assets/app.js?v=12"></script>
 <script src="assets/lab.js?v=4"></script>
