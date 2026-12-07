@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-07T03:46:59+00:00",
- "started": "2026-12-07T03:40:05+00:00",
+ "generated": "2026-12-07T03:57:23+00:00",
+ "started": "2026-12-07T03:49:09+00:00",
  "emulator": {
   "abis": "x86_64,arm64-v8a",
   "sdk": "34",
@@ -164,16 +164,16 @@
    },
    "splits": [],
    "run": {
-    "started": "2026-12-07T03:43:20+00:00",
+    "started": "2026-12-07T03:51:59+00:00",
     "install": "Performing Streamed Install\nSuccess",
-    "t0": 1796615028.137855,
+    "t0": 1796615553.938324,
     "launched": true,
     "onboarding": [],
     "foreground": "com.facebook.orca/com.facebook.bloks.messenger.activity.MSGBloksActivity",
     "crashed": false,
-    "t1": 1796615118.1842377,
+    "t1": 1796615643.9987013,
     "seconds": 90,
-    "pcap_bytes": 126155720
+    "pcap_bytes": 100760625
    },
    "traffic": {
     "tls": [
@@ -198,8 +198,28 @@
      },
      {
       "proto": "TLS",
+      "sni": "b-graph.facebook.com",
+      "ip": "157.240.254.35",
+      "port": "443",
+      "offered": [
+       "x25519",
+       "secp256r1",
+       "secp384r1"
+      ],
+      "key_shares": [
+       "x25519"
+      ],
+      "selected": "x25519",
+      "tls_version": "1.3",
+      "pq_offered": false,
+      "pq_selected": false,
+      "category": "vendor",
+      "system": false
+     },
+     {
+      "proto": "TLS",
       "sni": "lookaside.facebook.com",
-      "ip": "157.240.254.7",
+      "ip": "57.144.20.128",
       "port": "443",
       "offered": [
        "x25519",
@@ -217,8 +237,8 @@
      },
      {
       "proto": "TLS",
-      "sni": "static-ord5-2.xx.fbcdn.net",
-      "ip": "157.240.254.7",
+      "sni": "static-ord5-1.xx.fbcdn.net",
+      "ip": "57.144.204.128",
       "port": "443",
       "offered": [
        "x25519",
@@ -256,45 +276,7 @@
      {
       "proto": "TLS",
       "sni": "android.apis.google.com",
-      "ip": "172.217.214.102",
-      "port": "443",
-      "offered": [
-       "x25519",
-       "secp256r1",
-       "secp384r1"
-      ],
-      "key_shares": [
-       "x25519"
-      ],
-      "selected": "x25519",
-      "tls_version": "1.3",
-      "pq_offered": false,
-      "pq_selected": false,
-      "category": "third",
-      "system": false
-     },
-     {
-      "proto": "TLS",
-      "sni": "c.tenor.com",
-      "ip": "192.178.209.132",
-      "port": "443",
-      "offered": [
-       "x25519",
-       "secp256r1",
-       "secp384r1"
-      ],
-      "key_shares": [],
-      "selected": "x25519",
-      "tls_version": "1.2",
-      "pq_offered": false,
-      "pq_selected": false,
-      "category": "third",
-      "system": false
-     },
-     {
-      "proto": "TLS",
-      "sni": "digitalassetlinks.googleapis.com",
-      "ip": "172.217.113.4",
+      "ip": "64.233.179.138",
       "port": "443",
       "offered": [
        "x25519",
@@ -314,7 +296,7 @@
      {
       "proto": "TLS",
       "sni": "digitalassetlinks.googleapis.com",
-      "ip": "172.217.113.4",
+      "ip": "172.217.118.4",
       "port": "443",
       "offered": [
        "x25519",
@@ -350,7 +332,7 @@
      {
       "proto": "TLS",
       "sni": "infinitedata-pa.googleapis.com",
-      "ip": "172.217.113.4",
+      "ip": "172.217.112.4",
       "port": "443",
       "offered": [
        "x25519",
@@ -368,7 +350,7 @@
      {
       "proto": "TLS",
       "sni": "instantmessaging-pa.googleapis.com",
-      "ip": "172.217.116.4",
+      "ip": "172.217.112.4",
       "port": "443",
       "offered": [
        "x25519",
@@ -388,7 +370,7 @@
      {
       "proto": "QUIC",
       "sni": "instantmessaging-pa.googleapis.com",
-      "ip": "172.217.116.4",
+      "ip": "172.217.112.4",
       "port": "443",
       "offered": [
        "x25519",
@@ -400,50 +382,6 @@
       ],
       "selected": "x25519",
       "tls_version": "1.3",
-      "pq_offered": false,
-      "pq_selected": false,
-      "category": "third",
-      "system": false
-     },
-     {
-      "proto": "TLS",
-      "sni": "md-hdd-rtsp153ncjlf.z5.blob.storage.azure.net",
-      "ip": "57.150.141.97",
-      "port": "443",
-      "offered": [
-       "X25519MLKEM768",
-       "x25519",
-       "secp256r1",
-       "x448",
-       "secp384r1",
-       "secp521r1",
-       "ffdhe2048",
-       "ffdhe3072"
-      ],
-      "key_shares": [
-       "X25519MLKEM768",
-       "x25519"
-      ],
-      "selected": "secp384r1",
-      "tls_version": "1.3",
-      "pq_offered": true,
-      "pq_selected": false,
-      "category": "third",
-      "system": false
-     },
-     {
-      "proto": "TLS",
-      "sni": "media.tenor.com",
-      "ip": "172.217.115.4",
-      "port": "443",
-      "offered": [
-       "x25519",
-       "secp256r1",
-       "secp384r1"
-      ],
-      "key_shares": [],
-      "selected": "x25519",
-      "tls_version": "1.2",
       "pq_offered": false,
       "pq_selected": false,
       "category": "third",
@@ -452,7 +390,7 @@
      {
       "proto": "TLS",
       "sni": "mtalk.google.com",
-      "ip": "142.250.152.188",
+      "ip": "108.177.121.188",
       "port": "5228",
       "offered": [
        "x25519",
@@ -471,19 +409,17 @@
      },
      {
       "proto": "TLS",
-      "sni": "notifications-pa.googleapis.com",
-      "ip": "172.217.116.4",
+      "sni": "pagead2.googlesyndication.com",
+      "ip": "142.251.153.155",
       "port": "443",
       "offered": [
        "x25519",
        "secp256r1",
        "secp384r1"
       ],
-      "key_shares": [
-       "x25519"
-      ],
+      "key_shares": [],
       "selected": "x25519",
-      "tls_version": "1.3",
+      "tls_version": "1.2",
       "pq_offered": false,
       "pq_selected": false,
       "category": "third",
@@ -510,7 +446,7 @@
      {
       "proto": "TLS",
       "sni": "voilatile-pa.googleapis.com",
-      "ip": "172.217.112.4",
+      "ip": "172.217.115.4",
       "port": "443",
       "offered": [
        "x25519",
@@ -530,7 +466,7 @@
      {
       "proto": "TLS",
       "sni": "www.googleapis.com",
-      "ip": "172.217.118.4",
+      "ip": "172.217.116.4",
       "port": "443",
       "offered": [
        "x25519",
@@ -550,7 +486,7 @@
      {
       "proto": "QUIC",
       "sni": "www.googleapis.com",
-      "ip": "172.217.118.4",
+      "ip": "172.217.116.4",
       "port": "443",
       "offered": [
        "x25519",
@@ -570,7 +506,7 @@
      {
       "proto": "TLS",
       "sni": "android.googleapis.com",
-      "ip": "172.217.117.4",
+      "ip": "172.217.119.4",
       "port": "443",
       "offered": [
        "x25519",
@@ -590,7 +526,7 @@
      {
       "proto": "TLS",
       "sni": "dl.google.com",
-      "ip": "192.179.16.190",
+      "ip": "192.179.16.136",
       "port": "443",
       "offered": [
        "x25519",
@@ -610,7 +546,7 @@
      {
       "proto": "QUIC",
       "sni": "dl.google.com",
-      "ip": "192.179.16.190",
+      "ip": "192.179.16.136",
       "port": "443",
       "offered": [
        "x25519",
@@ -629,26 +565,8 @@
      },
      {
       "proto": "TLS",
-      "sni": "fonts.gstatic.com",
-      "ip": "74.125.132.94",
-      "port": "443",
-      "offered": [
-       "x25519",
-       "secp256r1",
-       "secp384r1"
-      ],
-      "key_shares": [],
-      "selected": "x25519",
-      "tls_version": "1.2",
-      "pq_offered": false,
-      "pq_selected": false,
-      "category": "system",
-      "system": true
-     },
-     {
-      "proto": "TLS",
-      "sni": "hosted-compute-request-orchestrator-gccus02-01.githubapp.com",
-      "ip": "140.82.112.23",
+      "sni": "hosted-compute-request-orchestrator-prod-eus-01.githubapp.com",
+      "ip": "20.75.202.224",
       "port": "443",
       "offered": [
        "X25519MLKEM768",
@@ -671,29 +589,9 @@
       "system": true
      },
      {
-      "proto": "QUIC",
-      "sni": "play.googleapis.com",
-      "ip": "172.217.118.4",
-      "port": "443",
-      "offered": [
-       "x25519",
-       "secp256r1",
-       "secp384r1"
-      ],
-      "key_shares": [
-       "x25519"
-      ],
-      "selected": "x25519",
-      "tls_version": "1.3",
-      "pq_offered": false,
-      "pq_selected": false,
-      "category": "system",
-      "system": true
-     },
-     {
       "proto": "TLS",
       "sni": "www.google.com",
-      "ip": "142.251.155.119",
+      "ip": "142.251.151.119",
       "port": "443",
       "offered": [
        "x25519",
@@ -713,7 +611,7 @@
      {
       "proto": "TLS",
       "sni": "www.gstatic.com",
-      "ip": "142.251.155.120",
+      "ip": "142.251.151.120",
       "port": "443",
       "offered": [
        "x25519",
@@ -731,18 +629,20 @@
       "system": true
      },
      {
-      "proto": "TLS",
+      "proto": "QUIC",
       "sni": "www.gstatic.com",
-      "ip": "142.251.155.120",
+      "ip": "142.251.156.120",
       "port": "443",
       "offered": [
        "x25519",
        "secp256r1",
        "secp384r1"
       ],
-      "key_shares": [],
+      "key_shares": [
+       "x25519"
+      ],
       "selected": "x25519",
-      "tls_version": "1.2",
+      "tls_version": "1.3",
       "pq_offered": false,
       "pq_selected": false,
       "category": "system",
@@ -752,26 +652,31 @@
     "other_tcp": [],
     "dns_names": [
      "b-graph.facebook.com",
-     "c.tenor.com",
-     "hosted-compute-request-orchestrator-gccus02-01.githubapp.com",
-     "instantmessaging-pa.googleapis.com",
+     "dl.google.com",
+     "infinitedata-pa.googleapis.com",
      "lookaside.facebook.com",
+     "mobile-gtalk.l.google.com",
+     "pagead2.googlesyndication.com",
      "portal.fb.com",
      "rcs-acs-tmo-us.jibe.google.com",
+     "scontent-ord5-1.xx.fbcdn.net",
+     "static-ord5-1.xx.fbcdn.net",
+     "www.google.com",
+     "www.gstatic.com",
      "z-m-gateway.facebook.com"
     ],
-    "pcap_bytes": 126155720
+    "pcap_bytes": 100760625
    },
    "summary": {
     "version": "589.0.0.118.98",
     "apk_ok": true,
     "ran": true,
     "run_error": "",
-    "app_tls": 4,
+    "app_tls": 5,
     "app_tls_pq_offered": 0,
     "app_tls_pq_selected": 0,
     "other_tcp": 0,
-    "third_party_tls": 16,
+    "third_party_tls": 12,
     "signing_keys": [
      {
       "key": "RSA 1024",
@@ -799,15 +704,15 @@
    },
    "pkg": "com.google.android.apps.messaging",
    "apk": {
-    "ok": false,
-    "error": "Signing key check failed: does NOT match the developer's known key. Not run.",
+    "ok": true,
+    "error": null,
     "download": {
-     "bytes": 92856444,
-     "sha256": "1d54e557d1d448ef936533740d01634ef4d7ba1a4ef1005054daa702cf837685"
+     "bytes": 93601911,
+     "sha256": "b75a92b25509f6afc27a7b70b7ff1e3424f3b25005a355dd98635fa6d359a940"
     },
     "manifest": {
-     "versionCode": 329290063,
-     "versionName": "messages.android_20261113_00_RC00.phone_dynamic",
+     "versionCode": 329732063,
+     "versionName": "messages.android_20261120_01_RC04.phone_dynamic",
      "package": "com.google.android.apps.messaging",
      "minSdkVersion": 32,
      "targetSdkVersion": 37
@@ -882,7 +787,7 @@
       ]
      },
      "ML-DSA / Dilithium": {
-      "dex": 141,
+      "dex": 144,
       "native": 0,
       "examples": [
        "classes10.dex",
@@ -908,11 +813,11 @@
     },
     "classical_terms": {
      "X25519 / Curve25519": {
-      "dex": 116,
+      "dex": 119,
       "native": 0
      },
      "Ed25519": {
-      "dex": 39,
+      "dex": 38,
       "native": 0
      },
      "P-256 / secp256r1": {
@@ -933,20 +838,21 @@
      "www.googleapis.com",
      "www.gstatic.com",
      "www.google.com",
-     "issuetracker.google.com",
      "play.google.com",
-     "one.google.com",
+     "issuetracker.google.com",
      "www.opengis.net",
      "www.slf4j.org",
      "schema.org",
+     "one.google.com",
      "developer.android.com",
+     "id.messages.google.com",
      "messages.google.com",
      "myaccount.google.com",
      "accounts.google.com",
      "dashif.org",
-     "id.messages.google.com",
      "www.gsma.com",
      "crbug.com",
+     "cv.iptc.org",
      "developers.google.com",
      "firebase.google.com",
      "fonts.gstatic.com",
@@ -957,7 +863,6 @@
      "c2paregistration.pa.googleapis.com",
      "cloud.google.com",
      "com.google.android.apps.messaging",
-     "cv.iptc.org",
      "docs.cloud.google.com",
      "generativelanguage.googleapis.com",
      "i.ytimg.com",
@@ -972,8 +877,8 @@
     ]
    },
    "signer_check": {
-    "ok": false,
-    "how": "does NOT match the developer's known key"
+    "ok": true,
+    "how": "matches the developer's known signing key"
    },
    "splits": [
     "/home/runner/work/e2ee-pq-tracker/e2ee-pq-tracker/lab-work/google-messages-play/com.google.android.apps.messaging/com.google.android.apps.messaging.config.arm64_v8a.apk",
@@ -981,14 +886,15 @@
     "/home/runner/work/e2ee-pq-tracker/e2ee-pq-tracker/lab-work/google-messages-play/com.google.android.apps.messaging/com.google.android.apps.messaging.config.xxhdpi.apk"
    ],
    "run": {
-    "started": "2026-12-07T03:45:18+00:00",
-    "error": "no APK"
+    "started": "2026-12-07T03:54:04+00:00",
+    "install": "adb: failed to finalize session\nFailure [INSTALL_FAILED_UPDATE_INCOMPATIBLE: Existing package com.google.android.apps.messaging signatures do not match newer version; ignoring!]",
+    "error": "install failed"
    },
    "summary": {
-    "version": "messages.android_20261113_00_RC00.phone_dynamic",
-    "apk_ok": false,
+    "version": "messages.android_20261120_01_RC04.phone_dynamic",
+    "apk_ok": true,
     "ran": false,
-    "run_error": "no APK",
+    "run_error": "install failed",
     "app_tls": 0,
     "app_tls_pq_offered": 0,
     "app_tls_pq_selected": 0,
@@ -1134,10 +1040,7 @@
    },
    "signer_check": {
     "ok": true,
-    "how": "first key seen for this app (kept and checked on every later run)",
-    "new_pin": [
-     "3c39d23cf9367849a5c699395647fe0e5bfea5a1f1f40d8c717ddc70f8bfa113"
-    ]
+    "how": "same signing key as earlier runs"
    },
    "splits": [
     "/home/runner/work/e2ee-pq-tracker/e2ee-pq-tracker/lab-work/discord-play/com.discord/com.discord.config.arm64_v8a.apk",
@@ -1146,23 +1049,23 @@
     "/home/runner/work/e2ee-pq-tracker/e2ee-pq-tracker/lab-work/discord-play/com.discord/com.discord.config.es.apk"
    ],
    "run": {
-    "started": "2026-12-07T03:45:18+00:00",
+    "started": "2026-12-07T03:54:06+00:00",
     "install": "Success",
-    "t0": 1796615124.3371587,
+    "t0": 1796615650.5709417,
     "launched": true,
     "onboarding": [],
     "foreground": "com.google.android.apps.nexuslauncher/.NexusLauncherActivity",
     "crashed": true,
-    "t1": 1796615214.3652246,
+    "t1": 1796615740.608993,
     "seconds": 90,
-    "pcap_bytes": 17436452
+    "pcap_bytes": 17064722
    },
    "traffic": {
     "tls": [
      {
       "proto": "TLS",
       "sni": "discord.com",
-      "ip": "162.159.138.232",
+      "ip": "162.159.128.233",
       "port": "443",
       "offered": [
        "x25519",
@@ -1177,6 +1080,46 @@
       "pq_offered": false,
       "pq_selected": false,
       "category": "vendor",
+      "system": false
+     },
+     {
+      "proto": "QUIC",
+      "sni": "android.apis.google.com",
+      "ip": "64.233.179.138",
+      "port": "443",
+      "offered": [
+       "x25519",
+       "secp256r1",
+       "secp384r1"
+      ],
+      "key_shares": [
+       "x25519"
+      ],
+      "selected": "x25519",
+      "tls_version": "1.3",
+      "pq_offered": false,
+      "pq_selected": false,
+      "category": "third",
+      "system": false
+     },
+     {
+      "proto": "TLS",
+      "sni": "digitalassetlinks.googleapis.com",
+      "ip": "172.217.118.4",
+      "port": "443",
+      "offered": [
+       "x25519",
+       "secp256r1",
+       "secp384r1"
+      ],
+      "key_shares": [
+       "x25519"
+      ],
+      "selected": "x25519",
+      "tls_version": "1.3",
+      "pq_offered": false,
+      "pq_selected": false,
+      "category": "third",
       "system": false
      },
      {
@@ -1202,7 +1145,7 @@
      {
       "proto": "TLS",
       "sni": "geller-pa.googleapis.com",
-      "ip": "172.217.117.4",
+      "ip": "172.217.114.4",
       "port": "443",
       "offered": [
        "x25519",
@@ -1220,7 +1163,7 @@
      {
       "proto": "TLS",
       "sni": "geller-pa.googleapis.com",
-      "ip": "172.217.117.4",
+      "ip": "172.217.114.4",
       "port": "443",
       "offered": [
        "x25519",
@@ -1238,16 +1181,18 @@
      {
       "proto": "TLS",
       "sni": "infinitedata-pa.googleapis.com",
-      "ip": "172.217.113.4",
+      "ip": "172.217.112.4",
       "port": "443",
       "offered": [
        "x25519",
        "secp256r1",
        "secp384r1"
       ],
-      "key_shares": [],
+      "key_shares": [
+       "x25519"
+      ],
       "selected": "x25519",
-      "tls_version": "1.2",
+      "tls_version": "1.3",
       "pq_offered": false,
       "pq_selected": false,
       "category": "third",
@@ -1276,7 +1221,7 @@
      {
       "proto": "QUIC",
       "sni": "www.googleapis.com",
-      "ip": "172.217.118.4",
+      "ip": "172.217.117.4",
       "port": "443",
       "offered": [
        "x25519",
@@ -1296,7 +1241,7 @@
      {
       "proto": "QUIC",
       "sni": "android.googleapis.com",
-      "ip": "172.217.117.4",
+      "ip": "172.217.119.4",
       "port": "443",
       "offered": [
        "x25519",
@@ -1315,8 +1260,8 @@
      },
      {
       "proto": "TLS",
-      "sni": "hosted-compute-request-orchestrator-gccus02-01.githubapp.com",
-      "ip": "140.82.113.23",
+      "sni": "hosted-compute-request-orchestrator-prod-eus-01.githubapp.com",
+      "ip": "20.75.202.224",
       "port": "443",
       "offered": [
        "X25519MLKEM768",
@@ -1339,9 +1284,9 @@
       "system": true
      },
      {
-      "proto": "TLS",
-      "sni": "www.google.com",
-      "ip": "142.251.152.119",
+      "proto": "QUIC",
+      "sni": "play.googleapis.com",
+      "ip": "172.217.118.4",
       "port": "443",
       "offered": [
        "x25519",
@@ -1363,10 +1308,10 @@
     "dns_names": [
      "discord.com",
      "geller-pa.googleapis.com",
-     "hosted-compute-request-orchestrator-gccus02-01.githubapp.com",
+     "play.googleapis.com",
      "qbrere.cdn-settings.appsflyersdk.com"
     ],
-    "pcap_bytes": 17436452
+    "pcap_bytes": 17064722
    },
    "summary": {
     "version": "357.13 - Stable",
@@ -1377,7 +1322,7 @@
     "app_tls_pq_offered": 0,
     "app_tls_pq_selected": 0,
     "other_tcp": 0,
-    "third_party_tls": 6,
+    "third_party_tls": 8,
     "signing_keys": [
      {
       "key": "RSA 1024",
@@ -1519,10 +1464,7 @@
    },
    "signer_check": {
     "ok": true,
-    "how": "first key seen for this app (kept and checked on every later run)",
-    "new_pin": [
-     "6e9857865c0d4568e02ef76dc838ed282a3d24b12c7027b3926190d99b42fe09"
-    ]
+    "how": "same signing key as earlier runs"
    },
    "splits": [
     "/home/runner/work/e2ee-pq-tracker/e2ee-pq-tracker/lab-work/viber-play/com.viber.voip/com.viber.voip.SnapCamera.config.arm64_v8a.apk",
@@ -1532,20 +1474,477 @@
     "/home/runner/work/e2ee-pq-tracker/e2ee-pq-tracker/lab-work/viber-play/com.viber.voip/com.viber.voip.SnapCamera.config.xxhdpi.apk"
    ],
    "run": {
-    "started": "2026-12-07T03:46:54+00:00",
-    "install": "adb: failed to finalize session\nFailure [INSTALL_FAILED_MISSING_SPLIT: Missing split for com.viber.voip]",
-    "error": "install failed"
+    "started": "2026-12-07T03:55:40+00:00",
+    "install": "Success",
+    "t0": 1796615749.02692,
+    "launched": true,
+    "onboarding": [],
+    "foreground": "com.viber.voip/.splash.SplashActivity",
+    "crashed": false,
+    "t1": 1796615839.0663762,
+    "seconds": 90,
+    "pcap_bytes": 2983126
+   },
+   "traffic": {
+    "tls": [
+     {
+      "proto": "TLS",
+      "sni": "abff.viber.com",
+      "ip": "18.160.249.97",
+      "port": "443",
+      "offered": [
+       "x25519",
+       "secp256r1",
+       "secp384r1"
+      ],
+      "key_shares": [
+       "x25519"
+      ],
+      "selected": "x25519",
+      "tls_version": "1.3",
+      "pq_offered": false,
+      "pq_selected": false,
+      "category": "vendor",
+      "system": false
+     },
+     {
+      "proto": "TLS",
+      "sni": "abtest.api.viber.com",
+      "ip": "54.236.72.82",
+      "port": "443",
+      "offered": [
+       "x25519",
+       "secp256r1",
+       "secp384r1"
+      ],
+      "key_shares": [
+       "x25519"
+      ],
+      "selected": "x25519",
+      "tls_version": "1.3",
+      "pq_offered": false,
+      "pq_selected": false,
+      "category": "vendor",
+      "system": false
+     },
+     {
+      "proto": "TLS",
+      "sni": "content.cdn.viber.com",
+      "ip": "3.171.38.93",
+      "port": "443",
+      "offered": [
+       "x25519",
+       "secp256r1",
+       "secp384r1"
+      ],
+      "key_shares": [
+       "x25519"
+      ],
+      "selected": "x25519",
+      "tls_version": "1.3",
+      "pq_offered": false,
+      "pq_selected": false,
+      "category": "vendor",
+      "system": false
+     },
+     {
+      "proto": "TLS",
+      "sni": "content.cdn.viber.com",
+      "ip": "3.171.38.93",
+      "port": "443",
+      "offered": [
+       "X25519MLKEM768",
+       "x25519",
+       "secp256r1",
+       "secp384r1"
+      ],
+      "key_shares": [
+       "X25519MLKEM768",
+       "x25519"
+      ],
+      "selected": "X25519MLKEM768",
+      "tls_version": "1.3",
+      "pq_offered": true,
+      "pq_selected": true,
+      "category": "vendor",
+      "system": false
+     },
+     {
+      "proto": "TLS",
+      "sni": "mixpanel.cdn.viber.com",
+      "ip": "3.162.163.83",
+      "port": "443",
+      "offered": [
+       "x25519",
+       "secp256r1",
+       "secp384r1"
+      ],
+      "key_shares": [
+       "x25519"
+      ],
+      "selected": "x25519",
+      "tls_version": "1.3",
+      "pq_offered": false,
+      "pq_selected": false,
+      "category": "vendor",
+      "system": false
+     },
+     {
+      "proto": "TLS",
+      "sni": "secure.viber.com",
+      "ip": "3.167.152.38",
+      "port": "443",
+      "offered": [
+       "x25519",
+       "secp256r1",
+       "secp384r1"
+      ],
+      "key_shares": [
+       "x25519"
+      ],
+      "selected": "x25519",
+      "tls_version": "1.3",
+      "pq_offered": false,
+      "pq_selected": false,
+      "category": "vendor",
+      "system": false
+     },
+     {
+      "proto": "TLS",
+      "sni": "acr.amplreq.com",
+      "ip": "143.204.204.69",
+      "port": "443",
+      "offered": [
+       "x25519",
+       "secp256r1",
+       "secp384r1"
+      ],
+      "key_shares": [
+       "x25519"
+      ],
+      "selected": "x25519",
+      "tls_version": "1.3",
+      "pq_offered": false,
+      "pq_selected": false,
+      "category": "third",
+      "system": false
+     },
+     {
+      "proto": "TLS",
+      "sni": "api.mixpanel.com",
+      "ip": "35.190.25.25",
+      "port": "443",
+      "offered": [
+       "x25519",
+       "secp256r1",
+       "secp384r1"
+      ],
+      "key_shares": [
+       "x25519"
+      ],
+      "selected": "x25519",
+      "tls_version": "1.3",
+      "pq_offered": false,
+      "pq_selected": false,
+      "category": "third",
+      "system": false
+     },
+     {
+      "proto": "TLS",
+      "sni": "api.snapkit.com",
+      "ip": "35.190.43.134",
+      "port": "443",
+      "offered": [
+       "x25519",
+       "secp256r1",
+       "secp384r1"
+      ],
+      "key_shares": [
+       "x25519"
+      ],
+      "selected": "x25519",
+      "tls_version": "1.3",
+      "pq_offered": false,
+      "pq_selected": false,
+      "category": "third",
+      "system": false
+     },
+     {
+      "proto": "TLS",
+      "sni": "app-measurement.com",
+      "ip": "74.125.132.139",
+      "port": "443",
+      "offered": [
+       "x25519",
+       "secp256r1",
+       "secp384r1"
+      ],
+      "key_shares": [],
+      "selected": "x25519",
+      "tls_version": "1.2",
+      "pq_offered": false,
+      "pq_selected": false,
+      "category": "third",
+      "system": false
+     },
+     {
+      "proto": "TLS",
+      "sni": "app.adjust.com",
+      "ip": "185.151.204.13",
+      "port": "443",
+      "offered": [
+       "x25519",
+       "secp256r1",
+       "secp384r1"
+      ],
+      "key_shares": [
+       "x25519"
+      ],
+      "selected": "x25519",
+      "tls_version": "1.3",
+      "pq_offered": false,
+      "pq_selected": false,
+      "category": "third",
+      "system": false
+     },
+     {
+      "proto": "TLS",
+      "sni": "edgedl.me.gvt1.com",
+      "ip": "34.104.35.123",
+      "port": "443",
+      "offered": [
+       "x25519",
+       "secp256r1",
+       "secp384r1"
+      ],
+      "key_shares": [
+       "x25519"
+      ],
+      "selected": "x25519",
+      "tls_version": "1.3",
+      "pq_offered": false,
+      "pq_selected": false,
+      "category": "third",
+      "system": false
+     },
+     {
+      "proto": "TLS",
+      "sni": "firebase-settings.crashlytics.com",
+      "ip": "142.251.184.94",
+      "port": "443",
+      "offered": [
+       "x25519",
+       "secp256r1",
+       "secp384r1"
+      ],
+      "key_shares": [
+       "x25519"
+      ],
+      "selected": "x25519",
+      "tls_version": "1.3",
+      "pq_offered": false,
+      "pq_selected": false,
+      "category": "third",
+      "system": false
+     },
+     {
+      "proto": "TLS",
+      "sni": "firebaseinstallations.googleapis.com",
+      "ip": "172.217.114.4",
+      "port": "443",
+      "offered": [
+       "x25519",
+       "secp256r1",
+       "secp384r1"
+      ],
+      "key_shares": [
+       "x25519"
+      ],
+      "selected": "x25519",
+      "tls_version": "1.3",
+      "pq_offered": false,
+      "pq_selected": false,
+      "category": "third",
+      "system": false
+     },
+     {
+      "proto": "QUIC",
+      "sni": "infinitedata-pa.googleapis.com",
+      "ip": "172.217.112.4",
+      "port": "443",
+      "offered": [
+       "x25519",
+       "secp256r1",
+       "secp384r1"
+      ],
+      "key_shares": [
+       "x25519"
+      ],
+      "selected": "x25519",
+      "tls_version": "1.3",
+      "pq_offered": false,
+      "pq_selected": false,
+      "category": "third",
+      "system": false
+     },
+     {
+      "proto": "TLS",
+      "sni": "update.googleapis.com",
+      "ip": "172.217.214.101",
+      "port": "443",
+      "offered": [
+       "x25519",
+       "secp256r1",
+       "secp384r1"
+      ],
+      "key_shares": [
+       "x25519"
+      ],
+      "selected": "x25519",
+      "tls_version": "1.3",
+      "pq_offered": false,
+      "pq_selected": false,
+      "category": "third",
+      "system": false
+     },
+     {
+      "proto": "TLS",
+      "sni": "venetia.iad.appboy.com",
+      "ip": "172.64.155.79",
+      "port": "443",
+      "offered": [
+       "x25519",
+       "secp256r1",
+       "secp384r1"
+      ],
+      "key_shares": [
+       "x25519"
+      ],
+      "selected": "x25519",
+      "tls_version": "1.3",
+      "pq_offered": false,
+      "pq_selected": false,
+      "category": "third",
+      "system": false
+     },
+     {
+      "proto": "TLS",
+      "sni": "www.cust-service.com",
+      "ip": "18.172.134.27",
+      "port": "443",
+      "offered": [
+       "x25519",
+       "secp256r1",
+       "secp384r1"
+      ],
+      "key_shares": [
+       "x25519"
+      ],
+      "selected": "x25519",
+      "tls_version": "1.3",
+      "pq_offered": false,
+      "pq_selected": false,
+      "category": "third",
+      "system": false
+     },
+     {
+      "proto": "QUIC",
+      "sni": "www.googleapis.com",
+      "ip": "172.217.115.4",
+      "port": "443",
+      "offered": [
+       "x25519",
+       "secp256r1",
+       "secp384r1"
+      ],
+      "key_shares": [
+       "x25519"
+      ],
+      "selected": "x25519",
+      "tls_version": "1.3",
+      "pq_offered": false,
+      "pq_selected": false,
+      "category": "third",
+      "system": false
+     },
+     {
+      "proto": "TLS",
+      "sni": "hosted-compute-request-orchestrator-prod-eus-01.githubapp.com",
+      "ip": "20.75.202.224",
+      "port": "443",
+      "offered": [
+       "X25519MLKEM768",
+       "SecP256r1MLKEM768",
+       "SecP384r1MLKEM1024",
+       "x25519",
+       "secp256r1",
+       "secp384r1",
+       "secp521r1"
+      ],
+      "key_shares": [
+       "X25519MLKEM768",
+       "x25519"
+      ],
+      "selected": "x25519",
+      "tls_version": "1.3",
+      "pq_offered": true,
+      "pq_selected": false,
+      "category": "system",
+      "system": true
+     },
+     {
+      "proto": "TLS",
+      "sni": "www.google.com",
+      "ip": "142.251.152.119",
+      "port": "443",
+      "offered": [
+       "x25519",
+       "secp256r1",
+       "secp384r1"
+      ],
+      "key_shares": [
+       "x25519"
+      ],
+      "selected": "x25519",
+      "tls_version": "1.3",
+      "pq_offered": false,
+      "pq_selected": false,
+      "category": "system",
+      "system": true
+     }
+    ],
+    "other_tcp": [],
+    "dns_names": [
+     "abff.viber.com",
+     "abtest.api.viber.com",
+     "acr.amplreq.com",
+     "api.mixpanel.com",
+     "api.snapkit.com",
+     "app-measurement.com",
+     "app.adjust.com",
+     "content.cdn.viber.com",
+     "edgedl.me.gvt1.com",
+     "firebase-settings.crashlytics.com",
+     "mixpanel.cdn.viber.com",
+     "secure.viber.com",
+     "update.googleapis.com",
+     "venetia.iad.appboy.com",
+     "www.cust-service.com",
+     "www.google.com",
+     "www.googleapis.com"
+    ],
+    "pcap_bytes": 2983126
    },
    "summary": {
     "version": "29.8.1.0",
     "apk_ok": true,
-    "ran": false,
-    "run_error": "install failed",
-    "app_tls": 0,
-    "app_tls_pq_offered": 0,
-    "app_tls_pq_selected": 0,
+    "ran": true,
+    "run_error": "",
+    "app_tls": 6,
+    "app_tls_pq_offered": 1,
+    "app_tls_pq_selected": 1,
     "other_tcp": 0,
-    "third_party_tls": 0,
+    "third_party_tls": 13,
     "signing_keys": [
      {
       "key": "RSA 2048",
@@ -5072,7 +5471,7 @@
    "p256_ca": false,
    "root_found": true
   },
-  "static-ord5-2.xx.fbcdn.net:443": {
+  "z-m-gateway.facebook.com:443": {
    "leaf_key": "EC P-256",
    "leaf_issuer": "C=US, O=DigiCert Inc, CN=DigiCert Global G2 TLS RSA SHA256 2020 CA1",
    "chain": [
@@ -5089,7 +5488,112 @@
    "p256_ca": false,
    "root_found": true
   },
-  "z-m-gateway.facebook.com:443": {
+  "abff.viber.com:443": {
+   "leaf_key": "RSA",
+   "leaf_issuer": "C=US, O=Amazon, CN=Amazon RSA 2048 M01",
+   "chain": [
+    {
+     "subject": "C=US, O=Amazon, CN=Amazon RSA 2048 M01",
+     "key": "RSA"
+    },
+    {
+     "subject": "C=US, O=Amazon, CN=Amazon Root CA 1",
+     "key": "RSA"
+    },
+    {
+     "subject": "C=US, ST=Arizona, L=Scottsdale, O=Starfield Technologies, Inc., CN=Starfield Services Root Certificate Authority - G2",
+     "key": "RSA",
+     "root": true
+    }
+   ],
+   "p256_ca": false,
+   "root_found": true
+  },
+  "abtest.api.viber.com:443": {
+   "leaf_key": "RSA",
+   "leaf_issuer": "C=US, O=Amazon, CN=Amazon RSA 2048 M01",
+   "chain": [
+    {
+     "subject": "C=US, O=Amazon, CN=Amazon RSA 2048 M01",
+     "key": "RSA"
+    },
+    {
+     "subject": "C=US, O=Amazon, CN=Amazon Root CA 1",
+     "key": "RSA"
+    },
+    {
+     "subject": "C=US, ST=Arizona, L=Scottsdale, O=Starfield Technologies, Inc., CN=Starfield Services Root Certificate Authority - G2",
+     "key": "RSA",
+     "root": true
+    }
+   ],
+   "p256_ca": false,
+   "root_found": true
+  },
+  "content.cdn.viber.com:443": {
+   "leaf_key": "RSA",
+   "leaf_issuer": "C=US, O=Amazon, CN=Amazon RSA 2048 M01",
+   "chain": [
+    {
+     "subject": "C=US, O=Amazon, CN=Amazon RSA 2048 M01",
+     "key": "RSA"
+    },
+    {
+     "subject": "C=US, O=Amazon, CN=Amazon Root CA 1",
+     "key": "RSA"
+    },
+    {
+     "subject": "C=US, ST=Arizona, L=Scottsdale, O=Starfield Technologies, Inc., CN=Starfield Services Root Certificate Authority - G2",
+     "key": "RSA",
+     "root": true
+    }
+   ],
+   "p256_ca": false,
+   "root_found": true
+  },
+  "mixpanel.cdn.viber.com:443": {
+   "leaf_key": "RSA",
+   "leaf_issuer": "C=US, O=Amazon, CN=Amazon RSA 2048 M01",
+   "chain": [
+    {
+     "subject": "C=US, O=Amazon, CN=Amazon RSA 2048 M01",
+     "key": "RSA"
+    },
+    {
+     "subject": "C=US, O=Amazon, CN=Amazon Root CA 1",
+     "key": "RSA"
+    },
+    {
+     "subject": "C=US, ST=Arizona, L=Scottsdale, O=Starfield Technologies, Inc., CN=Starfield Services Root Certificate Authority - G2",
+     "key": "RSA",
+     "root": true
+    }
+   ],
+   "p256_ca": false,
+   "root_found": true
+  },
+  "secure.viber.com:443": {
+   "leaf_key": "RSA",
+   "leaf_issuer": "C=US, O=Amazon, CN=Amazon RSA 2048 M01",
+   "chain": [
+    {
+     "subject": "C=US, O=Amazon, CN=Amazon RSA 2048 M01",
+     "key": "RSA"
+    },
+    {
+     "subject": "C=US, O=Amazon, CN=Amazon Root CA 1",
+     "key": "RSA"
+    },
+    {
+     "subject": "C=US, ST=Arizona, L=Scottsdale, O=Starfield Technologies, Inc., CN=Starfield Services Root Certificate Authority - G2",
+     "key": "RSA",
+     "root": true
+    }
+   ],
+   "p256_ca": false,
+   "root_found": true
+  },
+  "static-ord5-1.xx.fbcdn.net:443": {
    "leaf_key": "EC P-256",
    "leaf_issuer": "C=US, O=DigiCert Inc, CN=DigiCert Global G2 TLS RSA SHA256 2020 CA1",
    "chain": [

@@ -265,11 +265,11 @@
     "apk_ok": true,
     "ran": true,
     "run_error": "",
-    "app_tls": 4,
+    "app_tls": 5,
     "app_tls_pq_offered": 0,
     "app_tls_pq_selected": 0,
     "other_tcp": 0,
-    "third_party_tls": 16,
+    "third_party_tls": 12,
     "signing_keys": [
      {
       "key": "RSA 1024",
@@ -291,10 +291,10 @@
     "p256_ca_hosts": []
    },
    "google-messages": {
-    "version": "messages.android_20261113_00_RC00.phone_dynamic",
-    "apk_ok": false,
+    "version": "messages.android_20261120_01_RC04.phone_dynamic",
+    "apk_ok": true,
     "ran": false,
-    "run_error": "no APK",
+    "run_error": "install failed",
     "app_tls": 0,
     "app_tls_pq_offered": 0,
     "app_tls_pq_selected": 0,
@@ -334,7 +334,7 @@
     "app_tls_pq_offered": 0,
     "app_tls_pq_selected": 0,
     "other_tcp": 0,
-    "third_party_tls": 6,
+    "third_party_tls": 8,
     "signing_keys": [
      {
       "key": "RSA 1024",
@@ -354,13 +354,13 @@
    "viber": {
     "version": "29.8.1.0",
     "apk_ok": true,
-    "ran": false,
-    "run_error": "install failed",
-    "app_tls": 0,
-    "app_tls_pq_offered": 0,
-    "app_tls_pq_selected": 0,
+    "ran": true,
+    "run_error": "",
+    "app_tls": 6,
+    "app_tls_pq_offered": 1,
+    "app_tls_pq_selected": 1,
     "other_tcp": 0,
-    "third_party_tls": 0,
+    "third_party_tls": 13,
     "signing_keys": [
      {
       "key": "RSA 2048",
