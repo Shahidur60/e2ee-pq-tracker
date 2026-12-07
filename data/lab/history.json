@@ -291,15 +291,15 @@
     "p256_ca_hosts": []
    },
    "google-messages": {
-    "version": "messages.android_20230529_03_RC01_alldpi.x86_64.phone (emulator's preinstalled build)",
+    "version": "messages.android_20261113_00_RC00.phone_dynamic",
     "apk_ok": true,
-    "ran": true,
-    "run_error": "",
+    "ran": false,
+    "run_error": "install failed",
     "app_tls": 0,
     "app_tls_pq_offered": 0,
     "app_tls_pq_selected": 0,
     "other_tcp": 0,
-    "third_party_tls": 4,
+    "third_party_tls": 0,
     "signing_keys": [
      {
       "key": "RSA 2048",
@@ -330,11 +330,11 @@
     "apk_ok": true,
     "ran": true,
     "run_error": "",
-    "app_tls": 0,
+    "app_tls": 1,
     "app_tls_pq_offered": 0,
     "app_tls_pq_selected": 0,
     "other_tcp": 0,
-    "third_party_tls": 5,
+    "third_party_tls": 9,
     "signing_keys": [
      {
       "key": "RSA 1024",
@@ -347,7 +347,9 @@
     "pq_code": [
      "ML-DSA / Dilithium"
     ],
-    "p256_ca_hosts": []
+    "p256_ca_hosts": [
+     "discord.com"
+    ]
    },
    "viber": {
     "version": "29.8.1.0",
@@ -358,7 +360,7 @@
     "app_tls_pq_offered": 1,
     "app_tls_pq_selected": 1,
     "other_tcp": 0,
-    "third_party_tls": 15,
+    "third_party_tls": 14,
     "signing_keys": [
      {
       "key": "RSA 2048",
