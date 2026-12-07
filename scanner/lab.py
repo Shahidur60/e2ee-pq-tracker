@@ -71,7 +71,11 @@ PQ_GROUP = re.compile(r"mlkem|kyber", re.I)
 # Android/emulator background traffic, not the app's
 SYSTEM_HOST = re.compile(r"(^|\.)(connectivitycheck\.gstatic\.com|android\.clients\.google\.com|time\.android\.com|"
                          r"www\.google\.com|clients\d?\.google\.com|play\.googleapis\.com|android\.googleapis\.com|"
-                         r"gstatic\.com|ntp\.org|dl\.google\.com)$")
+                         r"gstatic\.com|ntp\.org|dl\.google\.com|"
+                         # the GitHub runner's own traffic (the capture runs on the runner)
+                         r"github\.com|githubusercontent\.com|githubapp\.com|actions\.githubusercontent\.com|"
+                         r"blob\.core\.windows\.net|azure\.com|azureedge\.net|windows\.net|microsoft\.com|"
+                         r"visualstudio\.com|ubuntu\.com|canonical\.com|launchpad\.net)$")
 
 
 def log(*a):
@@ -329,6 +333,7 @@ def cmd_finish():
         run = rec.get("run") or {}
         if allp.exists() and run.get("t0"):
             (WORK / "pcap").mkdir(exist_ok=True)
+            log(app, "splitting", allp.stat().st_size, "bytes")
             sh("tshark", "-r", str(allp), "-Y", f"frame.time_epoch >= {run['t0']:.3f} && frame.time_epoch <= {run['t1']:.3f}",
                "-w", str(pcap), timeout=300)
         if pcap.exists() and pcap.stat().st_size > 0:
