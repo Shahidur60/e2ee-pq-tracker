@@ -266,6 +266,10 @@
     "briar-briar-how-it-works": {
       "title": "Briar: How it works",
       "url": "https://briarproject.org/how-it-works/"
+    },
+    "lab": {
+      "title": "This tracker's Android app lab (official app, fresh install, first 90 seconds before sign-in)",
+      "url": "https://shahidur60.github.io/e2ee-pq-tracker/#lab"
     }
   },
   "apps": [
@@ -528,11 +532,12 @@
       "layers": {
         "L1": {
           "status": "classical",
-          "evidence": "documented",
-          "note": "Meta's Messenger E2EE whitepaper (Dec 2023, the latest version found) describes TLS/QUIC plus a Noise Pipes channel using Curve25519 for chat servers. Meta's 2024 and 2026 PQ posts say hybrid PQ key exchange covers internal traffic, and treat external traffic as future work.",
+          "evidence": "observed",
+          "note": "Observed 2026-12-07 (Messenger 589.0.0.118.98 from Google Play): every connection to Meta's own servers (graph, lookaside, CDN, and the chat gateway over QUIC) offered only x25519 and secp256r1 and used X25519. The app did not offer any post-quantum group. Meta's whitepaper also describes a classical Noise (Curve25519) channel inside.",
           "quote": "Some communication to Messenger's chat servers is layered within a separate encrypted channel using Noise Pipes with Curve25519, AES-GCM, and SHA-256 from the Noise Protocol Framework for long running interactive connections.",
           "sources": [
-            "messenger-messenger-end-to-end-encryption-overview"
+            "messenger-messenger-end-to-end-encryption-overview",
+            "lab"
           ],
           "scan_hosts": [
             "www.messenger.com"
@@ -612,10 +617,11 @@
         "L1": {
           "status": "unknown",
           "evidence": "documented",
-          "note": "Google's technical paper (Feb 2022, p.3) says only that client-to-server links use TLS, without naming the key exchange. Google's servers accept X25519MLKEM768 when offered, but what the Android app sends has not been observed yet (it needs the Google Play path in the lab).",
+          "note": "Still unknown for the current app. Google's paper (Feb 2022, p.3) says only that client-to-server links use TLS. The current Play build cannot be installed on the lab emulator, which ships its own May 2023 build. That old build, before sign-in, offered only classical groups (x25519, secp256r1, secp384r1) to Google servers such as sticker-pa.googleapis.com, and no RCS server was reached without a SIM. An old build does not show what today's app does, so this stays unknown.",
           "quote": "The client-to-server and server-to-server network connections are all encrypted using Transport Layer Security (TLS).",
           "sources": [
-            "gmsg-wp"
+            "gmsg-wp",
+            "lab"
           ],
           "scan_hosts": [
             "messages.google.com"
@@ -1186,12 +1192,13 @@
       "summary": "The 2018 encryption overview uses Curve25519 throughout, with no post-quantum mechanism. Backups go to iCloud or Google Drive without Viber's end-to-end encryption.",
       "layers": {
         "L1": {
-          "status": "unknown",
-          "evidence": "documented",
-          "note": "Viber says only that some traffic is protected by 'encryption-in-transit', naming no protocol or key exchange. api.viber.com negotiated old finite-field DHE in a probe; what the app sends has not been observed yet.",
+          "status": "partial",
+          "evidence": "observed",
+          "note": "Observed 2026-12-07 (Viber 29.8.1.0 from Google Play): 6 TLS connections to Viber servers. 5 (secure, abtest.api, abff, mixpanel.cdn, content.cdn) offered only classical groups and used X25519. One connection to content.cdn.viber.com offered and used X25519MLKEM768, probably from a different network stack inside the app. Viber's documentation names no transport key exchange.",
           "quote": "These messages are protected by encryption-in-transit.",
           "sources": [
-            "viber-viber-support-understanding-end-to-end-e"
+            "viber-viber-support-understanding-end-to-end-e",
+            "lab"
           ],
           "scan_hosts": [
             "www.viber.com"
@@ -1271,12 +1278,13 @@
       "summary": "DAVE end-to-end encrypts voice and video calls only, using MLS with P-256 (classical). Text messages are not end-to-end encrypted.",
       "layers": {
         "L1": {
-          "status": "unknown",
-          "evidence": "documented",
-          "note": "Calls keep transport encryption to the media relay (SFU) under DAVE, but Discord does not document the TLS key exchange. gateway.discord.gg accepts X25519MLKEM768 when offered; what the app sends has not been observed yet.",
+          "status": "classical",
+          "evidence": "observed",
+          "note": "Observed 2026-12-07 (Discord 357.13 from Google Play): the app's TLS connection to discord.com offered only x25519, secp256r1 and secp384r1 and used X25519. The app crashed later in the run on the emulator, so only this first connection was seen. discord.com's certificate chain has a P-256 intermediate (Google Trust Services WE1).",
           "quote": "Transport encryption between the client and the selective forwarding unit (SFU) is still used even in E2EE calls.",
           "sources": [
-            "discord-discord-developer-docs-voice-connections"
+            "discord-discord-developer-docs-voice-connections",
+            "lab"
           ],
           "scan_hosts": [
             "discord.com"
