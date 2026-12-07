@@ -46,7 +46,7 @@ SOURCES = {
     "telegram": {"kind": "vendor site", "pkg": "org.telegram.messenger.web", "url": "https://telegram.org/dl/android/apk"},
     "simplex":  {"kind": "vendor GitHub", "pkg": "chat.simplex.app", "github": "simplex-chat/simplex-chat", "asset": r"^simplex\.apk$"},
     "session":  {"kind": "vendor GitHub", "pkg": "network.loki.messenger", "github": "session-foundation/session-android", "asset": r"universal-play-release\.apk$"},
-    "element":  {"kind": "vendor GitHub", "pkg": "io.element.android.x", "github": "element-hq/element-x-android", "asset": r"fdroid-x86_64-release-signed\.apk$|^\d+\.apk$"},
+    "element":  {"kind": "vendor GitHub", "pkg": "io.element.android.x", "github": "element-hq/element-x-android", "asset": r"fdroid-x86_64-release-signed\.apk$"},
     "wire":     {"kind": "vendor GitHub", "pkg": "com.wire", "github": "wireapp/wire-android", "asset": r"prod-compatrelease\.apk$"},
     "threema":  {"kind": "F-Droid build (Threema Libre)", "pkg": "ch.threema.app.libre", "fdroid": "ch.threema.app.libre"},
     "briar":    {"kind": "F-Droid build", "pkg": "org.briarproject.briar.android", "fdroid": "org.briarproject.briar.android"},
@@ -160,9 +160,9 @@ def cmd_run():
             run["error"] = "install failed"
             log(app, "install failed", run["install"])
             continue
-        pcap = pcaps / f"{app}.pcap"
-        adb("emu", "network", "capture", "start", str(pcap))
+        # the emulator records all traffic to lab-work/all.pcap (-tcpdump); we keep each app's time window
         t0 = time.time()
+        run["t0"] = t0
         launch = adb("shell", "monkey", "-p", rec["pkg"], "-c", "android.intent.category.LAUNCHER", "1")
         run["launched"] = "Events injected: 1" in launch.stdout
         time.sleep(LAUNCH_SECONDS)
@@ -170,8 +170,8 @@ def cmd_run():
         m = re.search(r"mResumedActivity: .*? ([\w.]+/[\w.$]+)", top) or re.search(r"topResumedActivity=.*? ([\w.]+/[\w.$]+)", top)
         run["foreground"] = m.group(1) if m else ""
         run["crashed"] = bool(re.search(rf"\b{re.escape(rec['pkg'])}\b", adb("logcat", "-d", "-b", "crash").stdout))
-        adb("emu", "network", "capture", "stop")
-        run["seconds"] = round(time.time() - t0)
+        run["t1"] = time.time()
+        run["seconds"] = round(run["t1"] - t0)
         shot = WORK / f"{app}.png"
         with shot.open("wb") as f:
             subprocess.run(["adb", "exec-out", "screencap", "-p"], stdout=f, timeout=30)
@@ -325,6 +325,12 @@ def cmd_finish():
     hosts_to_check: set = set()
     for app, rec in state["apps"].items():
         pcap = WORK / "pcap" / f"{app}.pcap"
+        allp = WORK / "all.pcap"
+        run = rec.get("run") or {}
+        if allp.exists() and run.get("t0"):
+            (WORK / "pcap").mkdir(exist_ok=True)
+            sh("tshark", "-r", str(allp), "-Y", f"frame.time_epoch >= {run['t0']:.3f} && frame.time_epoch <= {run['t1']:.3f}",
+               "-w", str(pcap), timeout=300)
         if pcap.exists() and pcap.stat().st_size > 0:
             rec["traffic"] = analyse(pcap)
             rec["traffic"]["pcap_bytes"] = pcap.stat().st_size

@@ -54,7 +54,7 @@ jobs:
           target: google_apis
           arch: x86_64
           disable-animations: true
-          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot-save
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot-save -tcpdump ${{ github.workspace }}/lab-work/all.pcap
           script: python scanner/lab.py run
 
       - name: Read the recordings and check certificate chains
