@@ -60,7 +60,7 @@ PLAY = {
     "messenger":       {"kind": "Google Play", "pkg": "com.facebook.orca", "signer_sha1": "8a3c4b262d721acd49a4bf97d5213199c86fa2b9",
                         "domains": ["messenger.com", "facebook.com", "facebook.net", "fbcdn.net", "fbsbx.com"]},
     "google-messages": {"kind": "Google Play", "pkg": "com.google.android.apps.messaging", "signer_sha1": "0980a12be993528c19107bc21ad811478c63cefc",  # CN=googlemessaging, O=Google Inc., as delivered by Google Play (2026-12-07)
-                        "domains": ["instantmessaging-pa.googleapis.com", "messages.google.com", "jibemessages.com", "rcs.telephony.goog"]},
+                        "domains": ["instantmessaging-pa.googleapis.com", "messages.google.com", "jibemessages.com", "jibe.google.com", "rcs.telephony.goog"]},
     "discord":         {"kind": "Google Play", "pkg": "com.discord", "domains": ["discord.com", "discord.gg", "discordapp.com", "discordapp.net", "discord.media"]},
     "viber":           {"kind": "Google Play", "pkg": "com.viber.voip", "domains": ["viber.com"]},
 }
@@ -320,7 +320,13 @@ def cmd_run():
         else:
             r = adb("install", "-r", "-g", str(apk), timeout=300)
         run["install"] = (r.stdout + r.stderr).strip()[-300:]
-        if "Success" not in r.stdout:
+        if "Success" not in r.stdout and "INSTALL_FAILED_UPDATE_INCOMPATIBLE" in run["install"]:
+            # The emulator image ships its own build of this app, signed with a different key, which Android
+            # will not replace. Measure that preinstalled build instead and record its version.
+            ver = re.search(r"versionName=(\S+)", adb("shell", "dumpsys", "package", rec["pkg"]).stdout)
+            run["preinstalled"] = ver.group(1) if ver else "unknown version"
+            log(app, "using the emulator's preinstalled build", run["preinstalled"])
+        elif "Success" not in r.stdout:
             run["error"] = "install failed"
             log(app, "install failed", run["install"])
             continue
@@ -351,7 +357,8 @@ def cmd_run():
         shot = WORK / f"{app}.png"
         with shot.open("wb") as f:
             subprocess.run(["adb", "exec-out", "screencap", "-p"], stdout=f, timeout=30)
-        adb("uninstall", rec["pkg"], timeout=120)
+        if "preinstalled" not in run:
+            adb("uninstall", rec["pkg"], timeout=120)
         adb("logcat", "-c")
         log(app, "ran", run)
     (WORK / "state.json").write_text(json.dumps(state, indent=1), encoding="utf-8")
@@ -535,7 +542,8 @@ def summarise(rec: dict) -> dict:
     tls = [c for c in allc if c["category"] == "vendor"]          # the app's own servers only
     run = rec.get("run") or {}
     return {
-        "version": (apk.get("manifest") or {}).get("versionName"),
+        "version": (f"{run['preinstalled']} (emulator's preinstalled build)" if run.get("preinstalled")
+                    else (apk.get("manifest") or {}).get("versionName")),
         "apk_ok": bool(apk.get("ok")),
         "ran": bool(run.get("launched")) and not run.get("error"),
         "run_error": run.get("error", ""),
