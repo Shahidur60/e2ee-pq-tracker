@@ -96,7 +96,7 @@
         `This outer connection protects only the link to the server, not the end-to-end encrypted message inside it.`;
     })(),
     `<strong>Secrecy is moving, authentication is not.</strong> Apps with post-quantum session setup (Signal's PQXDH, Apple's PQ3) still authenticate users with classical keys. Signal's own spec says PQXDH "still relies on the hardness of the discrete log problem for mutual authentication".`,
-    `<strong>Safety numbers would not catch a quantum attacker.</strong> Verification codes are hashes of classical identity public keys. An attacker who derives the private key from the public key keeps the same public key, so the codes still match.`,
+    `<strong>Safety numbers would not catch a quantum attacker.</strong> The hash is not the weak point: a quantum computer does not break SHA-512. The weak point is what gets hashed, the classical identity public key. An attacker who derives the matching private key (Shor's algorithm) can act as that user with the same public key, so the code is unchanged and still matches.`,
     `<strong>WhatsApp is classical end to end.</strong> Its v10 whitepaper (Oct 30, 2026) uses Curve25519 for session setup, ratchet, identity, verification and device linking, and in our lab the Android app used classical X25519 to its own servers.`,
   ];
   $("quick").innerHTML += apps.map((a) => `<button type="button" class="pill-btn" data-app="${esc(a.id)}">${esc(a.name.replace(/ \(.*\)$/, ""))}</button>`).join("");
