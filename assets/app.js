@@ -115,7 +115,7 @@
   const hist = Array.isArray(history) ? history : [];
   function spark(key, denomKey) {
     const pts = hist.map((h) => denomKey ? h[key] / (h[denomKey] || 1) : h[key]).filter((v) => typeof v === "number");
-    if (pts.length < 3) return `<div class="sub">Trend appears after 3 daily scans (${pts.length} so far).</div>`;
+    if (pts.length < 3) return "";
     const p = pts.slice(-30), w = 180, h = 30, lo = Math.min(...p), hi = Math.max(...p), span = hi - lo || 1;
     const xy = p.map((v, i) => [i * (w - 8) / (p.length - 1) + 4, h - 4 - (v - lo) / span * (h - 8)]);
     const last = xy[xy.length - 1];
@@ -128,7 +128,7 @@
   const anyPqAuth = apps.filter((a) => authLayers.some((k) => layerStatus(a, k).status === "pq")).length;
   const pqL2 = apps.filter((a) => layerStatus(a, "L2").status === "pq").length;
   const tiles = [
-    ["Servers negotiating post-quantum TLS", tlsOk.filter((r) => r.pq).length, tlsOk.length, "Web and API servers. Often not the phone app's own connection, so L1 can stay unknown", spark("tls_pq")],
+    ["Servers that accept post-quantum TLS", tlsOk.filter((r) => r.pq).length, tlsOk.length, "Web and API servers. Often not the phone app's own connection, so L1 can stay unknown", spark("tls_pq")],
     ["Apps with post-quantum session setup", pqL2, apps.length, "End-to-end key agreement (L2)", ""],
     ["Apps with any post-quantum authentication", anyPqAuth, apps.length, "Identity, verification, linking, directory (L5–L8)", ""],
     ["Code repositories with post-quantum KEM", codeRows.filter((r) => r.pq_kem.count > 0).length, codeRows.length, "Files mention Kyber/ML-KEM, sntrup…", spark("repos_with_pq_kem")],
@@ -149,78 +149,86 @@
     });
   }
   const legendHtml = (keys) => keys.map((k) => `<span><i style="background:var(--st-${{ pq: "good", partial: "warn", classical: "crit", unknown: "none", none: "off" }[k]})"></i>${KNAME[k]}</span>`).join("");
-  function stack(counts, total, rowLabel, names) {
-    return `<div class="stack" role="img" aria-label="${esc(rowLabel)}: ${KEYS.filter((k) => counts[k]).map((k) => `${counts[k]} ${KNAME[k].toLowerCase()}`).join(", ")}">` +
-      KEYS.filter((k) => counts[k]).map((k) => {
-        const pct = counts[k] / total * 100;
-        const who = names && names[k] ? `<br><span class='muted'>${esc(names[k].join(", "))}</span>` : "";
-        return `<div class="seg k-${k}" tabindex="0" style="flex:${counts[k]} 0 0" data-tip="<strong>${esc(rowLabel)}</strong>${KNAME[k]}: ${counts[k]} of ${total}${who}">${pct >= 8 ? counts[k] : ""}</div>`;
-      }).join("") + `</div>`;
+  // Plain-language names for the eight layers.
+  const PLAIN = { L1: "Connection to the server", L2: "Starting a chat", L3: "Keeping the chat secret over time", L4: "Backups and history",
+    L5: "Proving who you are", L6: "Safety-number check", L7: "Adding a new device", L8: "Public key list" };
+  const pickHtml = (title, items) => `<strong>${title}</strong><div class="pick-items">${items || "<span class='muted'>none</span>"}</div>`;
+  const appBtn = (a, layer) => `<button class="pill-btn" data-app="${esc(a.id)}"${layer ? ` data-layer="${esc(layer)}"` : ""}>${esc(a.name)}</button>`;
+  // A stacked bar whose segments are buttons: click one to list what is inside it.
+  function stack(counts, total, rowLabel, picks) {
+    return `<div class="stack" role="group" aria-label="${esc(rowLabel)}">` +
+      KEYS.filter((k) => counts[k]).map((k) =>
+        `<button type="button" class="seg k-${k}" style="flex:${counts[k]} 0 0" data-pick="${esc(pickHtml(`${esc(rowLabel)} · ${KNAME[k]} · ${counts[k]} of ${total}`, picks[k]))}" ` +
+        `data-tip="<strong>${esc(rowLabel)}</strong>${KNAME[k]}: ${counts[k]} of ${total}<br><span class='muted'>Click to see which</span>">${counts[k] / total >= 0.08 ? counts[k] : ""}</button>`
+      ).join("") + `</div>`;
   }
-  const axis = (total) => `<div class="axis"><div></div><div>${[0, .5, 1].map((f) => `<span>${Math.round(total * f)}</span>`).join("")}</div></div>`;
+  const PICK0 = `<div class="pick" aria-live="polite"><span class="muted">Click any coloured block to see what is inside it.</span></div>`;
 
-  // Chart 1: how many apps are post-quantum on each layer.
+  // Chart 1: for each protection, how many apps are quantum-safe.
   {
-    let body = `<div class="bars">`, rows = "";
-    let lastGroup = "";
+    let body = `<div class="bars wide">`, rows = "", lastGroup = "";
     for (const l of LAYERS) {
-      if (l.group !== lastGroup) { body += `<div class="grp">${l.group === "secrecy" ? "Secrecy layers" : "Authentication layers"}</div>`; lastGroup = l.group; }
-      const counts = { pq: 0, partial: 0, classical: 0, none: 0, unknown: 0 }, names = { pq: [], partial: [], classical: [], none: [], unknown: [] };
-      for (const a of apps) { const b = BUCKET[layerStatus(a, l.id).status] || "unknown"; counts[b]++; names[b].push(a.name); }
-      body += `<div class="rl" title="${esc(l.question)}"><b>${l.id}</b>${esc(l.name)}</div>${stack(counts, apps.length, `${l.id} ${l.name}`, names)}`;
-      rows += `<tr><td>${l.id} ${esc(l.name)}</td>${KEYS.map((k) => `<td>${counts[k]}</td>`).join("")}</tr>`;
+      if (l.group !== lastGroup) { body += `<div class="grp">${l.group === "secrecy" ? "Keeping messages secret" : "Stopping impersonation"}</div>`; lastGroup = l.group; }
+      const counts = { pq: 0, partial: 0, classical: 0, none: 0, unknown: 0 }, picks = { pq: "", partial: "", classical: "", none: "", unknown: "" };
+      for (const a of apps) { const b = BUCKET[layerStatus(a, l.id).status] || "unknown"; counts[b]++; picks[b] += appBtn(a, l.id); }
+      body += `<div class="rl" title="${esc(l.question)}">${esc(PLAIN[l.id] || l.name)} <b>${l.id}</b></div>${stack(counts, apps.length, PLAIN[l.id] || l.name, picks)}`;
+      rows += `<tr><td>${l.id} ${esc(PLAIN[l.id] || l.name)}</td>${KEYS.map((k) => `<td>${counts[k]}</td>`).join("")}</tr>`;
     }
-    body += `</div>${axis(apps.length)}`;
-    const authPq = apps.reduce((n, a) => n + authLayers.filter((k) => layerStatus(a, k).status === "pq").length, 0);
-    frame($("layer-chart"),
-      authPq ? "Post-quantum protection by layer" : "Secrecy is turning post-quantum; authentication is not",
-      `Number of the ${apps.length} tracked apps in each status, per layer. Hover a segment to see which apps.`,
+    body += `</div>${PICK0}`;
+    frame($("layer-chart"), "Which protections are quantum-safe?",
+      `Each bar is all ${apps.length} apps. Green means safe against a quantum computer, red means not. Click a colour to see which apps, then an app to see the evidence.`,
       legendHtml(KEYS), body,
-      `<table class="plain"><thead><tr><th>Layer</th>${KEYS.map((k) => `<th>${KNAME[k]}</th>`).join("")}</tr></thead><tbody>${rows}</tbody></table>`);
+      `<table class="plain"><thead><tr><th>Protection</th>${KEYS.map((k) => `<th>${KNAME[k]}</th>`).join("")}</tr></thead><tbody>${rows}</tbody></table>`);
   }
 
-  // Chart 2: grade distribution (one series, so no legend).
+  // Chart 2: the apps themselves, grouped by grade.
   {
-    const GN = { A: "A · Fully post-quantum", B: "B · PQ secrecy only", C: "C · Partly post-quantum", D: "D · Classical", U: "U · Not enough evidence" };
+    const GN = { A: "Fully quantum-safe", B: "Messages are quantum-safe, identity is not", C: "Partly quantum-safe", D: "Not quantum-safe", U: "Not enough evidence" };
     const by = { A: [], B: [], C: [], D: [], U: [] };
-    graded.forEach(({ a, g }) => by[g].push(a.name));
-    const max = Math.max(...Object.values(by).map((v) => v.length), 1);
-    let body = `<div class="bars">`;
+    graded.forEach(({ a, g }) => by[g].push(a));
+    let body = `<div class="graderows">`;
     for (const g of Object.keys(GN)) {
-      const n = by[g].length;
-      body += `<div class="rl">${esc(GN[g])}</div><div style="display:flex;align-items:center;gap:8px">` +
-        (n ? `<div class="seg" tabindex="0" style="width:${n / max * 85}%;height:22px;border-radius:0 4px 4px 0;background:var(--viz-bar)" data-tip="<strong>Grade ${g}</strong>${n} app${n === 1 ? "" : "s"}<br><span class='muted'>${esc(by[g].join(", "))}</span>"></div>` : "") +
-        `<span style="font-size:.84rem;color:var(--viz-ink)">${n}</span></div>`;
+      body += `<div class="graderow"><span class="grade g-${g}">${g}</span><div><div class="gname">${esc(GN[g])} <span class="muted">· ${by[g].length}</span></div>` +
+        `<div class="pick-items">${by[g].map((a) => appBtn(a)).join("") || "<span class='muted'>no app yet</span>"}</div></div></div>`;
     }
     body += `</div>`;
-    frame($("grade-chart"), `${by.D.length} of ${apps.length} apps are classical end to end; none earns an A`,
-      "Apps per grade. Grades use end-to-end layers L2–L8.", "", body,
-      `<table class="plain"><thead><tr><th>Grade</th><th>Apps</th><th>Which</th></tr></thead><tbody>${Object.keys(GN).map((g) => `<tr><td>${esc(GN[g])}</td><td>${by[g].length}</td><td>${esc(by[g].join(", "))}</td></tr>`).join("")}</tbody></table>`);
+    frame($("grade-chart"), "Where each app stands",
+      "Every app, grouped by its grade. Click an app for its full report card.", "", body,
+      `<table class="plain"><thead><tr><th>Grade</th><th>Apps</th><th>Which</th></tr></thead><tbody>${Object.keys(GN).map((g) => `<tr><td>${g} · ${esc(GN[g])}</td><td>${by[g].length}</td><td>${esc(by[g].map((a) => a.name).join(", "))}</td></tr>`).join("")}</tbody></table>`);
   }
 
-  // Chart 3: TLS key exchange per app (the outer connection).
+  // Chart 3: servers accept post-quantum, but do the apps use it?
   {
-    const per = {};
-    for (const r of tls) { const p = per[r.app] || (per[r.app] = { pq: 0, partial: 0, classical: 0, unknown: 0, hosts: { pq: [], partial: [], classical: [], unknown: [] } }); const k = !r.ok ? "unknown" : r.pq ? "pq" : "classical"; p[k]++; p.hosts[k].push(r.host); }
-    const appsT = Object.keys(per).sort();
-    const max = Math.max(...appsT.map((a) => KEYS.reduce((n, k) => n + per[a][k], 0)), 1);
-    let body = `<div class="bars">`, rows = "";
-    for (const a of appsT) {
-      const p = per[a], tot = KEYS.reduce((n, k) => n + p[k], 0);
-      body += `<div class="rl">${esc(a)}</div><div style="width:${tot / max * 100}%">${stack(p, tot, a, p.hosts)}</div>`;
-      rows += `<tr><td>${esc(a)}</td><td>${p.pq}</td><td>${p.classical}</td><td>${p.unknown}</td><td>${esc(tls.filter((r) => r.app === a).map((r) => `${r.host} (${r.ok ? r.group : "no result"})`).join(", "))}</td></tr>`;
+    const sc = { pq: 0, partial: 0, classical: 0, none: 0, unknown: 0 }, sp = { pq: "", partial: "", classical: "", none: "", unknown: "" };
+    for (const r of tls) { const k = !r.ok ? "unknown" : r.pq ? "pq" : "classical"; sc[k]++; sp[k] += `<span class="pill">${esc(r.host)}</span>`; }
+    const ac = { pq: 0, partial: 0, classical: 0, none: 0, unknown: 0 }, apk = { pq: "", partial: "", classical: "", none: "", unknown: "" };
+    for (const a of apps) {
+      const s = lab && lab.apps && lab.apps[a.id] && lab.apps[a.id].summary;
+      const k = !s || !s.ran || !s.app_tls ? "unknown" : s.app_tls_pq_selected === s.app_tls ? "pq" : s.app_tls_pq_selected ? "partial" : "classical";
+      ac[k]++; apk[k] += appBtn(a, "L1");
     }
-    body += `</div>`;
-    const nPq = tlsOk.filter((r) => r.pq).length;
-    frame($("tls-chart"), `${nPq} of ${tlsOk.length} app servers already use post-quantum TLS`,
-      "Servers scanned per app, by key exchange negotiated. This is only the outer connection, not the end-to-end message.",
-      legendHtml(["pq", "classical", "unknown"]).replace("Unknown", "No result"), body,
-      `<table class="plain"><thead><tr><th>App</th><th>Post-quantum</th><th>Classical</th><th>No result</th><th>Servers</th></tr></thead><tbody>${rows}</tbody></table>`);
+    const sTot = tls.length || 1;
+    const body = `<div class="bars wide"><div class="rl">Servers that accept it <b>our scan</b></div>${stack(sc, sTot, "Servers that accept post-quantum", sp)}` +
+      `<div class="rl">Android apps that use it <b>our lab</b></div>${stack(ac, apps.length, "Android apps that use post-quantum", apk)}</div>${PICK0}`;
+    frame($("tls-chart"), "Servers are ready. Most apps are not using it.",
+      `Top bar: we connect to ${tls.length} app servers and ask for post-quantum. Bottom bar: we run the ${apps.length} real Android apps and watch what they ask for. Grey means the app made no readable connection (its own protocol, nothing before sign-in, or it could not run). Partial means only some of its connections.`,
+      legendHtml(["pq", "partial", "classical", "unknown"]).replace("Unknown", "Could not tell"), body,
+      `<table class="plain"><thead><tr><th></th><th>Post-quantum</th><th>Partial</th><th>Classical</th><th>Could not tell</th></tr></thead><tbody><tr><td>Servers (scan)</td><td>${sc.pq}</td><td>-</td><td>${sc.classical}</td><td>${sc.unknown}</td></tr><tr><td>Android apps (lab)</td><td>${ac.pq}</td><td>${ac.partial}</td><td>${ac.classical}</td><td>${ac.unknown}</td></tr></tbody></table>`);
   }
+  document.addEventListener("click", (ev) => {
+    const seg = ev.target.closest("[data-pick]");
+    if (seg) { const box = seg.closest(".chart").querySelector(".pick"); box.innerHTML = seg.dataset.pick; seg.closest(".chart").querySelectorAll(".seg").forEach((x) => x.classList.toggle("on", x === seg)); return; }
+    const f = ev.target.closest("[data-filter]");
+    if (f) {
+      const g = $("grid"), on = g.dataset.filter === f.dataset.filter;
+      if (on) delete g.dataset.filter; else g.dataset.filter = f.dataset.filter;
+      document.querySelectorAll("[data-filter]").forEach((b) => b.setAttribute("aria-pressed", String(!on && b === f)));
+    }
+  });
 
   // ---------------------------------------------------------------- legend and grid
-  $("legend").innerHTML = ["pq", "partial", "claimed", "classical", "none", "unknown"].map((s) => `<span class="chip s-${s}">${LABEL[s]}</span>`).join("") +
-    `<span class="muted">Dashed border = inferred or claimed, weaker than documented or observed.</span>`;
+  $("legend").innerHTML = `<span class="muted">Highlight:</span>` + ["pq", "partial", "claimed", "classical", "none", "unknown"].map((s) => `<button type="button" class="chip s-${s}" data-filter="${s}" aria-pressed="false">${LABEL[s]}</button>`).join("") +
+    `<span class="muted">Click a status to highlight it in the table. Dashed border = inferred or claimed, weaker than documented or observed.</span>`;
 
   const order = { A: 0, B: 1, C: 2, D: 3, U: 4 };
   graded.sort((x, y) => order[x.g] - order[y.g] || x.a.name.localeCompare(y.a.name));

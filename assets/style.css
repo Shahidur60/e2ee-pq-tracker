@@ -167,3 +167,47 @@ table.lab td { vertical-align: top; }
 .fold { margin: 12px 0; border-top: 1px solid var(--rule); padding-top: 10px; }
 .fold > summary { cursor: pointer; font-weight: 600; color: var(--accent); }
 .fold[open] > summary { margin-bottom: 6px; }
+
+/* live strip */
+.live { background: var(--viz-surface); border: 1px solid var(--rule); border-radius: 10px; margin: 6px 0 22px; overflow: hidden; }
+.live-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; padding: 10px 14px; border-bottom: 1px solid var(--rule); font-size: .88rem; color: var(--viz-ink); }
+.live-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--st-good); animation: livepulse 2s ease-out infinite; }
+.live.running .live-dot { background: var(--st-warn); animation-duration: .9s; }
+@keyframes livepulse { 0% { box-shadow: 0 0 0 0 rgba(10,172,35,.55); } 100% { box-shadow: 0 0 0 9px rgba(10,172,35,0); } }
+.live-times { display: flex; flex-wrap: wrap; gap: 4px 18px; margin-left: auto; color: var(--viz-ink2); }
+.live-times b { color: var(--viz-ink); font-weight: 600; }
+.mono { font-variant-numeric: tabular-nums; font-family: ui-monospace, Consolas, monospace; }
+.live-now a { color: var(--accent); }
+.live-feed { height: 158px; overflow: hidden; }
+.live-feed.scrollable { overflow-y: auto; }
+.live-feed ul { list-style: none; margin: 0; padding: 0; }
+.live-feed li { display: grid; grid-template-columns: 118px 82px 104px 1fr; gap: 10px; align-items: center; padding: 5px 14px; font-size: .84rem; border-bottom: 1px solid var(--viz-grid); min-height: 31px; }
+.lf-time { white-space: nowrap; color: var(--viz-ink2); font-variant-numeric: tabular-nums; }
+.lf-kind { color: var(--viz-ink2); text-transform: uppercase; letter-spacing: .05em; font-size: .72rem; }
+.lf-text { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--viz-ink); }
+.live-feed li .chip { justify-self: start; }
+.live-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 8px 14px; border-top: 1px solid var(--rule); }
+.fresh-btn { border: none; background: var(--accent); color: #fff; border-radius: 6px; padding: 4px 12px; font-size: .84rem; cursor: pointer; }
+@media (max-width: 640px) { .live-feed li { grid-template-columns: 70px 1fr; } .lf-kind, .live-feed li .chip { display: none; } .live-times { margin-left: 0; } }
+@media (prefers-reduced-motion: reduce) { .live-dot { animation: none; } }
+
+/* clickable charts */
+button.seg { border: 0; padding: 0; font: inherit; font-size: .76rem; font-weight: 600; cursor: pointer; }
+.seg.on { outline: 2px solid var(--viz-ink); outline-offset: 1px; }
+.bars.wide { grid-template-columns: 250px 1fr; }
+.bars.wide .rl b { margin: 0 0 0 6px; font-size: .74rem; }
+.pick { margin-top: 12px; padding: 10px 12px; border: 1px dashed var(--viz-axis); border-radius: 8px; font-size: .88rem; color: var(--viz-ink); min-height: 44px; }
+.pick-items { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.pill-btn { border: 1px solid var(--rule); background: var(--bg, transparent); color: var(--viz-ink); border-radius: 14px; padding: 2px 11px; font-size: .84rem; cursor: pointer; }
+.pill-btn:hover, .pill-btn:focus { border-color: var(--accent); color: var(--accent); outline: none; }
+.graderows { display: grid; gap: 12px; }
+.graderow { display: grid; grid-template-columns: 40px 1fr; gap: 12px; align-items: start; }
+.gname { font-size: .9rem; color: var(--viz-ink); font-weight: 600; }
+@media (max-width: 640px) { .bars.wide { grid-template-columns: 1fr; row-gap: 4px; } .bars.wide .rl { text-align: left; } }
+
+/* report-card highlight filter */
+.legend button.chip { cursor: pointer; }
+.legend button.chip[aria-pressed="true"] { outline: 2px solid var(--viz-ink); outline-offset: 1px; }
+#grid[data-filter] .cell .chip { opacity: .16; }
+#grid[data-filter="pq"] .chip.s-pq, #grid[data-filter="partial"] .chip.s-partial, #grid[data-filter="claimed"] .chip.s-claimed,
+#grid[data-filter="classical"] .chip.s-classical, #grid[data-filter="none"] .chip.s-none, #grid[data-filter="unknown"] .chip.s-unknown { opacity: 1; }

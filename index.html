@@ -6,7 +6,7 @@
 <title>E2EE Post-Quantum Tracker</title>
 <meta name="description" content="Which end-to-end encrypted messaging apps are safe against quantum computers, layer by layer, with daily scans and cited evidence.">
 <script>try{var t=localStorage.getItem("theme");if(t==="dark")document.documentElement.dataset.theme="dark";}catch(e){}</script>
-<link rel="stylesheet" href="assets/style.css?v=8">
+<link rel="stylesheet" href="assets/style.css?v=9">
 <link rel="alternate" type="application/atom+xml" title="Tracker changes" href="feed.xml">
 </head>
 <body>
@@ -32,6 +32,7 @@
   <!-- 1. Overview: the answer first -->
   <section id="overview">
     <p class="kicker">1 · Overview</p>
+    <div id="live" class="live" aria-label="Live activity"></div>
     <h2>What the evidence shows so far</h2>
     <div class="callout"><ul id="findings"></ul></div>
     <div class="tiles" id="tiles"></div>
@@ -187,7 +188,8 @@
 </footer>
 
 <script src="assets/config.js?v=5"></script>
-<script src="assets/app.js?v=9"></script>
+<script src="assets/app.js?v=10"></script>
 <script src="assets/lab.js?v=4"></script>
+<script src="assets/live.js?v=1"></script>
 </body>
 </html>
