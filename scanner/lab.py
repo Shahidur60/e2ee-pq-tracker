@@ -6,7 +6,7 @@ Runs daily in GitHub Actions (.github/workflows/app-lab.yml), in three steps:
           code, libraries, server names written in the code)
   run     inside an Android emulator: install each app, launch it, and record its
           network traffic for LAUNCH_SECONDS (no account, no phone number)
-  finish  read the recordings with tshark: for every TLS/QUIC connection the app
+  finish  read the recordings (scanner/pcap_tls.py): for every TLS/QUIC connection the app
           made, which key-exchange groups the app offered and which one the server
           picked (both are sent unencrypted); then fetch each server's certificate
           chain and flag CA keys on P-256, which Chrome stops trusting on 15 March 2027
@@ -14,7 +14,7 @@ Runs daily in GitHub Actions (.github/workflows/app-lab.yml), in three steps:
 What this can and cannot see: it measures the app's own transport (layer L1) and its
 shipped code. End-to-end layers (L2-L8) need a registered account and stay out of reach.
 
-Local use:  python scanner/lab.py fetch --apps signal   (then run/finish need adb/tshark)
+Local use:  python scanner/lab.py fetch --apps signal   (run needs adb; finish reads the recordings)
 """
 from __future__ import annotations
 
@@ -31,6 +31,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from apk_scan import scan_apk  # noqa: E402
+import pcap_tls  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 WORK = ROOT / "lab-work"                    # scratch space between steps (not committed)
@@ -41,15 +42,15 @@ CHROME_P256_DISTRUST = "2027-03-15T00:00:00Z"
 
 # Official sources only: the vendor's own site, its GitHub releases, or F-Droid (marked).
 SOURCES = {
-    "signal":   {"kind": "vendor site", "pkg": "org.thoughtcrime.securesms", "json": "https://updates.signal.org/android/latest.json"},
-    "whatsapp": {"kind": "vendor site", "pkg": "com.whatsapp", "url": "https://www.whatsapp.com/android/current/WhatsApp.apk"},
-    "telegram": {"kind": "vendor site", "pkg": "org.telegram.messenger.web", "url": "https://telegram.org/dl/android/apk"},
-    "simplex":  {"kind": "vendor GitHub", "pkg": "chat.simplex.app", "github": "simplex-chat/simplex-chat", "asset": r"^simplex\.apk$"},
-    "session":  {"kind": "vendor GitHub", "pkg": "network.loki.messenger", "github": "session-foundation/session-android", "asset": r"universal-play-release\.apk$"},
-    "element":  {"kind": "vendor GitHub", "pkg": "io.element.android.x", "github": "element-hq/element-x-android", "asset": r"fdroid-x86_64-release-signed\.apk$"},
-    "wire":     {"kind": "vendor GitHub", "pkg": "com.wire", "github": "wireapp/wire-android", "asset": r"prod-compatrelease\.apk$"},
-    "threema":  {"kind": "F-Droid build (Threema Libre)", "pkg": "ch.threema.app.libre", "fdroid": "ch.threema.app.libre"},
-    "briar":    {"kind": "F-Droid build", "pkg": "org.briarproject.briar.android", "fdroid": "org.briarproject.briar.android"},
+    "signal":   {"kind": "vendor site", "pkg": "org.thoughtcrime.securesms", "json": "https://updates.signal.org/android/latest.json", "domains": ["signal.org", "signal.art", "signal.group", "signal.me"]},
+    "whatsapp": {"kind": "vendor site", "pkg": "com.whatsapp", "url": "https://www.whatsapp.com/android/current/WhatsApp.apk", "domains": ["whatsapp.net", "whatsapp.com", "fbcdn.net", "facebook.com", "fbsbx.com"]},
+    "telegram": {"kind": "vendor site", "pkg": "org.telegram.messenger.web", "url": "https://telegram.org/dl/android/apk", "domains": ["telegram.org", "t.me", "telegram.me", "telesco.pe"]},
+    "simplex":  {"kind": "vendor GitHub", "pkg": "chat.simplex.app", "github": "simplex-chat/simplex-chat", "asset": r"^simplex\.apk$", "domains": ["simplex.chat", "simplex.im"]},
+    "session":  {"kind": "vendor GitHub", "pkg": "network.loki.messenger", "github": "session-foundation/session-android", "asset": r"universal-play-release\.apk$", "domains": ["getsession.org", "oxen.io", "session.foundation"]},
+    "element":  {"kind": "vendor GitHub", "pkg": "io.element.android.x", "github": "element-hq/element-x-android", "asset": r"fdroid-x86_64-release-signed\.apk$", "domains": ["element.io", "matrix.org", "matrix.to"]},
+    "wire":     {"kind": "vendor GitHub", "pkg": "com.wire", "github": "wireapp/wire-android", "asset": r"prod-compatrelease\.apk$", "domains": ["wire.com", "wire.link"]},
+    "threema":  {"kind": "F-Droid build (Threema Libre)", "pkg": "ch.threema.app.libre", "fdroid": "ch.threema.app.libre", "domains": ["threema.ch", "threema.com"]},
+    "briar":    {"kind": "F-Droid build", "pkg": "org.briarproject.briar.android", "fdroid": "org.briarproject.briar.android", "domains": ["briarproject.org"]},
 }
 NO_DIRECT_APK = {
     "messenger": "Only distributed through app stores.",
@@ -200,91 +201,59 @@ def cmd_run():
 
 
 # ---------------------------------------------------------------- step 3: finish
-def _ints(v: str) -> list[int]:
-    out = []
-    for x in filter(None, re.split(r"[,;]", v or "")):
-        x = x.strip()
-        try:
-            out.append(int(x, 16) if x.lower().startswith("0x") else int(x))
-        except ValueError:
-            pass
-    return out
-
-
-def _gname(g: int) -> str:
+def _gname(g) -> str:
+    if g is None:
+        return ""
     if 0x0A0A <= g <= 0xFAFA and (g & 0x0F0F) == 0x0A0A:
         return ""                                  # GREASE values, ignore
     return GROUPS.get(g, f"0x{g:04x}")
 
 
-def tshark_fields(pcap: Path, display_filter: str, fields: list[str]) -> list[list[str]]:
-    known = set(sh("tshark", "-G", "fields", timeout=120).stdout.split("\t")) if not hasattr(tshark_fields, "known") else tshark_fields.known
-    tshark_fields.known = known
-    use = [f for f in fields if f in known]
-    args = ["tshark", "-n", "-r", str(pcap), "-Y", display_filter, "-T", "fields", "-E", "separator=|", "-E", "occurrence=a", "-E", "aggregator=,"]
-    for f in use:
-        args += ["-e", f]
-    r = sh(*args, timeout=300)
-    rows = []
-    for line in r.stdout.splitlines():
-        parts = line.split("|")
-        row = dict(zip(use, parts))
-        rows.append([row.get(f, "") for f in fields])
-    return rows
+PRIVATE_IP = re.compile(r"^(10\.|127\.|169\.254\.|168\.63\.129\.16$|172\.(1[6-9]|2\d|3[01])\.|192\.168\.|fe80:|::1$)")
 
 
-def analyse(pcap: Path) -> dict:
-    # DNS answers: IP -> name, so connections without SNI still get a name
-    names: dict = {}
-    for qname, a, aaaa in tshark_fields(pcap, "dns.flags.response==1", ["dns.qry.name", "dns.a", "dns.aaaa"]):
-        for ip in filter(None, (a + "," + aaaa).split(",")):
-            names.setdefault(ip, qname.split(",")[0])
-    hs = tshark_fields(pcap, "tls.handshake.type==1 || tls.handshake.type==2",
-                       ["tcp.stream", "udp.stream", "ip.dst", "ipv6.dst", "ip.src", "ipv6.src", "tcp.dstport", "udp.dstport",
-                        "tls.handshake.type", "tls.handshake.extensions_server_name",
-                        "tls.handshake.extensions_supported_group", "tls.handshake.extensions_key_share_group",
-                        "tls.handshake.extensions.supported_version"])
-    conns: dict = {}
-    for ts, us, dst, dst6, src, src6, tport, uport, htype, sni, supp, ks, ver in hs:
-        key = ("tcp" + ts) if ts else ("udp" + us)
-        types = htype.split(",")
-        c = conns.setdefault(key, {"proto": "QUIC" if us and not ts else "TLS", "sni": "", "ip": "", "port": "",
-                                   "offered": [], "key_shares": [], "selected": "", "versions": ""})
-        if "1" in types:
-            c["ip"] = dst or dst6
-            c["port"] = tport or uport
-            c["sni"] = sni.split(",")[0] or names.get(c["ip"], "")
-            c["offered"] = [n for n in map(_gname, _ints(supp)) if n]
-            c["key_shares"] = [n for n in map(_gname, _ints(ks)) if n]
-            c["versions"] = ver
-        if "2" in types:
-            sel = [n for n in map(_gname, _ints(ks)) if n]
-            c["selected"] = sel[-1] if sel else ""
-    tls = []
-    seen = set()
-    for c in conns.values():
-        if not c["ip"]:
-            continue
-        c["pq_offered"] = any(PQ_GROUP.search(g) for g in c["offered"] + c["key_shares"])
-        c["pq_selected"] = bool(PQ_GROUP.search(c["selected"]))
-        c["system"] = bool(SYSTEM_HOST.search(c["sni"] or ""))
-        sig = (c["sni"], c["port"], tuple(c["offered"]), c["selected"], c["proto"])
+def category(app: str, host: str) -> str:
+    """vendor: the app's own servers; system: Android/emulator/runner background; third: anything else."""
+    doms = SOURCES.get(app, {}).get("domains", [])
+    if host and any(host == d or host.endswith("." + d) for d in doms):
+        return "vendor"
+    if host and SYSTEM_HOST.search(host):
+        return "system"
+    return "third"
+
+
+def analyse(pcap: Path, app: str) -> dict:
+    r = pcap_tls.analyse(pcap)
+    names = r["dns"]
+    tls, seen = [], set()
+    for c in r["connections"]:
+        offered = [n for n in map(_gname, c["groups"]) if n]
+        shares = [n for n in map(_gname, c["key_shares"]) if n]
+        sel = _gname(c["selected"])
+        host = c["sni"] or names.get(c["ip"], "")
+        cat = category(app, host)
+        if PRIVATE_IP.match(c["ip"]):
+            cat = "system"
+        sig = (c["proto"], host, tuple(offered), tuple(shares), sel)
         if sig in seen:
             continue
         seen.add(sig)
-        tls.append(c)
-    # TCP connections that never sent a TLS ClientHello: another protocol (MTProto, Noise, XMPP, ...)
-    syn = tshark_fields(pcap, "tcp.flags.syn==1 && tcp.flags.ack==0", ["tcp.stream", "ip.dst", "ipv6.dst", "tcp.dstport"])
-    tls_streams = {k[3:] for k in conns if k.startswith("tcp")}
+        tls.append({"proto": c["proto"], "sni": host, "ip": c["ip"], "port": c["port"], "offered": offered, "key_shares": shares,
+                    "selected": sel, "tls_version": {0x304: "1.3", 0x303: "1.2"}.get(c["tls_version"], ""),
+                    "pq_offered": any(PQ_GROUP.search(g) for g in offered + shares), "pq_selected": bool(PQ_GROUP.search(sel)),
+                    "category": cat, "system": cat == "system"})
     other: dict = {}
-    for stream, dst, dst6, port in syn:
-        if stream in tls_streams or port == "53":
+    for o in r["other_tcp"]:
+        if PRIVATE_IP.match(o["ip"]) or not o["sent_data"]:
             continue
-        ip = dst or dst6
-        k = (names.get(ip, ip), port)
+        host = o["host"] or o["ip"]
+        cat = category(app, o["host"])
+        if cat == "system":
+            continue
+        k = (host, o["port"])
         other[k] = other.get(k, 0) + 1
-    # did the stream carry data at all (SYN only = blocked/failed)?
-    return {"tls": sorted(tls, key=lambda c: (c["system"], c["sni"])),
+    order = {"vendor": 0, "third": 1, "system": 2}
+    return {"tls": sorted(tls, key=lambda c: (order[c["category"]], c["sni"])),
             "other_tcp": [{"host": h, "port": p, "connections": n} for (h, p), n in sorted(other.items())],
             "dns_names": sorted(set(names.values()))[:60]}
 
@@ -344,10 +313,10 @@ def cmd_finish():
     for app, rec in state["apps"].items():
         pcap = WORK / "pcap" / f"{app}.pcap"
         if pcap.exists() and pcap.stat().st_size > 0:
-            rec["traffic"] = analyse(pcap)
+            rec["traffic"] = analyse(pcap, app)
             rec["traffic"]["pcap_bytes"] = pcap.stat().st_size
             for c in rec["traffic"]["tls"]:
-                if c["sni"] and not c["system"] and c["proto"] == "TLS":
+                if c["sni"] and c["category"] == "vendor":
                     hosts_to_check.add((c["sni"], c["port"] or "443"))
         rec["summary"] = summarise(rec)
     for app, extra in NO_DIRECT_APK.items():
@@ -359,7 +328,7 @@ def cmd_finish():
     for rec in state["apps"].values():
         s = rec.get("summary")
         if s:
-            hs = [f"{c['sni']}:{c['port'] or '443'}" for c in rec.get("traffic", {}).get("tls", []) if not c["system"] and c["proto"] == "TLS" and c["sni"]]
+            hs = [f"{c['sni']}:{c['port'] or '443'}" for c in rec.get("traffic", {}).get("tls", []) if c["category"] == "vendor" and c["sni"]]
             s["p256_ca_hosts"] = sorted({h.split(":")[0] for h in hs if chains.get(h, {}).get("p256_ca")})
     out = {"generated": now(), "started": state.get("started"), "emulator": state.get("emulator", {}),
            "launch_seconds": LAUNCH_SECONDS, "chrome_p256_distrust": CHROME_P256_DISTRUST,
@@ -385,7 +354,8 @@ def summarise(rec: dict) -> dict:
             for c in certs:
                 k = f"{c.get('public_key', '').replace('rsaEncryption', 'RSA').replace('id-ecPublicKey', 'EC')} {c.get('key_bits', '')}".strip()
                 keys.setdefault(c.get("sha256"), {"key": k, "schemes": []})["schemes"].append(scheme)
-    tls = [c for c in (rec.get("traffic") or {}).get("tls", []) if not c["system"]]
+    allc = (rec.get("traffic") or {}).get("tls", [])
+    tls = [c for c in allc if c["category"] == "vendor"]          # the app's own servers only
     run = rec.get("run") or {}
     return {
         "version": (apk.get("manifest") or {}).get("versionName"),
@@ -396,6 +366,7 @@ def summarise(rec: dict) -> dict:
         "app_tls_pq_offered": sum(c["pq_offered"] for c in tls),
         "app_tls_pq_selected": sum(c["pq_selected"] for c in tls),
         "other_tcp": len((rec.get("traffic") or {}).get("other_tcp", [])),
+        "third_party_tls": sum(1 for c in allc if c["category"] == "third"),
         "signing_keys": list(keys.values()),
         "pq_code": sorted((apk.get("pq_terms") or {}).keys()),
     }

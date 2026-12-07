@@ -37,12 +37,11 @@ jobs:
           sudo udevadm control --reload-rules
           sudo udevadm trigger --name-match=kvm
 
-      - name: Install tshark
+      - name: Install tcpdump and the QUIC decoder's crypto library
         run: |
-          echo "wireshark-common wireshark-common/install-setuid boolean false" | sudo debconf-set-selections
           sudo apt-get update -q
-          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -q tshark tcpdump
-          tshark --version | head -1
+          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -q tcpdump
+          pip install --no-cache-dir cryptography==46.0.3
 
       - name: Download and read the APKs
         run: python scanner/lab.py fetch --apps "${{ github.event.inputs.apps || 'all' }}"
