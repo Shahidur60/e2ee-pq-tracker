@@ -10,7 +10,7 @@
 :root {
   color-scheme: light;
   --viz-surface: #ffffff; --viz-ink: #191919; --viz-ink2: #666666; --viz-grid: #e7e7e7; --viz-axis: #c2c2c2;
-  --st-good: #0aac23; --st-warn: #fbb315; --st-crit: #dc3c3d; --st-none: #c9ccd1; --st-none-ink: #0b0b0b;
+  --st-good: #0aac23; --st-warn: #fbb315; --st-crit: #dc3c3d; --st-none: #c9ccd1; --st-none-ink: #0b0b0b; --st-off: #8a93a3; --st-off-ink: #ffffff;
   --spark: #9c9c9c; --spark-now: #191919; --viz-bar: #257de0;
 }
 /* Dark only when the reader picks it (toggle in the header); light is the default. */
@@ -22,7 +22,7 @@
   --classical: #f0948d; --classical-bg: #43211f; --unknown: #a0a6b0; --unknown-bg: #2a2e33;
   --claimed: #c3a8ef; --claimed-bg: #31274a;
   --viz-surface: #191919; --viz-ink: #efefef; --viz-ink2: #9c9c9c; --viz-grid: #303030; --viz-axis: #474747;
-  --st-none: #5a5f66; --st-none-ink: #ffffff; --spark: #666666; --spark-now: #efefef; --viz-bar: #338ced;
+  --st-none: #5a5f66; --st-none-ink: #ffffff; --st-off: #8a93a3; --st-off-ink: #0b0b0b; --spark: #666666; --spark-now: #efefef; --viz-bar: #338ced;
 }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
@@ -152,3 +152,6 @@ table.lab td { vertical-align: top; }
 .lab-detail { margin: 10px 0; }
 .lab-detail summary { cursor: pointer; font-weight: 600; }
 .lab-detail h4 { margin: 14px 0 4px; }
+/* "Not offered": the app has no such feature (e.g. no key transparency) */
+.s-none { color: var(--unknown); background: transparent; border: 1px dashed currentColor; font-weight: 500; }
+.seg.k-none { background: repeating-linear-gradient(135deg, var(--st-off) 0 4px, var(--viz-surface) 4px 6px); color: var(--st-off-ink); }

@@ -336,7 +336,19 @@ def main():
         cur["openssl"] = ver
         if exe and "needs" not in ver:
             cur["tls"] = []
-            for t in CONFIG["tls_targets"]:
+            targets = list(CONFIG["tls_targets"])
+            # also test the servers the real Android apps used in the live lab (data/lab/latest.json)
+            lab_p = ROOT / "data" / "lab" / "latest.json"
+            if lab_p.exists():
+                known = {t["host"] for t in targets}
+                lab = json.loads(lab_p.read_text(encoding="utf-8"))
+                for app, rec in sorted(lab.get("apps", {}).items()):
+                    for c in (rec.get("traffic") or {}).get("tls", []):
+                        h = c.get("sni") or ""
+                        if c.get("category") == "vendor" and h and h not in known and re.match(r"^[a-z0-9.-]+\.[a-z]{2,}$", h):
+                            known.add(h)
+                            targets.append({"host": h, "app": app, "role": "Android app server (seen in lab)"})
+            for t in targets:
                 r = tls_scan(exe, t["host"])
                 r.update(app=t["app"], role=t["role"], checked=TODAY)
                 log("tls ", t["host"], r.get("group") or r.get("error"))

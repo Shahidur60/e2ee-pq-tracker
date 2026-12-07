@@ -12,6 +12,9 @@ on:
       apps:
         description: "Apps to test (comma separated ids, or all)"
         default: "all"
+      onboard:
+        description: "Tap through welcome screens (accepts app terms; creates throwaway accounts where no phone number is needed)"
+        default: "0"
 
 permissions:
   contents: write
@@ -44,6 +47,10 @@ jobs:
           pip install --no-cache-dir cryptography==46.0.3
 
       - name: Download and read the APKs
+        env:
+          # optional: a test Google account, so Google-Play-only apps can be downloaded from Google Play itself
+          GOOGLE_PLAY_EMAIL: ${{ secrets.GOOGLE_PLAY_EMAIL }}
+          GOOGLE_PLAY_AAS_TOKEN: ${{ secrets.GOOGLE_PLAY_AAS_TOKEN }}
         run: python scanner/lab.py fetch --apps "${{ github.event.inputs.apps || 'all' }}"
 
       - name: Run each app in an Android emulator and record its traffic
@@ -54,7 +61,7 @@ jobs:
           arch: x86_64
           disable-animations: true
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot-save
-          script: python scanner/lab.py run
+          script: LAB_ONBOARD=${{ github.event.inputs.onboard || vars.LAB_ONBOARD || '0' }} python scanner/lab.py run
 
       - name: Read the recordings and check certificate chains
         run: python scanner/lab.py finish

@@ -21,6 +21,7 @@ from __future__ import annotations
 import argparse
 import datetime as dt
 import json
+import os
 import re
 import shutil
 import subprocess
@@ -37,7 +38,7 @@ ROOT = Path(__file__).resolve().parent.parent
 WORK = ROOT / "lab-work"                    # scratch space between steps (not committed)
 OUT = ROOT / "data" / "lab"
 UA = "e2ee-pq-tracker-lab/0.1 (+https://github.com/Shahidur60/e2ee-pq-tracker; research, one download per app per day)"
-LAUNCH_SECONDS = 75
+LAUNCH_SECONDS = 90
 CHROME_P256_DISTRUST = "2027-03-15T00:00:00Z"
 
 # Official sources only: the vendor's own site, its GitHub releases, or F-Droid (marked).
@@ -52,13 +53,25 @@ SOURCES = {
     "threema":  {"kind": "F-Droid build (Threema Libre)", "pkg": "ch.threema.app.libre", "fdroid": "ch.threema.app.libre", "domains": ["threema.ch", "threema.com"]},
     "briar":    {"kind": "F-Droid build", "pkg": "org.briarproject.briar.android", "fdroid": "org.briarproject.briar.android", "domains": ["briarproject.org"]},
 }
-NO_DIRECT_APK = {
-    "messenger": "Only distributed through app stores.",
-    "google-messages": "Only distributed through Google Play.",
-    "imessage": "Apple platforms only; no Android app.",
-    "viber": "No official direct download.",
-    "discord": "Only distributed through app stores.",
+# Google Play only. Downloaded from Google Play itself with EFF's apkeep, only when the repository has
+# the secrets GOOGLE_PLAY_EMAIL and GOOGLE_PLAY_AAS_TOKEN (a test Google account). The signing key is
+# checked against the developer's known key (signer_sha1) or, without one, against the first key seen.
+PLAY = {
+    "messenger":       {"kind": "Google Play", "pkg": "com.facebook.orca", "signer_sha1": "8a3c4b262d721acd49a4bf97d5213199c86fa2b9",
+                        "domains": ["messenger.com", "facebook.com", "facebook.net", "fbcdn.net", "fbsbx.com"]},
+    "google-messages": {"kind": "Google Play", "pkg": "com.google.android.apps.messaging", "signer_sha1": "38918a453d07199354f8b19af05ec6562ced5788",
+                        "domains": ["instantmessaging-pa.googleapis.com", "messages.google.com", "jibemessages.com", "rcs.telephony.goog"]},
+    "discord":         {"kind": "Google Play", "pkg": "com.discord", "domains": ["discord.com", "discord.gg", "discordapp.com", "discordapp.net", "discord.media"]},
+    "viber":           {"kind": "Google Play", "pkg": "com.viber.voip", "domains": ["viber.com"]},
 }
+NO_DIRECT_APK = {
+    "messenger": "Google Play only: the lab is not connected to Google Play yet.",
+    "google-messages": "Google Play only: the lab is not connected to Google Play yet.",
+    "imessage": "Apple platforms only; no Android app.",
+    "viber": "Google Play only: the lab is not connected to Google Play yet.",
+    "discord": "Google Play only: the lab is not connected to Google Play yet.",
+}
+APKEEP = "https://github.com/EFForg/apkeep/releases/download/1.1.0/apkeep-x86_64-unknown-linux-gnu"
 
 # TLS named groups (IANA). Post-quantum ones contain ML-KEM / Kyber.
 GROUPS = {
@@ -115,9 +128,63 @@ def now() -> str:
 
 
 # ---------------------------------------------------------------- step 1: fetch
+def play_enabled() -> bool:
+    return bool(os.environ.get("GOOGLE_PLAY_EMAIL") and os.environ.get("GOOGLE_PLAY_AAS_TOKEN"))
+
+
+def fetch_play(app: str, s: dict) -> tuple[Path, list[Path]]:
+    """Download from Google Play with apkeep. Returns (base APK, split APKs)."""
+    exe = WORK / "apkeep"
+    if not exe.exists():
+        exe.write_bytes(get(APKEEP, timeout=120))
+        exe.chmod(0o755)
+    out = WORK / f"{app}-play"
+    out.mkdir(exist_ok=True)
+    r = subprocess.run([str(exe), "-a", s["pkg"], "-d", "google-play", "-o", "split_apk=1",
+                        "-e", os.environ["GOOGLE_PLAY_EMAIL"], "-t", os.environ["GOOGLE_PLAY_AAS_TOKEN"], str(out)],
+                       capture_output=True, text=True, timeout=900)
+    apks = sorted(out.rglob("*.apk"), key=lambda p: -p.stat().st_size)
+    if not apks:
+        raise RuntimeError("Google Play download failed: " + (r.stderr or r.stdout).strip()[-160:])
+    base = next((p for p in apks if p.name == f"{s['pkg']}.apk"), apks[0])
+    return base, [p for p in apks if p != base]
+
+
+def check_signer(app: str, s: dict, res: dict) -> dict:
+    sha1s = {c.get("sha1") for certs in (res.get("signing") or {}).values() if isinstance(certs, list) for c in certs}
+    sha256s = sorted({c.get("sha256") for certs in (res.get("signing") or {}).values() if isinstance(certs, list) for c in certs})
+    if s.get("signer_sha1"):
+        return {"ok": s["signer_sha1"] in sha1s, "how": "matches the developer's known signing key" if s["signer_sha1"] in sha1s else "does NOT match the developer's known key"}
+    pins_p = OUT / "signers.json"
+    pins = json.loads(pins_p.read_text(encoding="utf-8")) if pins_p.exists() else {}
+    if app not in pins:
+        return {"ok": True, "how": "first key seen for this app (kept and checked on every later run)", "new_pin": sha256s}
+    ok = bool(set(pins[app]) & set(sha256s))
+    return {"ok": ok, "how": "same signing key as earlier runs" if ok else "signing key CHANGED since earlier runs"}
+
+
 def cmd_fetch(apps: list[str]):
     WORK.mkdir(exist_ok=True)
     state = {"started": now(), "apps": {}}
+    if play_enabled():
+        for app, s in PLAY.items():
+            rec = {"source": {"kind": "Google Play (apkeep)"}, "pkg": s["pkg"]}
+            try:
+                log(app, "download from Google Play")
+                base, splits = fetch_play(app, s)
+                res = scan_apk(f"play:{s['pkg']}", UA, local=base)
+                rec["apk"] = {k: res.get(k) for k in ("ok", "error", "download", "manifest", "signing", "files", "libraries",
+                                                      "pq_terms", "classical_terms", "hosts_in_code")}
+                rec["signer_check"] = check_signer(app, s, res)
+                if not rec["signer_check"]["ok"]:
+                    rec["apk"]["ok"] = False
+                    rec["apk"]["error"] = "Signing key check failed: " + rec["signer_check"]["how"] + ". Not run."
+                shutil.copy(base, WORK / f"{app}.apk")
+                rec["splits"] = [str(p) for p in splits]
+            except Exception as e:  # noqa: BLE001
+                rec["apk"] = {"ok": False, "error": f"{type(e).__name__}: {e}"[:200]}
+            log(app, "apk ok" if rec["apk"].get("ok") else f"apk failed: {rec['apk'].get('error')}")
+            state["apps"][app] = rec
     for app in apps:
         s = SOURCES[app]
         rec = {"source": {"kind": s["kind"]}, "pkg": s["pkg"]}
@@ -145,6 +212,86 @@ def adb(*args, timeout=120):
     return sh("adb", *args, timeout=timeout)
 
 
+# ---- optional onboarding: tap through welcome screens until a phone number, e-mail or password is needed.
+# OFF unless LAB_ONBOARD=1, because tapping "Agree" accepts the app's terms and, for apps without phone
+# numbers (Session, SimpleX), creates an anonymous throwaway account on the emulator.
+ONBOARD = {
+    "signal":   {"tap": r"^(continue|not now|skip)$"},
+    "whatsapp": {"tap": r"^(agree and continue|continue|not now)$"},
+    "telegram": {"tap": r"^(start messaging|continue|not now)$"},
+    "simplex":  {"tap": r"^(create your profile|create profile|create|accept conditions|use for new connections|next|done|continue|skip|not now)$", "name": True},
+    "session":  {"tap": r"^(create account|continue|slow mode|done|next|skip|not now)$", "name": True},
+    "element":  {"tap": r"^(sign in|sign in manually|continue|next)$"},
+    "wire":     {"tap": r"^(continue|next|not now|skip)$"},
+    "messenger": {"tap": r"^(continue|not now)$"},
+    "google-messages": {"tap": r"^(continue|not now|skip|later)$"},
+    "discord":  {"tap": r"^(continue|not now)$"},
+    "viber":    {"tap": r"^(continue|agree|not now)$"},
+}
+STOP_FIELD = re.compile(r"phone|number|e-?mail|password|passphrase|pin|code|user ?name|license|serial|country", re.I)
+NAME_FIELD = re.compile(r"name|nick|display", re.I)
+
+
+def ui_nodes() -> list[dict]:
+    adb("shell", "uiautomator", "dump", "/sdcard/ui.xml", timeout=40)
+    xml = adb("shell", "cat", "/sdcard/ui.xml", timeout=40).stdout
+    out = []
+    for m in re.finditer(r"<node ([^>]*)/?>", xml):
+        at = dict(re.findall(r'(\w[\w-]*)="([^"]*)"', m.group(1)))
+        b = re.findall(r"\d+", at.get("bounds", ""))
+        if len(b) == 4:
+            at["xy"] = ((int(b[0]) + int(b[2])) // 2, (int(b[1]) + int(b[3])) // 2)
+            out.append(at)
+    return out
+
+
+def onboard(app: str, deadline: float) -> list[str]:
+    cfg = ONBOARD.get(app)
+    if not cfg or os.environ.get("LAB_ONBOARD") != "1":
+        return []
+    tap = re.compile(cfg["tap"], re.I)
+    log_ = []
+    named = False
+    while time.time() < deadline - 10 and len(log_) < 14:
+        nodes = ui_nodes()
+        fields = [n for n in nodes if n.get("class", "").endswith("EditText")]
+        label = lambda n: " ".join(n.get(k, "") for k in ("text", "hint", "resource-id", "content-desc"))  # noqa: E731
+        if any(STOP_FIELD.search(label(n)) for n in fields):
+            log_.append("stopped: the app asks for " + next(STOP_FIELD.search(label(n)).group(0) for n in fields if STOP_FIELD.search(label(n))))
+            break
+        if cfg.get("name") and not named and fields and any(NAME_FIELD.search(label(n)) or not label(n).strip() for n in fields):
+            f = fields[0]
+            adb("shell", "input", "tap", str(f["xy"][0]), str(f["xy"][1]))
+            adb("shell", "input", "text", "Lab")
+            named = True
+            log_.append("typed display name 'Lab'")
+            time.sleep(1)
+            continue
+        btn = next((n for n in nodes if tap.match((n.get("text") or n.get("content-desc") or "").strip())), None)
+        if not btn:
+            time.sleep(4)
+            if len(log_) and log_[-1] == "waiting":
+                break
+            log_.append("waiting")
+            continue
+        adb("shell", "input", "tap", str(btn["xy"][0]), str(btn["xy"][1]))
+        log_.append("tapped " + (btn.get("text") or btn.get("content-desc")))
+        time.sleep(4)
+    return [x for x in log_ if x != "waiting"]
+
+
+def pick_splits(splits: list[str], abilist: str) -> list[str]:
+    """All language/density splits, and only the best CPU split for this device."""
+    abis = [x.replace("-", "_") for x in abilist.split(",") if x]
+    cpu = {}
+    rest = []
+    for p in splits:
+        m = re.search(r"config\.(arm64_v8a|armeabi_v7a|x86_64|x86)\b", Path(p).name)
+        (cpu.__setitem__(m.group(1), p) if m else rest.append(p))
+    best = next((cpu[a] for a in abis if a in cpu), None)
+    return rest + ([best] if best else [])
+
+
 def cmd_run():
     state = json.loads((WORK / "state.json").read_text(encoding="utf-8"))
     pcaps = WORK / "pcap"
@@ -162,7 +309,10 @@ def cmd_run():
         if not apk.exists() or not rec.get("apk", {}).get("ok"):
             run["error"] = "no APK"
             continue
-        r = adb("install", "-r", "-g", str(apk), timeout=300)
+        if rec.get("splits"):
+            r = adb("install-multiple", "-r", "-g", str(apk), *pick_splits(rec["splits"], abi), timeout=600)
+        else:
+            r = adb("install", "-r", "-g", str(apk), timeout=300)
         run["install"] = (r.stdout + r.stderr).strip()[-300:]
         if "Success" not in r.stdout:
             run["error"] = "install failed"
@@ -177,7 +327,8 @@ def cmd_run():
         run["t0"] = t0
         launch = adb("shell", "monkey", "-p", rec["pkg"], "-c", "android.intent.category.LAUNCHER", "1")
         run["launched"] = "Events injected: 1" in launch.stdout
-        time.sleep(LAUNCH_SECONDS)
+        run["onboarding"] = onboard(app, t0 + LAUNCH_SECONDS)
+        time.sleep(max(0, t0 + LAUNCH_SECONDS - time.time()))
         top = adb("shell", "dumpsys", "activity", "activities").stdout
         m = re.search(r"mResumedActivity: .*? ([\w.]+/[\w.$]+)", top) or re.search(r"topResumedActivity=.*? ([\w.]+/[\w.$]+)", top)
         run["foreground"] = m.group(1) if m else ""
@@ -214,7 +365,7 @@ PRIVATE_IP = re.compile(r"^(10\.|127\.|169\.254\.|168\.63\.129\.16$|172\.(1[6-9]
 
 def category(app: str, host: str) -> str:
     """vendor: the app's own servers; system: Android/emulator/runner background; third: anything else."""
-    doms = SOURCES.get(app, {}).get("domains", [])
+    doms = (SOURCES.get(app) or PLAY.get(app) or {}).get("domains", [])
     if host and any(host == d or host.endswith("." + d) for d in doms):
         return "vendor"
     if host and SYSTEM_HOST.search(host):
@@ -320,7 +471,17 @@ def cmd_finish():
                     hosts_to_check.add((c["sni"], c["port"] or "443"))
         rec["summary"] = summarise(rec)
     for app, extra in NO_DIRECT_APK.items():
-        state["apps"][app] = {"source": {"kind": "none"}, "not_measured": extra}
+        if app not in state["apps"]:
+            state["apps"][app] = {"source": {"kind": "none"}, "not_measured": extra}
+    pins_p = OUT / "signers.json"
+    pins = json.loads(pins_p.read_text(encoding="utf-8")) if pins_p.exists() else {}
+    for app, rec in state["apps"].items():
+        np_ = (rec.get("signer_check") or {}).get("new_pin")
+        if np_ and app not in pins:
+            pins[app] = np_
+    if pins:
+        OUT.mkdir(parents=True, exist_ok=True)
+        pins_p.write_text(json.dumps(pins, indent=1), encoding="utf-8")
     chains = {}
     for host, port in sorted(hosts_to_check):
         chains[f"{host}:{port}"] = chain(host, port)

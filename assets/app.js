@@ -13,8 +13,9 @@
   });
   syncTheme();
 
-  const [appsData, libsData, scan, changes, history] = await Promise.all([
+  const [appsData, libsData, scan, changes, history, lab] = await Promise.all([
     load("data/apps.json"), load("data/libraries.json"), load("data/scans/latest.json"), load("data/changes.json"), load("data/history.json"),
+    load("data/lab/latest.json"),
   ]);
   if (!appsData) { document.getElementById("lead").textContent = "Could not load tracker data."; return; }
 
@@ -24,7 +25,7 @@
   const SRC = appsData.sources;
   const tls = (scan && scan.tls) || [];
   const tlsByHost = Object.fromEntries(tls.map((r) => [r.host, r]));
-  const LABEL = { pq: "Post-quantum", partial: "Partial", classical: "Classical", unknown: "Unknown", claimed: "Claimed" };
+  const LABEL = { pq: "Post-quantum", partial: "Partial", classical: "Classical", unknown: "Unknown", claimed: "Claimed", none: "Not offered" };
 
   const PACKAGES = {
     "com.whatsapp": "whatsapp", "com.whatsapp.w4b": "whatsapp", "org.thoughtcrime.securesms": "signal",
@@ -38,6 +39,15 @@
   // A layer marked "auto" takes its status from the daily TLS scan of its hosts.
   function layerStatus(app, id) {
     const L = app.layers[id] || { status: "unknown", evidence: "none" };
+    // L1: the live lab's measurement of the real Android app beats our own server test
+    const la = lab && lab.apps && lab.apps[app.id];
+    if (id === "L1" && (L.status === "auto" || L.status === "unknown") && la && la.summary && la.summary.app_tls) {
+      const s = la.summary;
+      const st = s.app_tls_pq_selected === s.app_tls ? "pq" : s.app_tls_pq_selected ? "partial" : "classical";
+      const hosts = ((la.traffic && la.traffic.tls) || []).filter((c) => c.category === "vendor").map((c) => `${c.sni} (${c.selected || "no answer"})`).join(", ");
+      return { ...L, status: st, evidence: "observed", sources: [],
+        note: `Measured in the live lab (${String(lab.generated).slice(0, 10)}): the real Android app, fresh install before sign-in, connected to its own servers ${hosts}. ${s.app_tls_pq_selected} of ${s.app_tls} used post-quantum key exchange.` };
+    }
     if (L.status !== "auto") return L;
     const rows = (L.scan_hosts || []).map((h) => tlsByHost[h]).filter((r) => r && r.ok);
     if (!rows.length) return { ...L, status: "unknown", evidence: "none" };
@@ -86,9 +96,9 @@
 
 
   // ---------------------------------------------------------------- at a glance: tiles and charts
-  const BUCKET = { pq: "pq", partial: "partial", claimed: "partial", classical: "classical" };
-  const KEYS = ["pq", "partial", "classical", "unknown"];
-  const KNAME = { pq: "Post-quantum", partial: "Partial or claimed", classical: "Classical", unknown: "Unknown" };
+  const BUCKET = { pq: "pq", partial: "partial", claimed: "partial", classical: "classical", none: "none" };
+  const KEYS = ["pq", "partial", "classical", "none", "unknown"];
+  const KNAME = { pq: "Post-quantum", partial: "Partial or claimed", classical: "Classical", none: "Not offered", unknown: "Unknown" };
   const tip = document.createElement("div"); tip.className = "tip"; tip.hidden = true; document.body.appendChild(tip);
   document.addEventListener("mouseover", (ev) => { const t = ev.target.closest("[data-tip]"); if (!t) { tip.hidden = true; return; } tip.innerHTML = t.dataset.tip; tip.hidden = false; });
   document.addEventListener("mousemove", (ev) => { if (tip.hidden) return; const x = Math.min(ev.clientX + 14, innerWidth - tip.offsetWidth - 8); tip.style.left = x + "px"; tip.style.top = (ev.clientY + 16) + "px"; });
@@ -131,7 +141,7 @@
       btn.textContent = showTable ? "Chart view" : "Table view"; btn.setAttribute("aria-pressed", String(showTable));
     });
   }
-  const legendHtml = (keys) => keys.map((k) => `<span><i style="background:var(--st-${{ pq: "good", partial: "warn", classical: "crit", unknown: "none" }[k]})"></i>${KNAME[k]}</span>`).join("");
+  const legendHtml = (keys) => keys.map((k) => `<span><i style="background:var(--st-${{ pq: "good", partial: "warn", classical: "crit", unknown: "none", none: "off" }[k]})"></i>${KNAME[k]}</span>`).join("");
   function stack(counts, total, rowLabel, names) {
     return `<div class="stack" role="img" aria-label="${esc(rowLabel)}: ${KEYS.filter((k) => counts[k]).map((k) => `${counts[k]} ${KNAME[k].toLowerCase()}`).join(", ")}">` +
       KEYS.filter((k) => counts[k]).map((k) => {
@@ -148,7 +158,7 @@
     let lastGroup = "";
     for (const l of LAYERS) {
       if (l.group !== lastGroup) { body += `<div class="grp">${l.group === "secrecy" ? "Secrecy layers" : "Authentication layers"}</div>`; lastGroup = l.group; }
-      const counts = { pq: 0, partial: 0, classical: 0, unknown: 0 }, names = { pq: [], partial: [], classical: [], unknown: [] };
+      const counts = { pq: 0, partial: 0, classical: 0, none: 0, unknown: 0 }, names = { pq: [], partial: [], classical: [], none: [], unknown: [] };
       for (const a of apps) { const b = BUCKET[layerStatus(a, l.id).status] || "unknown"; counts[b]++; names[b].push(a.name); }
       body += `<div class="rl" title="${esc(l.question)}"><b>${l.id}</b>${esc(l.name)}</div>${stack(counts, apps.length, `${l.id} ${l.name}`, names)}`;
       rows += `<tr><td>${l.id} ${esc(l.name)}</td>${KEYS.map((k) => `<td>${counts[k]}</td>`).join("")}</tr>`;
@@ -202,7 +212,7 @@
   }
 
   // ---------------------------------------------------------------- legend and grid
-  $("legend").innerHTML = ["pq", "partial", "claimed", "classical", "unknown"].map((s) => `<span class="chip s-${s}">${LABEL[s]}</span>`).join("") +
+  $("legend").innerHTML = ["pq", "partial", "claimed", "classical", "none", "unknown"].map((s) => `<span class="chip s-${s}">${LABEL[s]}</span>`).join("") +
     `<span class="muted">Dashed border = inferred or claimed, weaker than documented or observed.</span>`;
 
   const order = { A: 0, B: 1, C: 2, D: 3, U: 4 };

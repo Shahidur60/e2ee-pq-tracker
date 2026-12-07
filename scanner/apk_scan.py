@@ -179,6 +179,7 @@ def _cert_info(der: bytes) -> dict:
         "signature_algorithm": sig.group(1) if sig else None,
         "subject": subj.group(1).strip()[:160] if subj else None,
         "sha256": fp.group(1).replace(":", "").lower() if fp else None,
+        "sha1": hashlib.sha1(der).hexdigest(),
     }.items() if v is not None}
 
 
@@ -233,13 +234,19 @@ HOST_NOISE = re.compile(r"(^|\.)(schemas\.android\.com|w3\.org|apache\.org|xmlpu
                         r"openid\.net|opensource\.org|creativecommons\.org|unicode\.org|ogp\.me)$")
 
 
-def scan_apk(url: str, ua: str, keep: Path | None = None) -> dict:
-    """Static scan. With keep, the APK is saved there (for running it in an emulator)."""
+def scan_apk(url: str, ua: str, keep: Path | None = None, local: Path | None = None) -> dict:
+    """Static scan. With keep, the APK is saved there (for running it in an emulator).
+    With local, an APK already on disk is scanned instead of downloading url."""
     res: dict = {"url": url, "ok": False}
     with tempfile.TemporaryDirectory(prefix="apk-") as td:
         apk = keep or Path(td) / "app.apk"
         try:
-            res["download"] = download(url, ua, apk)
+            if local:
+                apk = local
+                h = hashlib.sha256(local.read_bytes()).hexdigest()
+                res["download"] = {"bytes": local.stat().st_size, "sha256": h}
+            else:
+                res["download"] = download(url, ua, apk)
             z = zipfile.ZipFile(apk)
         except zipfile.BadZipFile:
             res["error"] = "The file is not an APK (not a zip archive). Split bundles (.apks/.xapk) are not supported."

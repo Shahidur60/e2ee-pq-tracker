@@ -56,6 +56,13 @@
     if (!s.ran) return { s: "notrun", html: `<span class="muted">did not run (${esc(s.run_error || "download failed")})</span>` };
     if (!s.app_tls) return s.other_tcp ? { s: "other", html: chip("unknown", "Own protocol only", "Only non-TLS connections: key exchange not visible from outside") } : { s: "quiet", html: '<span class="muted">no connection to its own servers before sign-in</span>' };
     const st = s.app_tls_pq_selected === s.app_tls ? "pq" : s.app_tls_pq_selected ? "some" : "classical";
+    // servers our own scan found post-quantum-capable, but the app did not ask for it
+    const scanHost = Object.fromEntries(((scan && scan.tls) || []).filter((x) => x.ok).map((x) => [x.host, x]));
+    const notAsked = ((r.traffic && r.traffic.tls) || []).filter((c) => c.category === "vendor" && !c.pq_offered && scanHost[c.sni] && scanHost[c.sni].pq).map((c) => c.sni);
+    if (notAsked.length) {
+      const base = `${chip(st === "pq" ? "pq" : st === "some" ? "partial" : "classical", `${s.app_tls_pq_selected} of ${s.app_tls} post-quantum`)}`;
+      return { s: st, html: `${base}<div class="small">Server supports post-quantum, but the app did not ask for it: <code>${notAsked.map(esc).join("</code>, <code>")}</code></div>` };
+    }
     return { s: st, html: `${chip(st === "pq" ? "pq" : st === "some" ? "partial" : "classical", `${s.app_tls_pq_selected} of ${s.app_tls} post-quantum`)}${s.other_tcp ? ` <span class="muted small">+ ${s.other_tcp} non-TLS</span>` : ""}` };
   };
   const together = (w, a) => {
