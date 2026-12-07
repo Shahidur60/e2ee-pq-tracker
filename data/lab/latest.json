@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-07T01:05:54+00:00",
- "started": "2026-12-07T00:52:01+00:00",
+ "generated": "2026-12-07T01:24:07+00:00",
+ "started": "2026-12-07T01:07:54+00:00",
  "emulator": {
   "abis": "x86_64,arm64-v8a",
   "sdk": "34",
@@ -226,11 +226,13 @@
     ]
    },
    "run": {
-    "started": "2026-12-07T00:55:17+00:00",
+    "started": "2026-12-07T01:12:03+00:00",
     "install": "Performing Streamed Install\nSuccess",
+    "t0": 1796605939.6240294,
     "launched": true,
     "foreground": "org.thoughtcrime.securesms/org.signal.registration.RegistrationActivity",
     "crashed": false,
+    "t1": 1796606015.96998,
     "seconds": 76
    },
    "summary": {
@@ -446,11 +448,13 @@
     ]
    },
    "run": {
-    "started": "2026-12-07T00:56:48+00:00",
+    "started": "2026-12-07T01:13:36+00:00",
     "install": "Performing Streamed Install\nSuccess",
+    "t0": 1796606024.3836634,
     "launched": true,
     "foreground": "com.whatsapp/.registration.app.EULA",
     "crashed": false,
+    "t1": 1796606099.8178601,
     "seconds": 75
    },
    "summary": {
@@ -644,11 +648,13 @@
     ]
    },
    "run": {
-    "started": "2026-12-07T00:58:09+00:00",
+    "started": "2026-12-07T01:15:00+00:00",
     "install": "Performing Streamed Install\nSuccess",
+    "t0": 1796606103.2795098,
     "launched": true,
     "foreground": "org.telegram.messenger.web/org.telegram.messenger.DefaultIcon",
     "crashed": false,
+    "t1": 1796606178.6300151,
     "seconds": 75
    },
    "summary": {
@@ -779,11 +785,13 @@
     ]
    },
    "run": {
-    "started": "2026-12-07T00:59:27+00:00",
+    "started": "2026-12-07T01:16:19+00:00",
     "install": "Performing Streamed Install\nSuccess",
+    "t0": 1796606182.8548,
     "launched": true,
     "foreground": "chat.simplex.app/.MainActivity_default",
     "crashed": false,
+    "t1": 1796606258.243276,
     "seconds": 75
    },
    "summary": {
@@ -968,11 +976,13 @@
     ]
    },
    "run": {
-    "started": "2026-12-07T01:00:45+00:00",
+    "started": "2026-12-07T01:17:38+00:00",
     "install": "Performing Streamed Install\nSuccess",
+    "t0": 1796606260.4100223,
     "launched": true,
     "foreground": "network.loki.messenger/org.thoughtcrime.securesms.onboarding.landing.LandingActivity",
     "crashed": false,
+    "t1": 1796606335.6817403,
     "seconds": 75
    },
    "summary": {
@@ -1004,36 +1014,200 @@
   "element": {
    "source": {
     "kind": "vendor GitHub",
-    "url": "https://github.com/element-hq/element-x-android/releases/download/v26.11.1/202611010.apk"
+    "url": "https://github.com/element-hq/element-x-android/releases/download/v26.11.1/app-fdroid-x86_64-release-signed.apk"
    },
    "pkg": "io.element.android.x",
    "apk": {
-    "ok": false,
-    "error": "ValueError: APK is 355 MB; the limit is 315 MB",
-    "download": null,
-    "manifest": null,
-    "signing": null,
-    "files": null,
-    "libraries": null,
-    "pq_terms": null,
-    "classical_terms": null,
-    "hosts_in_code": null
+    "ok": true,
+    "error": null,
+    "download": {
+     "bytes": 136940162,
+     "sha256": "9da04411a2b6cd0b2bef7e3208e7ac8f3bf72276265894b9476757e2ace3e91a"
+    },
+    "manifest": {
+     "versionCode": 202611014,
+     "versionName": "26.11.1",
+     "package": "io.element.android.x",
+     "minSdkVersion": 24,
+     "targetSdkVersion": 37
+    },
+    "signing": {
+     "v1": [
+      {
+       "public_key": "rsaEncryption",
+       "key_bits": 2048,
+       "signature_algorithm": "sha256WithRSAEncryption",
+       "subject": "C=UK, ST=United Kingdom, L=London, O=New Vector Ltd., OU=New Vector Ltd., CN=element.io",
+       "sha256": "6a2fdc3148049ce0d5c6e85010723b83fb207d20c7477f5c22ac53c877e92d47"
+      }
+     ],
+     "v2": [
+      {
+       "public_key": "rsaEncryption",
+       "key_bits": 2048,
+       "signature_algorithm": "sha256WithRSAEncryption",
+       "subject": "C=UK, ST=United Kingdom, L=London, O=New Vector Ltd., OU=New Vector Ltd., CN=element.io",
+       "sha256": "6a2fdc3148049ce0d5c6e85010723b83fb207d20c7477f5c22ac53c877e92d47"
+      }
+     ],
+     "v3": [
+      {
+       "public_key": "rsaEncryption",
+       "key_bits": 2048,
+       "signature_algorithm": "sha256WithRSAEncryption",
+       "subject": "C=UK, ST=United Kingdom, L=London, O=New Vector Ltd., OU=New Vector Ltd., CN=element.io",
+       "sha256": "6a2fdc3148049ce0d5c6e85010723b83fb207d20c7477f5c22ac53c877e92d47"
+      }
+     ]
+    },
+    "files": {
+     "dex": 4,
+     "native_libs": 16,
+     "abis": [
+      "x86_64"
+     ]
+    },
+    "libraries": {
+     "matrix-rust-sdk / vodozemac": {
+      "note": "Matrix Olm/Megolm in Rust",
+      "found_in": [
+       "native library name",
+       "dex"
+      ]
+     },
+     "WebRTC": {
+      "note": "Calls; DTLS-SRTP transport",
+      "found_in": [
+       "dex"
+      ]
+     },
+     "Conscrypt / BoringSSL": {
+      "note": "TLS provider; may offer ML-KEM hybrids for transport",
+      "found_in": [
+       "dex"
+      ]
+     }
+    },
+    "pq_terms": {
+     "ML-KEM / Kyber": {
+      "dex": 0,
+      "native": 44,
+      "examples": [
+       "lib/x86_64/libmaplibre-native-c.so",
+       "lib/x86_64/libmatrix_rtc_ffi.so",
+       "lib/x86_64/libmatrix_sdk_ffi.so"
+      ]
+     },
+     "X-Wing": {
+      "dex": 0,
+      "native": 2,
+      "examples": [
+       "lib/x86_64/libmatrix_rtc_ffi.so",
+       "lib/x86_64/libmatrix_sdk_ffi.so"
+      ]
+     },
+     "ML-DSA / Dilithium": {
+      "dex": 0,
+      "native": 21,
+      "examples": [
+       "lib/x86_64/libmaplibre-native-c.so",
+       "lib/x86_64/libmatrix_rtc_ffi.so",
+       "lib/x86_64/libmatrix_sdk_ffi.so"
+      ]
+     }
+    },
+    "classical_terms": {
+     "X25519 / Curve25519": {
+      "dex": 15,
+      "native": 75
+     },
+     "Ed25519": {
+      "dex": 8,
+      "native": 50
+     },
+     "P-256 / secp256r1": {
+      "dex": 1,
+      "native": 14
+     },
+     "RSA": {
+      "dex": 0,
+      "native": 30
+     }
+    },
+    "hosts_in_code": [
+     "spec.matrix.org",
+     "element.io",
+     "www.webrtc.org",
+     "www.slf4j.org",
+     "docs.rs",
+     "matrix.to",
+     "developer.android.com",
+     "docs.sentry.io",
+     "issuetracker.google.com",
+     "ns.google.com",
+     "crbug.com",
+     "demotiles.maplibre.org",
+     "developer.apple.com",
+     "developers.google.com",
+     "widget.domain",
+     "www.ibm.com",
+     "aomedia.org",
+     "aomediacodec.github.io",
+     "api.maptiler.com",
+     "app.element.io",
+     "appassets.androidplatform.net",
+     "call.element.dev",
+     "default.url",
+     "docs.mapbox.com",
+     "element-hq.github.io",
+     "g.co",
+     "goo.gle",
+     "id.thirdroom.io",
+     "maplibre.org",
+     "matrix.gateway.unifiedpush.org",
+     "play.google.com",
+     "rageshakes.element.io",
+     "schemas.microsoft.com",
+     "unifiedpush.org",
+     "www.hivesystems.com",
+     "www.rfc-editor.org",
+     "youtrack.jetbrains.com"
+    ]
    },
    "run": {
-    "started": "2026-12-07T01:02:02+00:00",
-    "error": "no APK"
+    "started": "2026-12-07T01:18:56+00:00",
+    "install": "Performing Streamed Install\nSuccess",
+    "t0": 1796606338.2402055,
+    "launched": true,
+    "foreground": "io.element.android.x/.MainActivity",
+    "crashed": false,
+    "t1": 1796606413.5241191,
+    "seconds": 75
    },
    "summary": {
-    "version": null,
-    "apk_ok": false,
-    "ran": false,
-    "run_error": "no APK",
+    "version": "26.11.1",
+    "apk_ok": true,
+    "ran": true,
+    "run_error": "",
     "app_tls": 0,
     "app_tls_pq_offered": 0,
     "app_tls_pq_selected": 0,
     "other_tcp": 0,
-    "signing_keys": [],
-    "pq_code": [],
+    "signing_keys": [
+     {
+      "key": "RSA 2048",
+      "schemes": [
+       "v1",
+       "v2",
+       "v3"
+      ]
+     }
+    ],
+    "pq_code": [
+     "ML-DSA / Dilithium",
+     "ML-KEM / Kyber",
+     "X-Wing"
+    ],
     "p256_ca_hosts": []
    }
   },
@@ -1218,11 +1392,13 @@
     ]
    },
    "run": {
-    "started": "2026-12-07T01:02:02+00:00",
+    "started": "2026-12-07T01:20:13+00:00",
     "install": "Performing Streamed Install\nSuccess",
+    "t0": 1796606415.8298087,
     "launched": true,
     "foreground": "com.wire/.android.ui.WireActivity",
     "crashed": false,
+    "t1": 1796606491.1389663,
     "seconds": 75
    },
    "summary": {
@@ -1408,11 +1584,13 @@
     ]
    },
    "run": {
-    "started": "2026-12-07T01:03:19+00:00",
+    "started": "2026-12-07T01:21:31+00:00",
     "install": "Performing Streamed Install\nSuccess",
+    "t0": 1796606493.3703206,
     "launched": true,
     "foreground": "ch.threema.app.libre/ch.threema.app.activities.EnterSerialActivity",
     "crashed": false,
+    "t1": 1796606568.638654,
     "seconds": 75
    },
    "summary": {
@@ -1577,11 +1755,13 @@
     ]
    },
    "run": {
-    "started": "2026-12-07T01:04:36+00:00",
+    "started": "2026-12-07T01:22:48+00:00",
     "install": "Performing Streamed Install\nSuccess",
+    "t0": 1796606570.1003685,
     "launched": true,
     "foreground": "org.briarproject.briar.android/.account.SetupActivity",
     "crashed": false,
+    "t1": 1796606645.3608482,
     "seconds": 75
    },
    "summary": {

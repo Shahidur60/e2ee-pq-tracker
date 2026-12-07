@@ -145,16 +145,29 @@
     "p256_ca_hosts": []
    },
    "element": {
-    "version": null,
-    "apk_ok": false,
-    "ran": false,
-    "run_error": "no APK",
+    "version": "26.11.1",
+    "apk_ok": true,
+    "ran": true,
+    "run_error": "",
     "app_tls": 0,
     "app_tls_pq_offered": 0,
     "app_tls_pq_selected": 0,
     "other_tcp": 0,
-    "signing_keys": [],
-    "pq_code": [],
+    "signing_keys": [
+     {
+      "key": "RSA 2048",
+      "schemes": [
+       "v1",
+       "v2",
+       "v3"
+      ]
+     }
+    ],
+    "pq_code": [
+     "ML-DSA / Dilithium",
+     "ML-KEM / Kyber",
+     "X-Wing"
+    ],
     "p256_ca_hosts": []
    },
    "wire": {
