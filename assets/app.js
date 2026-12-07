@@ -181,19 +181,31 @@
       `<table class="plain"><thead><tr><th>Protection</th>${KEYS.map((k) => `<th>${KNAME[k]}</th>`).join("")}</tr></thead><tbody>${rows}</tbody></table>`);
   }
 
-  // Chart 2: the apps themselves, grouped by grade.
+  // Chart 2: one ring per app. Eight arcs = eight protections, clockwise from the top; the grade sits in the middle.
   {
     const GN = { A: "Fully quantum-safe", B: "Messages are quantum-safe, identity is not", C: "Partly quantum-safe", D: "Not quantum-safe", U: "Not enough evidence" };
     const by = { A: [], B: [], C: [], D: [], U: [] };
     graded.forEach(({ a, g }) => by[g].push(a));
-    let body = `<div class="graderows">`;
-    for (const g of Object.keys(GN)) {
-      body += `<div class="graderow"><span class="grade g-${g}">${g}</span><div><div class="gname">${esc(GN[g])} <span class="muted">· ${by[g].length}</span></div>` +
-        `<div class="pick-items">${by[g].map((a) => appBtn(a)).join("") || "<span class='muted'>no app yet</span>"}</div></div></div>`;
-    }
+    const pt = (r, deg) => { const t = deg * Math.PI / 180; return `${(40 + r * Math.sin(t)).toFixed(2)} ${(40 - r * Math.cos(t)).toFixed(2)}`; };
+    const ring = (a, g, big) => {
+      const arcs = LAYERS.map((l, i) => {
+        const L = layerStatus(a, l.id), b = BUCKET[L.status] || "unknown", a0 = i * 45 + 4, a1 = (i + 1) * 45 - 4;
+        return `<path class="arc k-${b}" style="--i:${i}" pathLength="1" d="M${pt(30, a0)} A30 30 0 0 1 ${pt(30, a1)}" data-tip="<strong>${esc(a ? a.name : "")}</strong>${l.id} ${esc(PLAIN[l.id] || l.name)}: ${esc(LABEL[L.status] || L.status)}"/>`;
+      }).join("");
+      return `<svg viewBox="0 0 80 80" width="${big || 84}" height="${big || 84}" aria-hidden="true">${arcs}<line x1="40" y1="4" x2="40" y2="76" class="ring-split"/><text x="40" y="46" text-anchor="middle" class="ring-grade">${g}</text></svg>`;
+    };
+    let body = `<div class="ring-key"><svg viewBox="0 0 80 80" width="92" height="92" aria-hidden="true">` +
+      LAYERS.map((l, i) => `<path class="arc k-unknown" pathLength="1" d="M${pt(30, i * 45 + 4)} A30 30 0 0 1 ${pt(30, (i + 1) * 45 - 4)}"/><text x="${pt(30, i * 45 + 22.5).split(" ")[0]}" y="${+pt(30, i * 45 + 22.5).split(" ")[1] + 3}" text-anchor="middle" class="ring-num">${i + 1}</text>`).join("") +
+      `<line x1="40" y1="4" x2="40" y2="76" class="ring-split"/></svg>` +
+      `<div class="small"><strong>How to read a ring.</strong> Eight arcs, one per protection, clockwise from the top. ` +
+      `<strong>Right half (1–4)</strong> keeps messages secret: ${LAYERS.slice(0, 4).map((l) => esc((PLAIN[l.id] || l.name).toLowerCase())).join(", ")}. ` +
+      `<strong>Left half (5–8)</strong> stops impersonation: ${LAYERS.slice(4).map((l) => esc((PLAIN[l.id] || l.name).toLowerCase())).join(", ")}. ` +
+      `A fully green ring would be fully quantum-safe. The letter is the grade.</div></div><div class="rings">`;
+    for (const { a, g } of [...graded].sort((x, y) => "ABCDU".indexOf(x.g) - "ABCDU".indexOf(y.g) || x.a.name.localeCompare(y.a.name)))
+      body += `<button type="button" class="ringcard" data-app="${esc(a.id)}" aria-label="${esc(a.name)}, grade ${g}: ${esc(GN[g])}. Open report card">${ring(a, g)}<span class="ring-name">${esc(a.name)}</span><span class="ring-sub">${esc(GN[g])}</span></button>`;
     body += `</div>`;
-    frame($("grade-chart"), "Where each app stands",
-      "Every app, grouped by its grade. Click an app for its full report card.", "", body,
+    frame($("grade-chart"), "Every app at a glance",
+      "One ring per app. Hover an arc to see what it is; click a ring for the full report card.", legendHtml(KEYS), body,
       `<table class="plain"><thead><tr><th>Grade</th><th>Apps</th><th>Which</th></tr></thead><tbody>${Object.keys(GN).map((g) => `<tr><td>${g} · ${esc(GN[g])}</td><td>${by[g].length}</td><td>${esc(by[g].map((a) => a.name).join(", "))}</td></tr>`).join("")}</tbody></table>`);
   }
 
