@@ -298,20 +298,26 @@ def pick_splits(splits: list[str], abilist: str) -> list[str]:
     return rest
 
 
-def cmd_run():
+def cmd_run(only=None, skip=()):
     state = json.loads((WORK / "state.json").read_text(encoding="utf-8"))
     pcaps = WORK / "pcap"
     pcaps.mkdir(exist_ok=True)
     abi = adb("shell", "getprop", "ro.product.cpu.abilist").stdout.strip()
-    state["emulator"] = {"abis": abi, "sdk": adb("shell", "getprop", "ro.build.version.sdk").stdout.strip(),
-                         "image": adb("shell", "getprop", "ro.build.fingerprint").stdout.strip()}
-    log("emulator", state["emulator"])
+    em = {"abis": abi, "sdk": adb("shell", "getprop", "ro.build.version.sdk").stdout.strip(),
+          "image": adb("shell", "getprop", "ro.build.fingerprint").stdout.strip()}
+    log("emulator", em)
     route = sh("ip", "route", "show", "default").stdout.split()
     iface = route[route.index("dev") + 1] if "dev" in route else "eth0"
-    state["emulator"]["capture_interface"] = iface
+    em["capture_interface"] = iface
+    if "emulator" in state:                      # a second emulator image in the same run
+        state.setdefault("other_emulators", []).append(em)
+    else:
+        state["emulator"] = em
     for app, rec in state["apps"].items():
+        if (only and app not in only) or app in skip:
+            continue
         apk = WORK / f"{app}.apk"
-        run = rec["run"] = {"started": now()}
+        run = rec["run"] = {"started": now(), "emulator_image": em["image"]}
         if not apk.exists() or not rec.get("apk", {}).get("ok"):
             run["error"] = "no APK"
             continue
@@ -561,6 +567,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("step", choices=["fetch", "run", "finish"])
     ap.add_argument("--apps", default="all")
+    ap.add_argument("--skip", default="", help="run step: apps to leave for another emulator image")
     a = ap.parse_args()
     if a.step == "fetch":
         apps = list(SOURCES) if a.apps in ("", "all") else [x.strip() for x in a.apps.split(",") if x.strip() in SOURCES]
@@ -568,7 +575,8 @@ def main():
     elif a.step == "run":
         if not shutil.which("adb"):
             sys.exit("adb not found: run this step inside the emulator job")
-        cmd_run()
+        only = None if a.apps in ("", "all") else {x.strip() for x in a.apps.split(",")}
+        cmd_run(only, {x.strip() for x in a.skip.split(",") if x.strip()})
     else:
         cmd_finish()
 

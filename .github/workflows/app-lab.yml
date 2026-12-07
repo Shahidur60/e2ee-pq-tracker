@@ -61,7 +61,20 @@ jobs:
           arch: x86_64
           disable-animations: true
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot-save
-          script: LAB_ONBOARD=${{ github.event.inputs.onboard || vars.LAB_ONBOARD || '0' }} python scanner/lab.py run
+          script: LAB_ONBOARD=${{ github.event.inputs.onboard || vars.LAB_ONBOARD || '0' }} python scanner/lab.py run --skip google-messages
+
+      # The Google image above ships its own 2023 build of Google Messages, signed with a different key, so
+      # Android refuses the current Play build there. A plain Android image has no Messages preinstalled.
+      - name: Run Google Messages on a plain Android image
+        if: hashFiles('lab-work/google-messages.apk') != ''
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          target: default
+          arch: x86_64
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot-save
+          script: LAB_ONBOARD=${{ github.event.inputs.onboard || vars.LAB_ONBOARD || '0' }} python scanner/lab.py run --apps google-messages
 
       - name: Read the recordings and check certificate chains
         run: python scanner/lab.py finish
