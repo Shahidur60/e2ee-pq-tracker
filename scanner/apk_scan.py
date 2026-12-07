@@ -227,10 +227,17 @@ def signing_block_certs(path: Path) -> dict:
 
 
 # ------------------------------------------------------------ main scan
-def scan_apk(url: str, ua: str) -> dict:
+HOST_IN_CODE = re.compile(rb"https?://([a-z0-9](?:[a-z0-9-]{0,62}\.)+[a-z]{2,24})(?=[/:\"'\s\x00?]|$)")
+HOST_NOISE = re.compile(r"(^|\.)(schemas\.android\.com|w3\.org|apache\.org|xmlpull\.org|ns\.adobe\.com|purl\.org|example\.(com|org|net)|"
+                        r"localhost|github\.com|googlesource\.com|json-schema\.org|xml\.org|xmlsoap\.org|ietf\.org|mozilla\.org|"
+                        r"openid\.net|opensource\.org|creativecommons\.org|unicode\.org|ogp\.me)$")
+
+
+def scan_apk(url: str, ua: str, keep: Path | None = None) -> dict:
+    """Static scan. With keep, the APK is saved there (for running it in an emulator)."""
     res: dict = {"url": url, "ok": False}
     with tempfile.TemporaryDirectory(prefix="apk-") as td:
-        apk = Path(td) / "app.apk"
+        apk = keep or Path(td) / "app.apk"
         try:
             res["download"] = download(url, ua, apk)
             z = zipfile.ZipFile(apk)
@@ -269,6 +276,7 @@ def scan_apk(url: str, ua: str) -> dict:
         pq = {k: {"dex": 0, "native": 0, "examples": []} for k in PQ_TERMS}
         cl = {k: {"dex": 0, "native": 0} for k in CLASSICAL_TERMS}
         libs: dict = {}
+        hosts: dict = {}
         so_names = "\n".join(so).encode()
         for lib, (pats, note) in LIBRARIES.items():
             if any(re.search(p, so_names, re.I) for p in pats):
@@ -296,6 +304,10 @@ def scan_apk(url: str, ua: str) -> dict:
                 c = len(re.findall(pat, low))
                 if c:
                     cl[k][kind] += c
+            for hm in HOST_IN_CODE.finditer(low):
+                h = hm.group(1).decode()
+                if not HOST_NOISE.search(h):
+                    hosts[h] = hosts.get(h, 0) + 1
             if kind == "dex":
                 for lib, (pats, note) in LIBRARIES.items():
                     if any(re.search(p, blob, re.I) for p in pats):
@@ -306,6 +318,8 @@ def scan_apk(url: str, ua: str) -> dict:
         res["libraries"] = libs
         res["pq_terms"] = {k: v for k, v in pq.items() if v["dex"] or v["native"]}
         res["classical_terms"] = {k: v for k, v in cl.items() if v["dex"] or v["native"]}
+        # server names written in the code (https:// links), most frequent first
+        res["hosts_in_code"] = [h for h, _ in sorted(hosts.items(), key=lambda kv: (-kv[1], kv[0]))[:40]]
         res["ok"] = True
     return res
 

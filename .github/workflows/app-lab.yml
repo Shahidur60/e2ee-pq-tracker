@@ -1,0 +1,82 @@
+name: App lab
+
+# Measures the real Android apps every day: downloads each official APK, reads it,
+# runs it in an Android emulator (no account) and records which key exchange the app
+# and its servers actually negotiate. See scanner/lab.py.
+
+on:
+  schedule:
+    - cron: "41 7 * * *"   # every day at 07:41 UTC, after the daily scan
+  workflow_dispatch:
+    inputs:
+      apps:
+        description: "Apps to test (comma separated ids, or all)"
+        default: "all"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: app-lab
+  cancel-in-progress: false
+
+jobs:
+  lab:
+    runs-on: ubuntu-latest
+    timeout-minutes: 100
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Enable KVM (hardware acceleration for the emulator)
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+
+      - name: Install tshark
+        run: |
+          echo "wireshark-common wireshark-common/install-setuid boolean false" | sudo debconf-set-selections
+          sudo apt-get update -q
+          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -q tshark
+          tshark --version | head -1
+
+      - name: Download and read the APKs
+        run: python scanner/lab.py fetch --apps "${{ github.event.inputs.apps || 'all' }}"
+
+      - name: Run each app in an Android emulator and record its traffic
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot-save
+          script: python scanner/lab.py run
+
+      - name: Read the recordings and check certificate chains
+        run: python scanner/lab.py finish
+
+      - name: Keep recordings and screenshots for 14 days
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lab-recordings
+          path: |
+            lab-work/pcap/
+            lab-work/*.png
+            lab-work/state.json
+          retention-days: 14
+
+      - name: Commit results
+        run: |
+          git config user.name "e2ee-pq-tracker bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/lab
+          git diff --cached --quiet && exit 0
+          git commit -m "App lab results $(date -u +%F)"
+          for i in 1 2 3; do git pull --rebase -q && git push -q && exit 0; sleep 5; done
+          exit 1

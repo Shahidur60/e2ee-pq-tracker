@@ -1,0 +1,403 @@
+"""App lab: measure the real Android apps, not their documents.
+
+Runs daily in GitHub Actions (.github/workflows/app-lab.yml), in three steps:
+
+  fetch   download each app's official APK and scan it (signing keys, post-quantum
+          code, libraries, server names written in the code)
+  run     inside an Android emulator: install each app, launch it, and record its
+          network traffic for LAUNCH_SECONDS (no account, no phone number)
+  finish  read the recordings with tshark: for every TLS/QUIC connection the app
+          made, which key-exchange groups the app offered and which one the server
+          picked (both are sent unencrypted); then fetch each server's certificate
+          chain and flag CA keys on P-256, which Chrome stops trusting on 15 March 2027
+
+What this can and cannot see: it measures the app's own transport (layer L1) and its
+shipped code. End-to-end layers (L2-L8) need a registered account and stay out of reach.
+
+Local use:  python scanner/lab.py fetch --apps signal   (then run/finish need adb/tshark)
+"""
+from __future__ import annotations
+
+import argparse
+import datetime as dt
+import json
+import re
+import shutil
+import subprocess
+import sys
+import time
+import urllib.request
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from apk_scan import scan_apk  # noqa: E402
+
+ROOT = Path(__file__).resolve().parent.parent
+WORK = ROOT / "lab-work"                    # scratch space between steps (not committed)
+OUT = ROOT / "data" / "lab"
+UA = "e2ee-pq-tracker-lab/0.1 (+https://github.com/Shahidur60/e2ee-pq-tracker; research, one download per app per day)"
+LAUNCH_SECONDS = 75
+CHROME_P256_DISTRUST = "2027-03-15T00:00:00Z"
+
+# Official sources only: the vendor's own site, its GitHub releases, or F-Droid (marked).
+SOURCES = {
+    "signal":   {"kind": "vendor site", "pkg": "org.thoughtcrime.securesms", "json": "https://updates.signal.org/android/latest.json"},
+    "whatsapp": {"kind": "vendor site", "pkg": "com.whatsapp", "url": "https://www.whatsapp.com/android/current/WhatsApp.apk"},
+    "telegram": {"kind": "vendor site", "pkg": "org.telegram.messenger.web", "url": "https://telegram.org/dl/android/apk"},
+    "simplex":  {"kind": "vendor GitHub", "pkg": "chat.simplex.app", "github": "simplex-chat/simplex-chat", "asset": r"^simplex\.apk$"},
+    "session":  {"kind": "vendor GitHub", "pkg": "network.loki.messenger", "github": "session-foundation/session-android", "asset": r"universal-play-release\.apk$"},
+    "element":  {"kind": "vendor GitHub", "pkg": "io.element.android.x", "github": "element-hq/element-x-android", "asset": r"fdroid-x86_64-release-signed\.apk$|^\d+\.apk$"},
+    "wire":     {"kind": "vendor GitHub", "pkg": "com.wire", "github": "wireapp/wire-android", "asset": r"prod-compatrelease\.apk$"},
+    "threema":  {"kind": "F-Droid build (Threema Libre)", "pkg": "ch.threema.app.libre", "fdroid": "ch.threema.app.libre"},
+    "briar":    {"kind": "F-Droid build", "pkg": "org.briarproject.briar.android", "fdroid": "org.briarproject.briar.android"},
+}
+NO_DIRECT_APK = {
+    "messenger": "Only distributed through app stores.",
+    "google-messages": "Only distributed through Google Play.",
+    "imessage": "Apple platforms only; no Android app.",
+    "viber": "No official direct download.",
+    "discord": "Only distributed through app stores.",
+}
+
+# TLS named groups (IANA). Post-quantum ones contain ML-KEM / Kyber.
+GROUPS = {
+    0x0017: "secp256r1", 0x0018: "secp384r1", 0x0019: "secp521r1", 0x001D: "x25519", 0x001E: "x448",
+    0x0100: "ffdhe2048", 0x0101: "ffdhe3072",
+    0x0200: "MLKEM512", 0x0201: "MLKEM768", 0x0202: "MLKEM1024",
+    0x11EB: "SecP256r1MLKEM768", 0x11EC: "X25519MLKEM768", 0x11ED: "SecP384r1MLKEM1024",
+    0x6399: "X25519Kyber768Draft00", 0x639A: "SecP256r1Kyber768Draft00",
+}
+PQ_GROUP = re.compile(r"mlkem|kyber", re.I)
+# Android/emulator background traffic, not the app's
+SYSTEM_HOST = re.compile(r"(^|\.)(connectivitycheck\.gstatic\.com|android\.clients\.google\.com|time\.android\.com|"
+                         r"www\.google\.com|clients\d?\.google\.com|play\.googleapis\.com|android\.googleapis\.com|"
+                         r"gstatic\.com|ntp\.org|dl\.google\.com)$")
+
+
+def log(*a):
+    print("[lab]", *a, flush=True)
+
+
+def get(url: str, timeout: int = 30) -> bytes:
+    req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "application/json,*/*"})
+    with urllib.request.urlopen(req, timeout=timeout) as r:
+        return r.read()
+
+
+def resolve(app: str, s: dict) -> str:
+    if "url" in s:
+        return s["url"]
+    if "json" in s:
+        return json.loads(get(s["json"]))["url"]
+    if "github" in s:
+        rel = json.loads(get(f"https://api.github.com/repos/{s['github']}/releases/latest"))
+        for a in rel.get("assets", []):
+            if re.search(s["asset"], a["name"]):
+                return a["browser_download_url"]
+        raise RuntimeError(f"no APK asset matching {s['asset']} in {rel.get('tag_name')}")
+    if "fdroid" in s:
+        meta = json.loads(get(f"https://f-droid.org/api/v1/packages/{s['fdroid']}"))
+        return f"https://f-droid.org/repo/{s['fdroid']}_{meta['suggestedVersionCode']}.apk"
+    raise RuntimeError("no source")
+
+
+def sh(*cmd, timeout=120, check=False, input=None) -> subprocess.CompletedProcess:
+    return subprocess.run(list(cmd), capture_output=True, text=True, timeout=timeout, check=check, input=input)
+
+
+def now() -> str:
+    return dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")
+
+
+# ---------------------------------------------------------------- step 1: fetch
+def cmd_fetch(apps: list[str]):
+    WORK.mkdir(exist_ok=True)
+    state = {"started": now(), "apps": {}}
+    for app in apps:
+        s = SOURCES[app]
+        rec = {"source": {"kind": s["kind"]}, "pkg": s["pkg"]}
+        try:
+            url = resolve(app, s)
+            rec["source"]["url"] = url
+            log(app, "download", url[:100])
+            res = scan_apk(url, UA, keep=WORK / f"{app}.apk")
+            rec["apk"] = {k: res.get(k) for k in ("ok", "error", "download", "manifest", "signing", "files", "libraries",
+                                                  "pq_terms", "classical_terms", "hosts_in_code")}
+            if res.get("download"):
+                rec["apk"]["download"].pop("final_url", None)        # signed CDN links expire; keep the stable one
+            pkg = (res.get("manifest") or {}).get("package")
+            if pkg:
+                rec["pkg"] = pkg
+        except Exception as e:  # noqa: BLE001
+            rec["apk"] = {"ok": False, "error": f"{type(e).__name__}: {e}"[:200]}
+        log(app, "apk ok" if rec["apk"].get("ok") else f"apk failed: {rec['apk'].get('error')}")
+        state["apps"][app] = rec
+    (WORK / "state.json").write_text(json.dumps(state, indent=1), encoding="utf-8")
+
+
+# ---------------------------------------------------------------- step 2: run (inside the emulator job)
+def adb(*args, timeout=120):
+    return sh("adb", *args, timeout=timeout)
+
+
+def cmd_run():
+    state = json.loads((WORK / "state.json").read_text(encoding="utf-8"))
+    pcaps = WORK / "pcap"
+    pcaps.mkdir(exist_ok=True)
+    abi = adb("shell", "getprop", "ro.product.cpu.abilist").stdout.strip()
+    state["emulator"] = {"abis": abi, "sdk": adb("shell", "getprop", "ro.build.version.sdk").stdout.strip(),
+                         "image": adb("shell", "getprop", "ro.build.fingerprint").stdout.strip()}
+    log("emulator", state["emulator"])
+    for app, rec in state["apps"].items():
+        apk = WORK / f"{app}.apk"
+        run = rec["run"] = {"started": now()}
+        if not apk.exists() or not rec.get("apk", {}).get("ok"):
+            run["error"] = "no APK"
+            continue
+        r = adb("install", "-r", "-g", str(apk), timeout=300)
+        run["install"] = (r.stdout + r.stderr).strip()[-300:]
+        if "Success" not in r.stdout:
+            run["error"] = "install failed"
+            log(app, "install failed", run["install"])
+            continue
+        pcap = pcaps / f"{app}.pcap"
+        adb("emu", "network", "capture", "start", str(pcap))
+        t0 = time.time()
+        launch = adb("shell", "monkey", "-p", rec["pkg"], "-c", "android.intent.category.LAUNCHER", "1")
+        run["launched"] = "Events injected: 1" in launch.stdout
+        time.sleep(LAUNCH_SECONDS)
+        top = adb("shell", "dumpsys", "activity", "activities").stdout
+        m = re.search(r"mResumedActivity: .*? ([\w.]+/[\w.$]+)", top) or re.search(r"topResumedActivity=.*? ([\w.]+/[\w.$]+)", top)
+        run["foreground"] = m.group(1) if m else ""
+        run["crashed"] = bool(re.search(rf"\b{re.escape(rec['pkg'])}\b", adb("logcat", "-d", "-b", "crash").stdout))
+        adb("emu", "network", "capture", "stop")
+        run["seconds"] = round(time.time() - t0)
+        shot = WORK / f"{app}.png"
+        with shot.open("wb") as f:
+            subprocess.run(["adb", "exec-out", "screencap", "-p"], stdout=f, timeout=30)
+        adb("uninstall", rec["pkg"], timeout=120)
+        adb("logcat", "-c")
+        log(app, "ran", run)
+    (WORK / "state.json").write_text(json.dumps(state, indent=1), encoding="utf-8")
+
+
+# ---------------------------------------------------------------- step 3: finish
+def _ints(v: str) -> list[int]:
+    out = []
+    for x in filter(None, re.split(r"[,;]", v or "")):
+        x = x.strip()
+        try:
+            out.append(int(x, 16) if x.lower().startswith("0x") else int(x))
+        except ValueError:
+            pass
+    return out
+
+
+def _gname(g: int) -> str:
+    if 0x0A0A <= g <= 0xFAFA and (g & 0x0F0F) == 0x0A0A:
+        return ""                                  # GREASE values, ignore
+    return GROUPS.get(g, f"0x{g:04x}")
+
+
+def tshark_fields(pcap: Path, display_filter: str, fields: list[str]) -> list[list[str]]:
+    known = set(sh("tshark", "-G", "fields", timeout=120).stdout.split("\t")) if not hasattr(tshark_fields, "known") else tshark_fields.known
+    tshark_fields.known = known
+    use = [f for f in fields if f in known]
+    args = ["tshark", "-n", "-r", str(pcap), "-Y", display_filter, "-T", "fields", "-E", "separator=|", "-E", "occurrence=a", "-E", "aggregator=,"]
+    for f in use:
+        args += ["-e", f]
+    r = sh(*args, timeout=300)
+    rows = []
+    for line in r.stdout.splitlines():
+        parts = line.split("|")
+        row = dict(zip(use, parts))
+        rows.append([row.get(f, "") for f in fields])
+    return rows
+
+
+def analyse(pcap: Path) -> dict:
+    # DNS answers: IP -> name, so connections without SNI still get a name
+    names: dict = {}
+    for qname, a, aaaa in tshark_fields(pcap, "dns.flags.response==1", ["dns.qry.name", "dns.a", "dns.aaaa"]):
+        for ip in filter(None, (a + "," + aaaa).split(",")):
+            names.setdefault(ip, qname.split(",")[0])
+    hs = tshark_fields(pcap, "tls.handshake.type==1 || tls.handshake.type==2",
+                       ["tcp.stream", "udp.stream", "ip.dst", "ipv6.dst", "ip.src", "ipv6.src", "tcp.dstport", "udp.dstport",
+                        "tls.handshake.type", "tls.handshake.extensions_server_name",
+                        "tls.handshake.extensions_supported_group", "tls.handshake.extensions_key_share_group",
+                        "tls.handshake.extensions.supported_version"])
+    conns: dict = {}
+    for ts, us, dst, dst6, src, src6, tport, uport, htype, sni, supp, ks, ver in hs:
+        key = ("tcp" + ts) if ts else ("udp" + us)
+        types = htype.split(",")
+        c = conns.setdefault(key, {"proto": "QUIC" if us and not ts else "TLS", "sni": "", "ip": "", "port": "",
+                                   "offered": [], "key_shares": [], "selected": "", "versions": ""})
+        if "1" in types:
+            c["ip"] = dst or dst6
+            c["port"] = tport or uport
+            c["sni"] = sni.split(",")[0] or names.get(c["ip"], "")
+            c["offered"] = [n for n in map(_gname, _ints(supp)) if n]
+            c["key_shares"] = [n for n in map(_gname, _ints(ks)) if n]
+            c["versions"] = ver
+        if "2" in types:
+            sel = [n for n in map(_gname, _ints(ks)) if n]
+            c["selected"] = sel[-1] if sel else ""
+    tls = []
+    seen = set()
+    for c in conns.values():
+        if not c["ip"]:
+            continue
+        c["pq_offered"] = any(PQ_GROUP.search(g) for g in c["offered"] + c["key_shares"])
+        c["pq_selected"] = bool(PQ_GROUP.search(c["selected"]))
+        c["system"] = bool(SYSTEM_HOST.search(c["sni"] or ""))
+        sig = (c["sni"], c["port"], tuple(c["offered"]), c["selected"], c["proto"])
+        if sig in seen:
+            continue
+        seen.add(sig)
+        tls.append(c)
+    # TCP connections that never sent a TLS ClientHello: another protocol (MTProto, Noise, XMPP, ...)
+    syn = tshark_fields(pcap, "tcp.flags.syn==1 && tcp.flags.ack==0", ["tcp.stream", "ip.dst", "ipv6.dst", "tcp.dstport"])
+    tls_streams = {k[3:] for k in conns if k.startswith("tcp")}
+    other: dict = {}
+    for stream, dst, dst6, port in syn:
+        if stream in tls_streams or port == "53":
+            continue
+        ip = dst or dst6
+        k = (names.get(ip, ip), port)
+        other[k] = other.get(k, 0) + 1
+    # did the stream carry data at all (SYN only = blocked/failed)?
+    return {"tls": sorted(tls, key=lambda c: (c["system"], c["sni"])),
+            "other_tcp": [{"host": h, "port": p, "connections": n} for (h, p), n in sorted(other.items())],
+            "dns_names": sorted(set(names.values()))[:60]}
+
+
+# ---- certificate chains (Chrome P-256 CA distrust)
+def _cert_key(pem: str) -> dict:
+    t = sh("openssl", "x509", "-noout", "-subject", "-issuer", "-text", input=pem, timeout=20).stdout
+    subj = re.search(r"^subject=(.*)$", t, re.M)
+    iss = re.search(r"^issuer=(.*)$", t, re.M)
+    bits = re.search(r"Public-Key: \((\d+) bit\)", t)
+    curve = re.search(r"NIST CURVE: (\S+)", t) or re.search(r"ASN1 OID: (\S+)", t)
+    algo = re.search(r"Public Key Algorithm: (\S+)", t)
+    a = (algo.group(1) if algo else "")
+    kind = "EC " + (curve.group(1) if curve else "") if "ec" in a.lower() else ("RSA" if "rsa" in a.lower() else a)
+    return {"subject": subj.group(1).strip() if subj else "", "issuer": iss.group(1).strip() if iss else "",
+            "key": kind.replace("prime256v1", "P-256").replace("secp384r1", "P-384"), "bits": int(bits.group(1)) if bits else None}
+
+
+_ROOTS: dict | None = None
+
+
+def roots() -> dict:
+    """Subject -> key, from the system trust store (Mozilla-based; close to Chrome's root store)."""
+    global _ROOTS
+    if _ROOTS is None:
+        _ROOTS = {}
+        bundle = Path("/etc/ssl/certs/ca-certificates.crt")
+        if bundle.exists():
+            for pem in re.findall(r"-----BEGIN CERTIFICATE-----.+?-----END CERTIFICATE-----", bundle.read_text(), re.S):
+                k = _cert_key(pem)
+                _ROOTS[k["subject"]] = k
+    return _ROOTS
+
+
+def chain(host: str, port: str = "443") -> dict:
+    try:
+        r = sh("openssl", "s_client", "-connect", f"{host}:{port}", "-servername", host, "-showcerts",
+               input="", timeout=25)
+    except subprocess.TimeoutExpired:
+        return {"error": "timeout"}
+    pems = re.findall(r"-----BEGIN CERTIFICATE-----.+?-----END CERTIFICATE-----", r.stdout, re.S)
+    if not pems:
+        return {"error": "no certificate"}
+    certs = [_cert_key(p) for p in pems]
+    leaf, cas = certs[0], certs[1:]
+    root = roots().get(cas[-1]["issuer"] if cas else leaf["issuer"])
+    ca_keys = [c["key"] for c in cas] + ([root["key"]] if root else [])
+    return {"leaf_key": leaf["key"], "leaf_issuer": leaf["issuer"],
+            "chain": [{"subject": c["subject"], "key": c["key"]} for c in cas] + ([{"subject": root["subject"], "key": root["key"], "root": True}] if root else []),
+            "p256_ca": any(k.endswith("P-256") for k in ca_keys),
+            "root_found": bool(root)}
+
+
+def cmd_finish():
+    state = json.loads((WORK / "state.json").read_text(encoding="utf-8"))
+    hosts_to_check: set = set()
+    for app, rec in state["apps"].items():
+        pcap = WORK / "pcap" / f"{app}.pcap"
+        if pcap.exists() and pcap.stat().st_size > 0:
+            rec["traffic"] = analyse(pcap)
+            rec["traffic"]["pcap_bytes"] = pcap.stat().st_size
+            for c in rec["traffic"]["tls"]:
+                if c["sni"] and not c["system"] and c["proto"] == "TLS":
+                    hosts_to_check.add((c["sni"], c["port"] or "443"))
+        rec["summary"] = summarise(rec)
+    for app, extra in NO_DIRECT_APK.items():
+        state["apps"][app] = {"source": {"kind": "none"}, "not_measured": extra}
+    chains = {}
+    for host, port in sorted(hosts_to_check):
+        chains[f"{host}:{port}"] = chain(host, port)
+        log("chain", host, chains[f"{host}:{port}"].get("p256_ca"))
+    for rec in state["apps"].values():
+        s = rec.get("summary")
+        if s:
+            hs = [f"{c['sni']}:{c['port'] or '443'}" for c in rec.get("traffic", {}).get("tls", []) if not c["system"] and c["proto"] == "TLS" and c["sni"]]
+            s["p256_ca_hosts"] = sorted({h.split(":")[0] for h in hs if chains.get(h, {}).get("p256_ca")})
+    out = {"generated": now(), "started": state.get("started"), "emulator": state.get("emulator", {}),
+           "launch_seconds": LAUNCH_SECONDS, "chrome_p256_distrust": CHROME_P256_DISTRUST,
+           "apps": state["apps"], "chains": chains}
+    OUT.mkdir(parents=True, exist_ok=True)
+    (OUT / "latest.json").write_text(json.dumps(out, indent=1, ensure_ascii=False), encoding="utf-8")
+    # daily history for trends
+    hist_p = OUT / "history.json"
+    hist = json.loads(hist_p.read_text(encoding="utf-8")) if hist_p.exists() else []
+    day = out["generated"][:10]
+    hist = [h for h in hist if h.get("date") != day]
+    hist.append({"date": day, "apps": {a: r["summary"] for a, r in state["apps"].items() if r.get("summary")}})
+    hist_p.write_text(json.dumps(hist[-400:], indent=1), encoding="utf-8")
+    log("wrote", OUT / "latest.json")
+
+
+def summarise(rec: dict) -> dict:
+    apk = rec.get("apk") or {}
+    sig = apk.get("signing") or {}
+    keys = {}
+    for scheme, certs in sig.items():
+        if isinstance(certs, list):
+            for c in certs:
+                k = f"{c.get('public_key', '').replace('rsaEncryption', 'RSA').replace('id-ecPublicKey', 'EC')} {c.get('key_bits', '')}".strip()
+                keys.setdefault(c.get("sha256"), {"key": k, "schemes": []})["schemes"].append(scheme)
+    tls = [c for c in (rec.get("traffic") or {}).get("tls", []) if not c["system"]]
+    run = rec.get("run") or {}
+    return {
+        "version": (apk.get("manifest") or {}).get("versionName"),
+        "apk_ok": bool(apk.get("ok")),
+        "ran": bool(run.get("launched")) and not run.get("error"),
+        "run_error": run.get("error", ""),
+        "app_tls": len(tls),
+        "app_tls_pq_offered": sum(c["pq_offered"] for c in tls),
+        "app_tls_pq_selected": sum(c["pq_selected"] for c in tls),
+        "other_tcp": len((rec.get("traffic") or {}).get("other_tcp", [])),
+        "signing_keys": list(keys.values()),
+        "pq_code": sorted((apk.get("pq_terms") or {}).keys()),
+    }
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("step", choices=["fetch", "run", "finish"])
+    ap.add_argument("--apps", default="all")
+    a = ap.parse_args()
+    if a.step == "fetch":
+        apps = list(SOURCES) if a.apps in ("", "all") else [x.strip() for x in a.apps.split(",") if x.strip() in SOURCES]
+        cmd_fetch(apps)
+    elif a.step == "run":
+        if not shutil.which("adb"):
+            sys.exit("adb not found: run this step inside the emulator job")
+        cmd_run()
+    else:
+        cmd_finish()
+
+
+if __name__ == "__main__":
+    main()
