@@ -1,229 +1,1432 @@
 {
   "updated": "2026-12-06",
   "layers": [
-    {"id": "L1", "name": "Transport", "group": "secrecy", "question": "Is the app-to-server connection post-quantum (TLS with ML-KEM, or a post-quantum Noise handshake)?"},
-    {"id": "L2", "name": "Session setup", "group": "secrecy", "question": "Is the first end-to-end key agreement post-quantum (PQXDH, PQ3, a PQ MLS cipher suite)?"},
-    {"id": "L3", "name": "Ratchet", "group": "secrecy", "question": "Does the ongoing ratchet keep mixing in post-quantum secrets (SPQR, PQ3 rekeying, PQ double ratchet)?"},
-    {"id": "L4", "name": "History and backup", "group": "secrecy", "question": "Are device-to-device history sync and encrypted backups post-quantum?"},
-    {"id": "L5", "name": "Identity keys", "group": "auth", "question": "Are long-term identity keys and the signatures over them post-quantum?"},
-    {"id": "L6", "name": "Verification", "group": "auth", "question": "Does the safety number or QR verification cover post-quantum identity material, so that a quantum attacker cannot pass it?"},
-    {"id": "L7", "name": "Device linking", "group": "auth", "question": "Is adding a new device (QR or code linking) authenticated with post-quantum crypto?"},
-    {"id": "L8", "name": "Key directory", "group": "auth", "question": "Are key-transparency or key-directory signatures post-quantum?"}
+    {
+      "id": "L1",
+      "name": "Transport",
+      "group": "secrecy",
+      "question": "Is the app-to-server connection post-quantum (TLS with ML-KEM, or a post-quantum Noise handshake)?"
+    },
+    {
+      "id": "L2",
+      "name": "Session setup",
+      "group": "secrecy",
+      "question": "Is the first end-to-end key agreement post-quantum (PQXDH, PQ3, a PQ MLS cipher suite)?"
+    },
+    {
+      "id": "L3",
+      "name": "Ratchet",
+      "group": "secrecy",
+      "question": "Does the ongoing ratchet keep mixing in post-quantum secrets (SPQR, PQ3 rekeying, PQ double ratchet)?"
+    },
+    {
+      "id": "L4",
+      "name": "History and backup",
+      "group": "secrecy",
+      "question": "Are device-to-device history sync and encrypted backups post-quantum?"
+    },
+    {
+      "id": "L5",
+      "name": "Identity keys",
+      "group": "auth",
+      "question": "Are long-term identity keys and the signatures over them post-quantum?"
+    },
+    {
+      "id": "L6",
+      "name": "Verification",
+      "group": "auth",
+      "question": "Does the safety number or QR verification cover post-quantum identity material, so that a quantum attacker cannot pass it?"
+    },
+    {
+      "id": "L7",
+      "name": "Device linking",
+      "group": "auth",
+      "question": "Is adding a new device (QR or code linking) authenticated with post-quantum crypto?"
+    },
+    {
+      "id": "L8",
+      "name": "Key directory",
+      "group": "auth",
+      "question": "Are key-transparency or key-directory signatures post-quantum?"
+    }
   ],
   "sources": {
-    "wa-wp": {"title": "WhatsApp Encryption Overview, v10 (Oct 30, 2026)", "url": "https://www.whatsapp.com/security/WhatsApp-Security-Whitepaper.pdf"},
-    "eff-2026": {"title": "EFF: What This Week's Cryptography News Means for You (Dec 3, 2026)", "url": "https://www.eff.org/deeplinks/2026/12/what-weeks-cryptography-news-means-you"},
-    "signal-pqxdh": {"title": "Signal PQXDH specification", "url": "https://signal.org/docs/specifications/pqxdh/"},
-    "signal-dr": {"title": "Signal Double Ratchet specification (Triple Ratchet with SPQR)", "url": "https://signal.org/docs/specifications/doubleratchet/"},
-    "codaspy24": {"title": "Alatawi and Saxena, Automating Key Fingerprint Comparisons in Secure Mobile Messaging Apps, CODASPY 2024", "url": "https://doi.org/10.1145/3626232.3653251"},
-    "apple-psg": {"title": "Apple Platform Security guide", "url": "https://help.apple.com/pdf/security/en_US/apple-platform-security-guide.pdf"},
-    "messenger-wp": {"title": "Messenger End-to-End Encryption Overview (Dec 2023)", "url": "https://engineering.fb.com/wp-content/uploads/2023/12/MessengerEnd-to-endEncryptionOverview_12-6-2023.pdf"},
-    "gmsg-wp": {"title": "Google Messages E2EE technical paper", "url": "https://www.gstatic.com/messages/papers/messages_e2ee.pdf"},
-    "threema-wp": {"title": "Threema Cryptography Whitepaper", "url": "https://threema.com/assets/documents/threema-cryptography-whitepaper.pdf"},
-    "telegram-e2e": {"title": "Telegram end-to-end encryption (Secret Chats)", "url": "https://core.telegram.org/api/end-to-end"},
-    "matrix-spec": {"title": "Matrix Client-Server API specification", "url": "https://spec.matrix.org/latest/client-server-api/"},
-    "session-wp": {"title": "Session whitepaper (arXiv 2002.04609, 2020)", "url": "https://arxiv.org/abs/2002.04609"},
-    "simplex-pqdr": {"title": "SimpleX post-quantum double ratchet (pqdr.md)", "url": "https://github.com/simplex-chat/simplexmq/blob/stable/protocol/pqdr.md"}
+    "wa-wp": {
+      "title": "WhatsApp Encryption Overview, v10 (Oct 30, 2026)",
+      "url": "https://www.whatsapp.com/security/WhatsApp-Security-Whitepaper.pdf"
+    },
+    "eff-2026": {
+      "title": "EFF: What This Week's Cryptography News Means for You (Dec 3, 2026)",
+      "url": "https://www.eff.org/deeplinks/2026/12/what-weeks-cryptography-news-means-you"
+    },
+    "signal-pqxdh": {
+      "title": "Signal PQXDH specification",
+      "url": "https://signal.org/docs/specifications/pqxdh/"
+    },
+    "signal-dr": {
+      "title": "Signal Double Ratchet specification (Triple Ratchet with SPQR)",
+      "url": "https://signal.org/docs/specifications/doubleratchet/"
+    },
+    "codaspy24": {
+      "title": "Alatawi and Saxena, Automating Key Fingerprint Comparisons in Secure Mobile Messaging Apps, CODASPY 2024",
+      "url": "https://doi.org/10.1145/3626232.3653251"
+    },
+    "apple-psg": {
+      "title": "Apple Platform Security guide",
+      "url": "https://help.apple.com/pdf/security/en_US/apple-platform-security-guide.pdf"
+    },
+    "messenger-wp": {
+      "title": "Messenger End-to-End Encryption Overview (Dec 2023)",
+      "url": "https://engineering.fb.com/wp-content/uploads/2023/12/MessengerEnd-to-endEncryptionOverview_12-6-2023.pdf"
+    },
+    "gmsg-wp": {
+      "title": "Google Messages E2EE technical paper",
+      "url": "https://www.gstatic.com/messages/papers/messages_e2ee.pdf"
+    },
+    "threema-wp": {
+      "title": "Threema Cryptography Whitepaper",
+      "url": "https://threema.com/assets/documents/threema-cryptography-whitepaper.pdf"
+    },
+    "telegram-e2e": {
+      "title": "Telegram end-to-end encryption (Secret Chats)",
+      "url": "https://core.telegram.org/api/end-to-end"
+    },
+    "matrix-spec": {
+      "title": "Matrix Client-Server API specification",
+      "url": "https://spec.matrix.org/latest/client-server-api/"
+    },
+    "session-wp": {
+      "title": "Session whitepaper (arXiv 2002.04609, 2020)",
+      "url": "https://arxiv.org/abs/2002.04609"
+    },
+    "simplex-pqdr": {
+      "title": "SimpleX post-quantum double ratchet (pqdr.md)",
+      "url": "https://github.com/simplex-chat/simplexmq/blob/stable/protocol/pqdr.md"
+    },
+    "signal-signal-desktop-devicemessages-proto-prov": {
+      "title": "Signal-Desktop DeviceMessages.proto (ProvisionMessage)",
+      "url": "https://github.com/signalapp/Signal-Desktop/blob/v8.37.0/protos/DeviceMessages.proto#L42-L43"
+    },
+    "signal-libsignal-rust-provisioning-src-lib-rs": {
+      "title": "libsignal rust/provisioning/src/lib.rs",
+      "url": "https://github.com/signalapp/libsignal/blob/v0.109.1/rust/provisioning/src/lib.rs#L64-L66"
+    },
+    "signal-libsignal-rust-keytrans-src-vrf-rs": {
+      "title": "libsignal rust/keytrans/src/vrf.rs",
+      "url": "https://github.com/signalapp/libsignal/blob/v0.109.1/rust/keytrans/src/vrf.rs#L6"
+    },
+    "whatsapp-facebook-akd-akd-core-src-ecvrf-mod-rs": {
+      "title": "facebook/akd akd_core/src/ecvrf/mod.rs",
+      "url": "https://github.com/facebook/akd/blob/43a60ccf7dfdd8f4b628186410e871192adaf65b/akd_core/src/ecvrf/mod.rs#L19-L20"
+    },
+    "messenger-messenger-end-to-end-encryption-overview": {
+      "title": "Messenger End-to-End Encryption Overview (Dec 2023)",
+      "url": "https://engineering.fb.com/wp-content/uploads/2023/12/MessengerEnd-to-EndEncryptionOverview_12-6-2023.pdf"
+    },
+    "messenger-the-labyrinth-encrypted-message-storage-": {
+      "title": "The Labyrinth Encrypted Message Storage Protocol v2 (April 2026)",
+      "url": "https://engineering.fb.com/wp-content/uploads/2026/05/Minos-Updates-2026-Encrypted-Backups-White-Paper.pdf"
+    },
+    "messenger-key-transparency-comes-to-messenger-meta": {
+      "title": "Key Transparency Comes to Messenger (Meta Engineering, Nov 2025)",
+      "url": "https://engineering.fb.com/2025/11/20/security/key-transparency-comes-to-messenger/"
+    },
+    "telegram-mtproto-creating-an-authorization-key": {
+      "title": "MTProto: Creating an Authorization Key",
+      "url": "https://core.telegram.org/mtproto/auth_key"
+    },
+    "telegram-telegram-perfect-forward-secrecy-in-secr": {
+      "title": "Telegram: Perfect Forward Secrecy in Secret Chats",
+      "url": "https://core.telegram.org/api/end-to-end/pfs"
+    },
+    "telegram-telegram-faq-secret-chats": {
+      "title": "Telegram FAQ (Secret Chats)",
+      "url": "https://telegram.org/faq"
+    },
+    "threema-threema-cryptography-whitepaper-june-202": {
+      "title": "Threema Cryptography Whitepaper (June 2026), p.11",
+      "url": "https://threema.com/press-files/2_documentation/cryptography_whitepaper.pdf"
+    },
+    "element-matrix-client-server-api-v1-16-key-backu": {
+      "title": "Matrix Client-Server API v1.16: Key backup",
+      "url": "https://spec.matrix.org/v1.16/client-server-api/"
+    },
+    "wire-wireapp-core-crypto-cipher-suite-rs": {
+      "title": "wireapp/core-crypto cipher_suite.rs",
+      "url": "https://github.com/wireapp/core-crypto/blob/6a6a1666eea713818784f239951cf7b0d229f969/crypto-ffi/src/cipher_suite.rs#L18-L41"
+    },
+    "wire-wire-security-whitepaper-may-2025-p-14": {
+      "title": "Wire Security Whitepaper (May 2025), p.14",
+      "url": "https://wire.com/hubfs/Whitepapers/-wire-security-whitepaper.pdf"
+    },
+    "imessage-apple-platform-security-how-imessage-sen": {
+      "title": "Apple Platform Security: How iMessage sends and receives messages securely",
+      "url": "https://support.apple.com/guide/security/how-imessage-sends-and-receives-messages-sec70e68c949/web"
+    },
+    "imessage-apple-icloud-data-security-overview": {
+      "title": "Apple: iCloud data security overview",
+      "url": "https://support.apple.com/en-us/102651"
+    },
+    "imessage-apple-security-research-imessage-with-pq": {
+      "title": "Apple Security Research: iMessage with PQ3",
+      "url": "https://security.apple.com/blog/imessage-pq3/"
+    },
+    "imessage-apple-security-research-imessage-contact": {
+      "title": "Apple Security Research: iMessage Contact Key Verification",
+      "url": "https://security.apple.com/blog/imessage-contact-key-verification/"
+    },
+    "google-messages-android-google-cloud-key-vault-service-w": {
+      "title": "Android: Google Cloud Key Vault Service whitepaper",
+      "url": "https://developer.android.com/about/versions/pie/security/ckv-whitepaper"
+    },
+    "viber-viber-support-understanding-end-to-end-e": {
+      "title": "Viber Support: Understanding end-to-end encryption",
+      "url": "https://help.viber.com/hc/en-us/articles/8909167863453-End-to-end-encryption-in-chats"
+    },
+    "viber-viber-encryption-overview": {
+      "title": "Viber Encryption Overview",
+      "url": "https://www.viber.com/app/uploads/viber-encryption-overview.pdf"
+    },
+    "viber-viber-privacy-policy": {
+      "title": "Viber Privacy Policy",
+      "url": "https://www.viber.com/en/terms/viber-privacy-policy/"
+    },
+    "discord-discord-developer-docs-voice-connections": {
+      "title": "Discord Developer Docs: Voice Connections",
+      "url": "https://docs.discord.com/developers/topics/voice-connections"
+    },
+    "discord-dave-protocol-whitepaper-v1-1": {
+      "title": "DAVE Protocol Whitepaper v1.1",
+      "url": "https://daveprotocol.com/"
+    },
+    "discord-discord-blog-meet-dave": {
+      "title": "Discord Blog: Meet DAVE",
+      "url": "https://discord.com/blog/meet-dave-e2ee-for-audio-video"
+    },
+    "simplex-simplexmq-transport-hs-defaultsupportedp": {
+      "title": "simplexmq Transport.hs (defaultSupportedParams)",
+      "url": "https://github.com/simplex-chat/simplexmq/blob/85d0202d8c38edc8540ef7e612d78b4c8d82ab6f/src/Simplex/Messaging/Transport.hs#L386-L396"
+    },
+    "simplex-simplex-chat-guide-managing-data": {
+      "title": "SimpleX Chat guide: Managing data",
+      "url": "https://github.com/simplex-chat/simplex-chat/blob/5d295d6017b0e1bfae8e1604b0617c7450377d96/docs/guide/managing-data.md#migrate-to-another-device"
+    },
+    "simplex-simplexmq-pq-double-ratchet-spec-pqdr-md": {
+      "title": "simplexmq PQ double ratchet spec (pqdr.md)",
+      "url": "https://github.com/simplex-chat/simplexmq/blob/85d0202d8c38edc8540ef7e612d78b4c8d82ab6f/protocol/pqdr.md#L67"
+    },
+    "simplex-simplex-chat-commands-hs-getconnectionco": {
+      "title": "simplex-chat Commands.hs getConnectionCode",
+      "url": "https://github.com/simplex-chat/simplex-chat/blob/c98fb47cbcd0c2236b914c57f6ba6e0c8fc4fb6b/src/Simplex/Chat/Library/Commands.hs#L3935-L3936"
+    },
+    "simplex-simplexmq-xrcp-remote-control-protocol": {
+      "title": "simplexmq XRCP remote control protocol",
+      "url": "https://github.com/simplex-chat/simplexmq/blob/85d0202d8c38edc8540ef7e612d78b4c8d82ab6f/protocol/xrcp.md#L269"
+    },
+    "simplex-simplex-network-overview": {
+      "title": "SimpleX network overview",
+      "url": "https://github.com/simplex-chat/simplexmq/blob/85d0202d8c38edc8540ef7e612d78b4c8d82ab6f/protocol/overview-tjr.md#L230"
+    },
+    "session-libsession-util-v1-9-5-hop-encryption-hp": {
+      "title": "libsession-util v1.9.5 hop_encryption.hpp",
+      "url": "https://github.com/session-foundation/libsession-util/blob/v1.9.5/include/session/onionreq/hop_encryption.hpp#L43-L46"
+    },
+    "session-libsession-util-v1-9-5-session-encrypt-h": {
+      "title": "libsession-util v1.9.5 session_encrypt.hpp",
+      "url": "https://github.com/session-foundation/libsession-util/blob/v1.9.5/include/session/session_encrypt.hpp#L26-L28"
+    },
+    "session-session-faq": {
+      "title": "Session FAQ",
+      "url": "https://getsession.org/faq"
+    },
+    "session-session-docs-account-ids-and-self-manage": {
+      "title": "Session docs: Account IDs and self managed keys",
+      "url": "https://docs.getsession.org/session-network/session-protocol/account-ids-and-self-managed-keys"
+    },
+    "session-session-docs-session-name-service": {
+      "title": "Session docs: Session Name Service",
+      "url": "https://docs.getsession.org/readme/advanced-features/session-names-and-the-session-name-service-sns"
+    },
+    "briar-bramble-transport-protocol-spec": {
+      "title": "Bramble Transport Protocol spec",
+      "url": "https://code.briarproject.org/briar/briar-spec/-/blob/623b8b29b491cca8e7eb109c4738b68d6bd0b28d/protocols/BTP.md"
+    },
+    "briar-bramble-qr-code-protocol-spec": {
+      "title": "Bramble QR Code Protocol spec",
+      "url": "https://code.briarproject.org/briar/briar-spec/-/blob/623b8b29b491cca8e7eb109c4738b68d6bd0b28d/protocols/BQP.md"
+    },
+    "briar-briar-wiki-faq-how-do-i-back-up-my-accou": {
+      "title": "Briar wiki FAQ: How do I back up my account?",
+      "url": "https://code.briarproject.org/briar/briar/-/wikis/FAQ"
+    },
+    "briar-briar-cryptocomponentimpl-java": {
+      "title": "Briar CryptoComponentImpl.java",
+      "url": "https://code.briarproject.org/briar/briar/-/blob/8d30232061ceed195e9e1a3cfab07fd79a600b01/bramble-core/src/main/java/org/briarproject/bramble/crypto/CryptoComponentImpl.java"
+    },
+    "briar-briar-how-it-works": {
+      "title": "Briar: How it works",
+      "url": "https://briarproject.org/how-it-works/"
+    }
   },
   "apps": [
     {
-      "id": "whatsapp", "name": "WhatsApp", "tier": "Mass market", "protocol": "Signal Protocol (Meta implementation)",
+      "id": "whatsapp",
+      "name": "WhatsApp",
+      "tier": "Mass market",
+      "protocol": "Signal Protocol (Meta implementation)",
       "summary": "Every end-to-end layer in the v10 whitepaper is Curve25519; the whitepaper never mentions post-quantum. Meta told EFF in Dec 2026 a post-quantum rollout is in progress, with no details published.",
       "layers": {
-        "L1": {"status": "partial", "evidence": "documented", "note": "Mobile app transport is Noise Pipes with Curve25519 (p.35). The web client's outer TLS (web.whatsapp.com) negotiates X25519MLKEM768 in our scan.", "sources": ["wa-wp"], "scan_hosts": ["web.whatsapp.com"]},
-        "L2": {"status": "classical", "evidence": "documented", "note": "Session setup is four Curve25519 ECDH operations (X3DH-style), p.14.", "sources": ["wa-wp"]},
-        "L3": {"status": "classical", "evidence": "documented", "note": "\"A new ECDH agreement is performed with each message roundtrip\" (p.15). No post-quantum ratchet.", "sources": ["wa-wp"]},
-        "L4": {"status": "classical", "evidence": "documented", "note": "History sync to a new device reuses the same Signal-session encryption (p.20). Encrypted backups have a separate whitepaper, not yet assessed.", "sources": ["wa-wp"]},
-        "L5": {"status": "classical", "evidence": "documented", "note": "Identity Key, Signed Pre Key and One-Time Pre Keys are Curve25519 key pairs (p.4).", "sources": ["wa-wp"]},
-        "L6": {"status": "classical", "evidence": "documented", "note": "The 60-digit number is SHA-512 over the Curve25519 identity keys (p.33). A quantum attacker who derives the private identity key keeps the same public key, so the number still matches.", "sources": ["wa-wp"]},
-        "L7": {"status": "classical", "evidence": "documented", "note": "Account and Device Signatures are Curve25519 signatures; the 8-character code option uses Curve25519 ECDH (pp.4-10).", "sources": ["wa-wp"]},
-        "L8": {"status": "unknown", "evidence": "none", "note": "Key transparency signatures not yet assessed.", "sources": []}
+        "L1": {
+          "status": "partial",
+          "evidence": "documented",
+          "note": "Mobile app transport is Noise Pipes with Curve25519 (p.35). The web client's outer TLS (web.whatsapp.com) negotiates X25519MLKEM768 in our scan.",
+          "sources": [
+            "wa-wp"
+          ],
+          "scan_hosts": [
+            "web.whatsapp.com"
+          ]
+        },
+        "L2": {
+          "status": "classical",
+          "evidence": "documented",
+          "note": "Session setup is four Curve25519 ECDH operations (X3DH-style), p.14.",
+          "sources": [
+            "wa-wp"
+          ]
+        },
+        "L3": {
+          "status": "classical",
+          "evidence": "documented",
+          "note": "\"A new ECDH agreement is performed with each message roundtrip\" (p.15). No post-quantum ratchet.",
+          "sources": [
+            "wa-wp"
+          ]
+        },
+        "L4": {
+          "status": "classical",
+          "evidence": "documented",
+          "note": "History sync to a new device reuses the same Signal-session encryption (p.20). Encrypted backups have a separate whitepaper, not yet assessed.",
+          "sources": [
+            "wa-wp"
+          ]
+        },
+        "L5": {
+          "status": "classical",
+          "evidence": "documented",
+          "note": "Identity Key, Signed Pre Key and One-Time Pre Keys are Curve25519 key pairs (p.4).",
+          "sources": [
+            "wa-wp"
+          ]
+        },
+        "L6": {
+          "status": "classical",
+          "evidence": "documented",
+          "note": "The 60-digit number is SHA-512 over the Curve25519 identity keys (p.33). A quantum attacker who derives the private identity key keeps the same public key, so the number still matches.",
+          "sources": [
+            "wa-wp"
+          ]
+        },
+        "L7": {
+          "status": "classical",
+          "evidence": "documented",
+          "note": "Account and Device Signatures are Curve25519 signatures; the 8-character code option uses Curve25519 ECDH (pp.4-10).",
+          "sources": [
+            "wa-wp"
+          ]
+        },
+        "L8": {
+          "status": "classical",
+          "evidence": "code",
+          "note": "WhatsApp runs key transparency on Meta's open-source Auditable Key Directory (AKD), per engineering.fb.com 2023-04-13: 'WhatsApp is already hosting and operating an AKD for all of our users'. The AKD repo has a whatsapp_v1 configuration. Its VRF is ECVRF over Edwards25519, which is classical.",
+          "quote": "//! This module implements an instantiation of a verifiable random function known as\n//! [ECVRF-EDWARDS25519-SHA512-TAI from RFC9381](https://www.ietf.org/rfc/rfc9381.html).",
+          "sources": [
+            "whatsapp-facebook-akd-akd-core-src-ecvrf-mod-rs"
+          ]
+        }
       },
-      "claims": [{"text": "Meta confirmed to EFF it is \"in the process of rolling out post-quantum protections for WhatsApp\".", "source": "eff-2026"}]
+      "claims": [
+        {
+          "text": "Meta confirmed to EFF it is \"in the process of rolling out post-quantum protections for WhatsApp\".",
+          "source": "eff-2026"
+        }
+      ]
     },
     {
-      "id": "signal", "name": "Signal", "tier": "Mass market", "protocol": "Signal Protocol (PQXDH + Triple Ratchet)",
+      "id": "signal",
+      "name": "Signal",
+      "tier": "Mass market",
+      "protocol": "Signal Protocol (PQXDH + Triple Ratchet)",
       "summary": "Secrecy is post-quantum (PQXDH, SPQR). Authentication is not: the PQXDH spec says it \"still relies on the hardness of the discrete log problem for mutual authentication\".",
       "layers": {
-        "L1": {"status": "auto", "evidence": "observed", "note": "The app talks to chat.signal.org over TLS; status comes from our daily scan.", "sources": [], "scan_hosts": ["chat.signal.org"]},
-        "L2": {"status": "pq", "evidence": "documented", "note": "PQXDH adds a post-quantum KEM to the initial key agreement and is designed against \"harvest now, decrypt later\".", "sources": ["signal-pqxdh"]},
-        "L3": {"status": "pq", "evidence": "documented", "note": "The ratchet spec defines a Triple Ratchet: the elliptic-curve Double Ratchet plus a Sparse Post-Quantum Ratchet (SPQR, ML-KEM Braid).", "sources": ["signal-dr"]},
-        "L4": {"status": "unknown", "evidence": "none", "note": "Device transfer and backups not yet assessed.", "sources": []},
-        "L5": {"status": "classical", "evidence": "documented", "note": "PQXDH \"still relies on the hardness of the discrete log problem for mutual authentication in this revision of the protocol\".", "sources": ["signal-pqxdh"]},
-        "L6": {"status": "classical", "evidence": "documented", "note": "Safety numbers are generated from users' (elliptic-curve) identity public keys, so they keep matching under a quantum attacker who derives the private key.", "sources": ["codaspy24", "signal-pqxdh"]},
-        "L7": {"status": "unknown", "evidence": "none", "note": "Linked-device provisioning not yet assessed.", "sources": []},
-        "L8": {"status": "unknown", "evidence": "none", "note": "Not yet assessed.", "sources": []}
+        "L1": {
+          "status": "auto",
+          "evidence": "observed",
+          "note": "The app talks to chat.signal.org over TLS; status comes from our daily scan.",
+          "sources": [],
+          "scan_hosts": [
+            "chat.signal.org"
+          ]
+        },
+        "L2": {
+          "status": "pq",
+          "evidence": "documented",
+          "note": "PQXDH adds a post-quantum KEM to the initial key agreement and is designed against \"harvest now, decrypt later\".",
+          "sources": [
+            "signal-pqxdh"
+          ]
+        },
+        "L3": {
+          "status": "pq",
+          "evidence": "documented",
+          "note": "The ratchet spec defines a Triple Ratchet: the elliptic-curve Double Ratchet plus a Sparse Post-Quantum Ratchet (SPQR, ML-KEM Braid).",
+          "sources": [
+            "signal-dr"
+          ]
+        },
+        "L4": {
+          "status": "classical",
+          "evidence": "code",
+          "note": "Signal's cloud and on-device backups are encrypted with symmetric keys that come from the user's recovery key. But Signal carries both the recovery key (accountEntropyPool) and the one-time key for link-and-sync history transfer (ephemeralBackupKey) to a new linked device inside the ProvisionMessage. That message is encrypted with an X25519 exchange (see Signal L7), so device-to-device history transfer is classical.",
+          "quote": "optional bytes ephemeralBackupKey = 14; // 32 bytes\n  optional string accountEntropyPool = 15;",
+          "sources": [
+            "signal-signal-desktop-devicemessages-proto-prov"
+          ]
+        },
+        "L5": {
+          "status": "classical",
+          "evidence": "documented",
+          "note": "PQXDH \"still relies on the hardness of the discrete log problem for mutual authentication in this revision of the protocol\".",
+          "sources": [
+            "signal-pqxdh"
+          ]
+        },
+        "L6": {
+          "status": "classical",
+          "evidence": "documented",
+          "note": "Safety numbers are generated from users' (elliptic-curve) identity public keys, so they keep matching under a quantum attacker who derives the private key.",
+          "sources": [
+            "codaspy24",
+            "signal-pqxdh"
+          ]
+        },
+        "L7": {
+          "status": "classical",
+          "evidence": "code",
+          "note": "libsignal's shared device-provisioning code encrypts the provisioning message with a key from an X25519 shared secret (HKDF, then AES-256-CBC and HMAC-SHA256). There is no KEM or ML-KEM step.",
+          "quote": "/// Computes the X25519 shared secret between `sk` and `pk`. Also returns whether the exchange was contributory, i.e.,\n/// whether the shared secret is nonzero.\nfn diffie_hellman(sk: &curve::PrivateKey, pk: &curve::PublicKey) -> ([u8; 32], bool) {",
+          "sources": [
+            "signal-libsignal-rust-provisioning-src-lib-rs"
+          ]
+        },
+        "L8": {
+          "status": "classical",
+          "evidence": "code",
+          "note": "Signal launched key transparency ('automatic key verification', signal.org blog, Aug 2026). The libsignal verifier uses the ECVRF-EDWARDS25519 VRF. Tree-head signatures are checked with ed25519_dalek (rust/keytrans/src/verify.rs line 8, same tag). Both are classical.",
+          "quote": "//! Implements ECVRF-EDWARDS25519-SHA512-TAI from RFC 9381.",
+          "sources": [
+            "signal-libsignal-rust-keytrans-src-vrf-rs"
+          ]
+        }
       },
-      "claims": [{"text": "EFF: \"when you chat on iMessage or Signal, your chats are already using post-quantum cryptography\".", "source": "eff-2026"}]
+      "claims": [
+        {
+          "text": "EFF: \"when you chat on iMessage or Signal, your chats are already using post-quantum cryptography\".",
+          "source": "eff-2026"
+        }
+      ]
     },
     {
-      "id": "imessage", "name": "iMessage", "tier": "Mass market", "protocol": "Apple PQ3",
-      "summary": "Apple deployed iMessage PQ3 in iOS 17.4. Authentication layers are not yet assessed here.",
+      "id": "imessage",
+      "name": "iMessage",
+      "tier": "Mass market",
+      "protocol": "Apple PQ3",
+      "summary": "PQ3 (iOS 17.4) makes session setup and the ratchet post-quantum, but every key is signed with ECDSA P-256, and verification, device linking and key transparency are classical.",
       "layers": {
-        "L1": {"status": "unknown", "evidence": "none", "note": "App transport not yet assessed.", "sources": [], "scan_hosts": ["www.icloud.com"]},
-        "L2": {"status": "pq", "evidence": "documented", "note": "\"Apple deployed iMessage PQ3 in iOS 17.4, iPadOS 17.4, macOS 14.4, and watchOS 10.4\".", "sources": ["apple-psg"]},
-        "L3": {"status": "claimed", "evidence": "claimed", "note": "PQ3 is described by Apple as including periodic post-quantum rekeying (Apple Security Blog); not yet verified by us.", "sources": ["apple-psg"]},
-        "L4": {"status": "unknown", "evidence": "none", "note": "Not yet assessed.", "sources": []},
-        "L5": {"status": "unknown", "evidence": "none", "note": "Identity signatures not yet assessed.", "sources": []},
-        "L6": {"status": "unknown", "evidence": "none", "note": "Contact Key Verification not yet assessed.", "sources": []},
-        "L7": {"status": "unknown", "evidence": "none", "note": "Not yet assessed.", "sources": []},
-        "L8": {"status": "unknown", "evidence": "none", "note": "Not yet assessed.", "sources": []}
+        "L1": {
+          "status": "unknown",
+          "evidence": "documented",
+          "note": "Apple's guide says only that the iMessage link to Apple Push Notification service (APNs) uses forward-secret TLS. It does not name the key exchange. Apple says hybrid ML-KEM TLS is on by default in iOS 26 for the URLSession and Network APIs, but never says APNs uses it. The APNs server accepts X25519MLKEM768 when offered, but what the iPhone itself sends has not been observed.",
+          "quote": "Communication with APNs is encrypted using a forward-secret TLS channel.",
+          "sources": [
+            "imessage-apple-platform-security-how-imessage-sen"
+          ],
+          "scan_hosts": [
+            "www.icloud.com"
+          ]
+        },
+        "L2": {
+          "status": "pq",
+          "evidence": "documented",
+          "note": "\"Apple deployed iMessage PQ3 in iOS 17.4, iPadOS 17.4, macOS 14.4, and watchOS 10.4\".",
+          "sources": [
+            "apple-psg"
+          ]
+        },
+        "L3": {
+          "status": "claimed",
+          "evidence": "claimed",
+          "note": "PQ3 is described by Apple as including periodic post-quantum rekeying (Apple Security Blog); not yet verified by us.",
+          "sources": [
+            "apple-psg"
+          ]
+        },
+        "L4": {
+          "status": "classical",
+          "evidence": "documented",
+          "note": "With standard data protection and iCloud Backup on, the Messages in iCloud key sits in a backup whose keys Apple holds, so it is not end-to-end encrypted. Under Advanced Data Protection, or with Backup off, the keys sync through iCloud Keychain, whose escrow record is wrapped to the public key of an Apple HSM cluster, a classical public-key step.",
+          "quote": "If you use both iCloud Backup and Messages in iCloud, your backup includes a copy of the Messages in iCloud encryption key to help you recover your data.",
+          "sources": [
+            "imessage-apple-icloud-data-security-overview"
+          ]
+        },
+        "L5": {
+          "status": "classical",
+          "evidence": "documented",
+          "note": "PQ3 adds a Kyber-1024 (ML-KEM) encryption key, but the device authentication key that signs all keys is ECDSA P-256, which is classical.",
+          "quote": "These encryption keys are signed with ECDSA using a P-256 authentication key generated by the device’s Secure Enclave, along with a timestamp used to limit their validity.",
+          "sources": [
+            "imessage-apple-security-research-imessage-with-pq"
+          ]
+        },
+        "L6": {
+          "status": "classical",
+          "evidence": "documented",
+          "note": "In Contact Key Verification, users compare short codes over each other's account key, which is an ECDSA signing key. No post-quantum identity material is mentioned.",
+          "quote": "Using the Vaudenay SAS protocol, users can compare short codes to verify that they have the same view of each other’s account key as presented by the IDS service.",
+          "sources": [
+            "imessage-apple-security-research-imessage-contact"
+          ]
+        },
+        "L7": {
+          "status": "classical",
+          "evidence": "documented",
+          "note": "A new device makes its own keys and signs them with the account-level ECDSA key, which reaches it through iCloud Keychain (itself recovered through classical HSM escrow).",
+          "quote": "Each device uses the synchronized account key to sign its iMessage public keys.",
+          "sources": [
+            "imessage-apple-security-research-imessage-contact"
+          ]
+        },
+        "L8": {
+          "status": "classical",
+          "evidence": "inferred",
+          "note": "iMessage has key transparency (a CONIKS-style map with a VRF). Apple does not name its signature or VRF algorithms, but the account keys the log commits to are ECDSA and no post-quantum step is mentioned.",
+          "quote": "iMessage Contact Key Verification augments the existing IDS protocol with an account-level ECDSA signing key that is generated on the user’s device and stored in iCloud Keychain.",
+          "sources": [
+            "imessage-apple-security-research-imessage-contact"
+          ]
+        }
       },
       "claims": []
     },
     {
-      "id": "messenger", "name": "Facebook Messenger", "tier": "Mass market", "protocol": "Signal-based (Labyrinth for history)",
-      "summary": "The Dec 2023 overview uses Curve25519 keys and describes no post-quantum mechanism.",
+      "id": "messenger",
+      "name": "Facebook Messenger",
+      "tier": "Mass market",
+      "protocol": "Signal-based (Labyrinth for history)",
+      "summary": "Message encryption is classical Curve25519. Encrypted message storage (Labyrinth 1.1) is partly post-quantum, which Meta itself calls partial. Key transparency is classical.",
       "layers": {
-        "L1": {"status": "unknown", "evidence": "none", "note": "App transport not yet assessed.", "sources": [], "scan_hosts": ["www.messenger.com"]},
-        "L2": {"status": "classical", "evidence": "inferred", "note": "Curve25519 keys; no post-quantum key exchange in the Dec 2023 overview (document may be outdated).", "sources": ["messenger-wp"]},
-        "L3": {"status": "unknown", "evidence": "none", "note": "", "sources": []},
-        "L4": {"status": "unknown", "evidence": "none", "note": "", "sources": []},
-        "L5": {"status": "classical", "evidence": "inferred", "note": "Curve25519 identity keys per the Dec 2023 overview.", "sources": ["messenger-wp"]},
-        "L6": {"status": "unknown", "evidence": "none", "note": "", "sources": []},
-        "L7": {"status": "unknown", "evidence": "none", "note": "", "sources": []},
-        "L8": {"status": "unknown", "evidence": "none", "note": "", "sources": []}
+        "L1": {
+          "status": "classical",
+          "evidence": "documented",
+          "note": "Meta's Messenger E2EE whitepaper (Dec 2023, the latest version found) describes TLS/QUIC plus a Noise Pipes channel using Curve25519 for chat servers. Meta's 2024 and 2026 PQ posts say hybrid PQ key exchange covers internal traffic, and treat external traffic as future work.",
+          "quote": "Some communication to Messenger's chat servers is layered within a separate encrypted channel using Noise Pipes with Curve25519, AES-GCM, and SHA-256 from the Noise Protocol Framework for long running interactive connections.",
+          "sources": [
+            "messenger-messenger-end-to-end-encryption-overview"
+          ],
+          "scan_hosts": [
+            "www.messenger.com"
+          ]
+        },
+        "L2": {
+          "status": "classical",
+          "evidence": "inferred",
+          "note": "Curve25519 keys; no post-quantum key exchange in the Dec 2023 overview (document may be outdated).",
+          "sources": [
+            "messenger-wp"
+          ]
+        },
+        "L3": {
+          "status": "classical",
+          "evidence": "documented",
+          "note": "Messenger uses the Signal Double Ratchet. Its DH ratchet is plain ECDH over Curve25519, with no PQ secret mixed in. No newer Messenger document describing a PQ ratchet was found.",
+          "quote": "Each time a message is transmitted, an ephemeral Curve25519 public key is advertised along with it.",
+          "sources": [
+            "messenger-messenger-end-to-end-encryption-overview"
+          ]
+        },
+        "L4": {
+          "status": "partial",
+          "evidence": "documented",
+          "note": "Labyrinth 1.1 (April 2026 whitepaper) wraps message encryption keys with Hawk HPKE (X25519 + ML-KEM-768). But it still uses classical X25519 public-key encryption to distribute epoch entropy, and some device-enrollment flows are not PQ-safe. Meta itself calls this 'partial post-quantum security'.",
+          "quote": "Labyrinth 1.1 uses a hybrid post-quantum public-key encryption scheme for MEK encryption, but it continues to use a classical PKE scheme for epoch entropy distribution.",
+          "sources": [
+            "messenger-the-labyrinth-encrypted-message-storage-"
+          ]
+        },
+        "L5": {
+          "status": "classical",
+          "evidence": "inferred",
+          "note": "Curve25519 identity keys per the Dec 2023 overview.",
+          "sources": [
+            "messenger-wp"
+          ]
+        },
+        "L6": {
+          "status": "classical",
+          "evidence": "documented",
+          "note": "Manual verification compares each device's Identity Key, which the same whitepaper defines as a long-term Curve25519 key pair. The newer automatic verification (key transparency) is also classical (see Messenger L8).",
+          "quote": "Verification can be done by comparing the list of devices present on each account, and the Identity key associated with them.",
+          "sources": [
+            "messenger-messenger-end-to-end-encryption-overview"
+          ]
+        },
+        "L7": {
+          "status": "classical",
+          "evidence": "documented",
+          "note": "Messenger has no QR linking. Each new device registers its own Curve25519 identity key and then enrolls in Labyrinth. Labyrinth device keys sign with XEdDSA (classical), and Meta states some enrollment flows use non-PQ cryptography.",
+          "quote": "Messenger supports several enrollment flows, and some of them currently use cryptography that is not post-quantum safe.",
+          "sources": [
+            "messenger-the-labyrinth-encrypted-message-storage-"
+          ]
+        },
+        "L8": {
+          "status": "classical",
+          "evidence": "inferred",
+          "note": "Messenger has had key transparency since Nov 2025, built on the same AKD library as WhatsApp. Its classical status is inferred from the AKD code, whose VRF is ECVRF-EDWARDS25519-SHA512-TAI (see WhatsApp L8, facebook/akd akd_core/src/ecvrf/mod.rs#L19-L20).",
+          "quote": "Our key transparency implementation leverages the Auditable Key Directory (AKD) library, mirroring the system already in place for WhatsApp.",
+          "sources": [
+            "messenger-key-transparency-comes-to-messenger-meta"
+          ]
+        }
       },
       "claims": []
     },
     {
-      "id": "google-messages", "name": "Google Messages (RCS)", "tier": "Mass market", "protocol": "Signal Protocol (per technical paper)",
+      "id": "google-messages",
+      "name": "Google Messages (RCS)",
+      "tier": "Mass market",
+      "protocol": "Signal Protocol (per technical paper)",
       "summary": "The technical paper describes Signal Protocol with Curve25519 keys and no post-quantum mechanism. RCS is moving to MLS, so this may change.",
       "layers": {
-        "L1": {"status": "unknown", "evidence": "none", "note": "", "sources": [], "scan_hosts": ["messages.google.com"]},
-        "L2": {"status": "classical", "evidence": "documented", "note": "\"Messages uses the Signal Protocol\"; the client generates Curve25519 identity, signed and unsigned prekeys.", "sources": ["gmsg-wp"]},
-        "L3": {"status": "unknown", "evidence": "none", "note": "", "sources": []},
-        "L4": {"status": "unknown", "evidence": "none", "note": "", "sources": []},
-        "L5": {"status": "classical", "evidence": "documented", "note": "Long-term Curve25519 identity key per device.", "sources": ["gmsg-wp"]},
-        "L6": {"status": "unknown", "evidence": "none", "note": "", "sources": []},
-        "L7": {"status": "unknown", "evidence": "none", "note": "", "sources": []},
-        "L8": {"status": "unknown", "evidence": "none", "note": "", "sources": []}
+        "L1": {
+          "status": "unknown",
+          "evidence": "documented",
+          "note": "Google's technical paper (Feb 2022, p.3) says only that client-to-server links use TLS, without naming the key exchange. Google's servers accept X25519MLKEM768 when offered, but what the Android app sends has not been observed yet (it needs the Google Play path in the lab).",
+          "quote": "The client-to-server and server-to-server network connections are all encrypted using Transport Layer Security (TLS).",
+          "sources": [
+            "gmsg-wp"
+          ],
+          "scan_hosts": [
+            "messages.google.com"
+          ]
+        },
+        "L2": {
+          "status": "classical",
+          "evidence": "documented",
+          "note": "\"Messages uses the Signal Protocol\"; the client generates Curve25519 identity, signed and unsigned prekeys.",
+          "sources": [
+            "gmsg-wp"
+          ]
+        },
+        "L3": {
+          "status": "classical",
+          "evidence": "documented",
+          "note": "The paper (p.6) describes the Signal Double Ratchet over Curve25519 with no post-quantum step. Google has since moved RCS toward MLS but has published no ciphersuite or post-quantum claim.",
+          "quote": "Every message is encrypted with different keys as the chain key and root keys change using the Double-Ratcheting[5] algorithm.",
+          "sources": [
+            "gmsg-wp"
+          ]
+        },
+        "L4": {
+          "status": "classical",
+          "evidence": "documented",
+          "note": "Messages go into the Android system backup (paper p.10), whose recovery key is wrapped with a lock-screen-derived key and then encrypted to a Titan HSM cohort public key, a classical public-key step.",
+          "quote": "the Framework will generate a fresh Recovery Key and encrypt it first with a key derived from a hash of the LSKF, and then with the Cohort Public Key selected by the Framework during Initialization.",
+          "sources": [
+            "google-messages-android-google-cloud-key-vault-service-w"
+          ]
+        },
+        "L5": {
+          "status": "classical",
+          "evidence": "documented",
+          "note": "Long-term Curve25519 identity key per device.",
+          "sources": [
+            "gmsg-wp"
+          ]
+        },
+        "L6": {
+          "status": "classical",
+          "evidence": "documented",
+          "note": "The verification code is a fingerprint of the two Curve25519 identity keys (paper p.6).",
+          "quote": "The fingerprint is a numeric string generated by doing 512 iterations of SHA512 on a concatenation of both clients' identity keys.",
+          "sources": [
+            "gmsg-wp"
+          ]
+        },
+        "L7": {
+          "status": "partial",
+          "evidence": "documented",
+          "note": "QR pairing for Messages for web carries only a symmetric key in the QR code, then AES256-CTR with HMAC-SHA256 (paper p.9), which is quantum-safe. The newer Google-account pairing with emoji confirmation has no published crypto.",
+          "quote": "The QR code contains a 256-bit symmetric encryption key and a 256-bit authentication key.",
+          "sources": [
+            "gmsg-wp"
+          ]
+        },
+        "L8": {
+          "status": "none",
+          "evidence": "inferred",
+          "note": "The paper (p.7) describes a central key server run by Google with no transparency log.",
+          "quote": "Unlike the RCS messaging servers, the key server is currently only hosted by Google.",
+          "sources": [
+            "gmsg-wp"
+          ]
+        }
       },
       "claims": []
     },
     {
-      "id": "telegram", "name": "Telegram (Secret Chats)", "tier": "Mass market", "protocol": "MTProto 2.0",
+      "id": "telegram",
+      "name": "Telegram (Secret Chats)",
+      "tier": "Mass market",
+      "protocol": "MTProto 2.0",
       "summary": "End-to-end encryption is opt-in (Secret Chats) and uses 2048-bit finite-field Diffie-Hellman, which a quantum computer breaks.",
       "layers": {
-        "L1": {"status": "unknown", "evidence": "none", "note": "Mobile transport is MTProto, not TLS.", "sources": [], "scan_hosts": ["web.telegram.org"]},
-        "L2": {"status": "classical", "evidence": "documented", "note": "\"Keys are generated using the Diffie-Hellman protocol\" over a safe 2048-bit prime.", "sources": ["telegram-e2e"]},
-        "L3": {"status": "unknown", "evidence": "none", "note": "", "sources": []},
-        "L4": {"status": "unknown", "evidence": "none", "note": "", "sources": []},
-        "L5": {"status": "unknown", "evidence": "none", "note": "", "sources": []},
-        "L6": {"status": "unknown", "evidence": "none", "note": "", "sources": []},
-        "L7": {"status": "unknown", "evidence": "none", "note": "", "sources": []},
-        "L8": {"status": "unknown", "evidence": "none", "note": "", "sources": []}
+        "L1": {
+          "status": "classical",
+          "evidence": "documented",
+          "note": "The MTProto authorization key between app and server is created with RSA and a 2048-bit finite-field Diffie-Hellman exchange, both broken by Shor's algorithm. The lab confirms the Android app uses MTProto, not TLS.",
+          "quote": "Client is expected to check whether p = dh_prime is a safe 2048-bit prime",
+          "sources": [
+            "telegram-mtproto-creating-an-authorization-key"
+          ],
+          "scan_hosts": [
+            "web.telegram.org"
+          ]
+        },
+        "L2": {
+          "status": "classical",
+          "evidence": "documented",
+          "note": "\"Keys are generated using the Diffie-Hellman protocol\" over a safe 2048-bit prime.",
+          "sources": [
+            "telegram-e2e"
+          ]
+        },
+        "L3": {
+          "status": "classical",
+          "evidence": "documented",
+          "note": "Secret chats re-key with a fresh finite-field Diffie-Hellman exchange after 100 messages or a week; no post-quantum secret is mixed in.",
+          "quote": "A (re-keying initiator) generates a new value of a, subject to the same limitations",
+          "sources": [
+            "telegram-telegram-perfect-forward-secrecy-in-secr"
+          ]
+        },
+        "L4": {
+          "status": "none",
+          "evidence": "documented",
+          "note": "Secret chats are never stored in Telegram's cloud, synced or backed up; they exist only on the device that started them.",
+          "quote": "All secret chats in Telegram are device-specific and are not part of the Telegram cloud.",
+          "sources": [
+            "telegram-telegram-faq-secret-chats"
+          ]
+        },
+        "L5": {
+          "status": "classical",
+          "evidence": "inferred",
+          "note": "Secret chats have no separate long-term identity key: they are tied to the device's authorization key, which is created with RSA and 2048-bit Diffie-Hellman (see L1).",
+          "quote": "Secret chats are associated with specific devices (or rather with authorization keys), not users.",
+          "sources": [
+            "telegram-e2e"
+          ]
+        },
+        "L6": {
+          "status": "classical",
+          "evidence": "documented",
+          "note": "The key picture users compare is a hash of the secret-chat key, which comes from classical finite-field Diffie-Hellman.",
+          "quote": "Key visualizations on the clients are generated using the first 128 bits of SHA1(initial key)",
+          "sources": [
+            "telegram-e2e"
+          ]
+        },
+        "L7": {
+          "status": "none",
+          "evidence": "documented",
+          "note": "A secret chat cannot be moved to or shared with another device, so there is no device linking for it.",
+          "quote": "This means you can only access messages in a secret chat from their device of origin.",
+          "sources": [
+            "telegram-telegram-faq-secret-chats"
+          ]
+        },
+        "L8": {
+          "status": "none",
+          "evidence": "inferred",
+          "note": "No key transparency or auditable key directory is described for secret chats; users can only compare the key picture by hand.",
+          "quote": "Its fingerprint, key_fingerprint, is equal to the 64 last bits of SHA1 (key).",
+          "sources": [
+            "telegram-e2e"
+          ]
+        }
       },
       "claims": []
     },
     {
-      "id": "threema", "name": "Threema", "tier": "Privacy and business", "protocol": "NaCl / Ibex",
+      "id": "threema",
+      "name": "Threema",
+      "tier": "Privacy and business",
+      "protocol": "NaCl / Ibex",
       "summary": "The cryptography whitepaper uses Curve25519 and describes no post-quantum mechanism.",
       "layers": {
-        "L1": {"status": "unknown", "evidence": "none", "note": "", "sources": [], "scan_hosts": ["web.threema.ch"]},
-        "L2": {"status": "classical", "evidence": "inferred", "note": "Curve25519-based key agreement; no post-quantum mechanism in the whitepaper.", "sources": ["threema-wp"]},
-        "L3": {"status": "unknown", "evidence": "none", "note": "", "sources": []},
-        "L4": {"status": "unknown", "evidence": "none", "note": "", "sources": []},
-        "L5": {"status": "classical", "evidence": "inferred", "note": "Curve25519 identity keys.", "sources": ["threema-wp"]},
-        "L6": {"status": "unknown", "evidence": "none", "note": "", "sources": []},
-        "L7": {"status": "unknown", "evidence": "none", "note": "", "sources": []},
-        "L8": {"status": "unknown", "evidence": "none", "note": "", "sources": []}
+        "L1": {
+          "status": "classical",
+          "evidence": "documented",
+          "note": "The chat-server connection is a custom NaCl protocol whose key agreement is Curve25519 (whitepaper p.11, p.18); other servers use TLS with ECDHE/DHE (p.12, p.16). No post-quantum key exchange is mentioned.",
+          "quote": "It is a custom binary protocol that uses the NaCl library to secure the connection on the application layer.",
+          "sources": [
+            "threema-threema-cryptography-whitepaper-june-202"
+          ],
+          "scan_hosts": [
+            "web.threema.ch"
+          ]
+        },
+        "L2": {
+          "status": "classical",
+          "evidence": "inferred",
+          "note": "Curve25519-based key agreement; no post-quantum mechanism in the whitepaper.",
+          "sources": [
+            "threema-wp"
+          ]
+        },
+        "L3": {
+          "status": "classical",
+          "evidence": "documented",
+          "note": "The Ibex forward-secrecy protocol agrees ephemeral Curve25519 keys and runs a hash-chain ratchet (p.8-9); nothing post-quantum.",
+          "quote": "PFS is achieved through mutual agreement of ephemeral keys with ECDH.",
+          "sources": [
+            "threema-threema-cryptography-whitepaper-june-202"
+          ]
+        },
+        "L4": {
+          "status": "pq",
+          "evidence": "documented",
+          "note": "Threema Safe backups use only symmetric crypto: a key derived with scrypt from the user's password, then NaCl secretbox (p.40-41). Shor's algorithm does not break this. Safe does not include messages or media (p.39).",
+          "quote": "threema-safe-master-key = scrypt(P = Password, S = Threema ID, N = 65536, r = 8, p = 1, dkLen = 64",
+          "sources": [
+            "threema-threema-cryptography-whitepaper-june-202"
+          ]
+        },
+        "L5": {
+          "status": "classical",
+          "evidence": "inferred",
+          "note": "Curve25519 identity keys.",
+          "sources": [
+            "threema-wp"
+          ]
+        },
+        "L6": {
+          "status": "classical",
+          "evidence": "documented",
+          "note": "QR verification checks the contact's Curve25519 public key; there is no post-quantum identity material.",
+          "quote": "The user has personally verified the ID and public key of the contact by scanning their QR code.",
+          "sources": [
+            "threema-threema-cryptography-whitepaper-june-202"
+          ]
+        },
+        "L7": {
+          "status": "classical",
+          "evidence": "documented",
+          "note": "Linking a device uses a QR-shared key plus an ephemeral X25519 exchange to deliver the device group key (p.13-15). X25519 is classical.",
+          "quote": "Both devices additionally sample an ephemeral transport X25519 public/private key pair ETK.",
+          "sources": [
+            "threema-threema-cryptography-whitepaper-june-202"
+          ]
+        },
+        "L8": {
+          "status": "none",
+          "evidence": "documented",
+          "note": "Public keys come from a plain directory server lookup; the whitepaper describes no key transparency or auditable log.",
+          "quote": "Any user may obtain the public key for a given Threema ID by querying the directory server.",
+          "sources": [
+            "threema-threema-cryptography-whitepaper-june-202"
+          ]
+        }
       },
       "claims": []
     },
     {
-      "id": "element", "name": "Element / Matrix", "tier": "Privacy, government", "protocol": "Olm / Megolm (vodozemac)",
+      "id": "element",
+      "name": "Element / Matrix",
+      "tier": "Privacy, government",
+      "protocol": "Olm / Megolm (vodozemac)",
       "summary": "The Matrix spec's end-to-end encryption is Curve25519-based with no post-quantum mechanism. Used by government deployments such as BwMessenger and Tchap.",
       "layers": {
-        "L1": {"status": "auto", "evidence": "observed", "note": "Clients talk HTTPS to their homeserver; status shown is for the matrix.org homeserver and varies by deployment.", "sources": [], "scan_hosts": ["matrix-client.matrix.org"]},
-        "L2": {"status": "classical", "evidence": "documented", "note": "Olm session setup uses Curve25519; the spec contains no post-quantum key exchange.", "sources": ["matrix-spec"]},
-        "L3": {"status": "classical", "evidence": "inferred", "note": "Olm/Megolm ratchets are elliptic-curve or symmetric only.", "sources": ["matrix-spec"]},
-        "L4": {"status": "unknown", "evidence": "none", "note": "Server-side key backup not yet assessed.", "sources": []},
-        "L5": {"status": "classical", "evidence": "documented", "note": "Ed25519 / Curve25519 device and cross-signing keys.", "sources": ["matrix-spec"]},
-        "L6": {"status": "unknown", "evidence": "none", "note": "", "sources": []},
-        "L7": {"status": "unknown", "evidence": "none", "note": "", "sources": []},
-        "L8": {"status": "unknown", "evidence": "none", "note": "", "sources": []}
+        "L1": {
+          "status": "auto",
+          "evidence": "observed",
+          "note": "Clients talk HTTPS to their homeserver; status shown is for the matrix.org homeserver and varies by deployment.",
+          "sources": [],
+          "scan_hosts": [
+            "matrix-client.matrix.org"
+          ]
+        },
+        "L2": {
+          "status": "classical",
+          "evidence": "documented",
+          "note": "Olm session setup uses Curve25519; the spec contains no post-quantum key exchange.",
+          "sources": [
+            "matrix-spec"
+          ]
+        },
+        "L3": {
+          "status": "classical",
+          "evidence": "inferred",
+          "note": "Olm/Megolm ratchets are elliptic-curve or symmetric only.",
+          "sources": [
+            "matrix-spec"
+          ]
+        },
+        "L4": {
+          "status": "classical",
+          "evidence": "documented",
+          "note": "Server-side key backup encrypts each session key to the backup's Curve25519 public key with ECDH, so a classical public-key step protects it.",
+          "quote": "Generate an ephemeral curve25519 key, and perform an ECDH with the ephemeral key and the backup’s public key to generate a shared secret.",
+          "sources": [
+            "element-matrix-client-server-api-v1-16-key-backu"
+          ]
+        },
+        "L5": {
+          "status": "classical",
+          "evidence": "documented",
+          "note": "Ed25519 / Curve25519 device and cross-signing keys.",
+          "sources": [
+            "matrix-spec"
+          ]
+        },
+        "L6": {
+          "status": "classical",
+          "evidence": "documented",
+          "note": "QR verification carries Ed25519 cross-signing keys, and emoji (SAS) verification uses Curve25519; neither covers post-quantum material.",
+          "quote": "if 0x00 or 0x01, then the current user’s own master cross-signing public key",
+          "sources": [
+            "element-matrix-client-server-api-v1-16-key-backu"
+          ]
+        },
+        "L7": {
+          "status": "classical",
+          "evidence": "documented",
+          "note": "A new device is trusted when the user's Ed25519 self-signing key signs it after classical QR or emoji verification.",
+          "quote": "a self-signing key (SSK) that signs the user’s own device keys.",
+          "sources": [
+            "element-matrix-client-server-api-v1-16-key-backu"
+          ]
+        },
+        "L8": {
+          "status": "none",
+          "evidence": "inferred",
+          "note": "The Matrix spec defines no key transparency or auditable key directory; trust rests on Ed25519 cross-signing and manual verification.",
+          "quote": "a master key (MSK) that serves as the user’s identity in cross-signing and signs their other cross-signing keys;",
+          "sources": [
+            "element-matrix-client-server-api-v1-16-key-backu"
+          ]
+        }
       },
       "claims": []
     },
     {
-      "id": "simplex", "name": "SimpleX Chat", "tier": "Privacy", "protocol": "SimpleX double ratchet + sntrup761",
-      "summary": "Adds a sntrup761 KEM to its double ratchet; the spec describes it as optional per connection.",
+      "id": "simplex",
+      "name": "SimpleX Chat",
+      "tier": "Privacy",
+      "protocol": "SimpleX double ratchet + sntrup761",
+      "summary": "Direct chats add sntrup761 to the double ratchet (on by default since v5.7). Transport TLS, identity keys and the displayed security code are classical.",
       "layers": {
-        "L1": {"status": "unknown", "evidence": "none", "note": "", "sources": [], "scan_hosts": ["simplex.chat"]},
-        "L2": {"status": "partial", "evidence": "documented", "note": "Invitation carries two X448 keys and, \"optionally, a sntrup761 KEM key pair\".", "sources": ["simplex-pqdr"]},
-        "L3": {"status": "partial", "evidence": "documented", "note": "Post-quantum double ratchet with sntrup761 when the KEM is enabled.", "sources": ["simplex-pqdr"]},
-        "L4": {"status": "unknown", "evidence": "none", "note": "", "sources": []},
-        "L5": {"status": "unknown", "evidence": "none", "note": "No long-term user identifiers; per-connection keys.", "sources": []},
-        "L6": {"status": "unknown", "evidence": "none", "note": "", "sources": []},
-        "L7": {"status": "unknown", "evidence": "none", "note": "", "sources": []},
-        "L8": {"status": "unknown", "evidence": "none", "note": "", "sources": []}
+        "L1": {
+          "status": "classical",
+          "evidence": "code",
+          "note": "SMP client-relay transport is TLS (1.3/1.2) and offers only the X448 and X25519 key-exchange groups. There is no ML-KEM or other PQ group. The protocol spec says the same: 'x25519 ECDHE groups for key exchange.'",
+          "quote": "T.supportedGroups = [T.X448, T.X25519],",
+          "sources": [
+            "simplex-simplexmq-transport-hs-defaultsupportedp"
+          ],
+          "scan_hosts": [
+            "simplex.chat"
+          ]
+        },
+        "L2": {
+          "status": "partial",
+          "evidence": "documented",
+          "note": "Invitation carries two X448 keys and, \"optionally, a sntrup761 KEM key pair\".",
+          "sources": [
+            "simplex-pqdr"
+          ]
+        },
+        "L3": {
+          "status": "partial",
+          "evidence": "documented",
+          "note": "Post-quantum double ratchet with sntrup761 when the KEM is enabled.",
+          "sources": [
+            "simplex-pqdr"
+          ]
+        },
+        "L4": {
+          "status": "pq",
+          "evidence": "documented",
+          "note": "SimpleX has no cloud backup. Database export and 'Migrate to another device' need a database passphrase the user sets (SQLCipher DB). The archive is uploaded to XFTP encrypted with a random symmetric key (NaCl secret_box), and that key reaches the new device in a QR code or link. Only symmetric crypto is involved, which Shor does not break. If the user pastes the link over another channel, the XFTP key is only as safe as that channel, but the archive is still passphrase-encrypted.",
+          "quote": "You can move all your chat profiles, contacts, messages and files to a new device. The app encrypts them and uploads them in chunks to your XFTP file servers.",
+          "sources": [
+            "simplex-simplex-chat-guide-managing-data"
+          ]
+        },
+        "L5": {
+          "status": "classical",
+          "evidence": "documented",
+          "note": "There is no long-term user identity key. Each connection uses its own ephemeral X448 DH keys, plus Ed25519/X25519 queue authorization keys. All of these are classical. The optional sntrup761 key is a KEM key for the ratchet, not an identity key.",
+          "quote": "The initiating party generates two X448 key pairs and, optionally, a sntrup761 KEM key pair for each connection, sends the public keys in the invitation, and deletes the stored private keys once the ratchet is initialized",
+          "sources": [
+            "simplex-simplexmq-pq-double-ratchet-spec-pqdr-md"
+          ]
+        },
+        "L6": {
+          "status": "classical",
+          "evidence": "code",
+          "note": "The user-facing connection security code is built from codeAD, which is the SHA-256 of the ratchet associated data (the X448 public keys only). The agent also computes a PQ-inclusive code (codePQ, an HKDF over the DH secrets plus the sntrup761 secret), but simplex-chat does not use it for the displayed code.",
+          "quote": "getConnectionCode connId = verificationCode . codeAD <$> withAgent (`getConnectionVerifyCodes` connId)",
+          "sources": [
+            "simplex-simplex-chat-commands-hs-getconnectionco"
+          ]
+        },
+        "L7": {
+          "status": "partial",
+          "evidence": "code",
+          "note": "The 'Use from desktop' remote-control protocol (XRCP) derives each session secret from both X25519 DH and an sntrup761 KEM (code: RemoteControl/Client.hs uses sntrup761Enc/Dec), and encrypts commands with it inside TLS. Long-term identities (Ed25519, TLS CA certs) and the TLS layer are classical. There is no true multi-device: one database must not run on two devices.",
+          "quote": "sessionSecret(n) = sha3-256(dhSecret(n) || kemSecret(n)) // to encrypt session n data, incl. controller hello",
+          "sources": [
+            "simplex-simplexmq-xrcp-remote-control-protocol"
+          ]
+        },
+        "L8": {
+          "status": "none",
+          "evidence": "documented",
+          "note": "SimpleX has no user identifiers and no key directory or key transparency log. Keys are exchanged out-of-band in invitation links or QR codes.",
+          "quote": "No shared identifiers across connections — contacts cannot prove they communicate with the same user.",
+          "sources": [
+            "simplex-simplex-network-overview"
+          ]
+        }
       },
       "claims": []
     },
     {
-      "id": "wire", "name": "Wire", "tier": "Business, government", "protocol": "MLS (core-crypto)",
-      "summary": "Moving to MLS. Post-quantum status of its cipher suites not yet assessed.",
+      "id": "wire",
+      "name": "Wire",
+      "tier": "Business, government",
+      "protocol": "MLS (core-crypto)",
+      "summary": "MLS code includes hybrid ML-KEM suites, but the deployed default is classical (P-256 on the public cloud). Encrypted backups are symmetric-only.",
       "layers": {
-        "L1": {"status": "auto", "evidence": "observed", "note": "App backend over HTTPS; status from our daily scan.", "sources": [], "scan_hosts": ["prod-nginz-https.wire.com"]},
-        "L2": {"status": "unknown", "evidence": "none", "note": "", "sources": []},
-        "L3": {"status": "unknown", "evidence": "none", "note": "", "sources": []},
-        "L4": {"status": "unknown", "evidence": "none", "note": "", "sources": []},
-        "L5": {"status": "unknown", "evidence": "none", "note": "", "sources": []},
-        "L6": {"status": "unknown", "evidence": "none", "note": "", "sources": []},
-        "L7": {"status": "unknown", "evidence": "none", "note": "", "sources": []},
-        "L8": {"status": "unknown", "evidence": "none", "note": "", "sources": []}
+        "L1": {
+          "status": "auto",
+          "evidence": "observed",
+          "note": "App backend over HTTPS; status from our daily scan.",
+          "sources": [],
+          "scan_hosts": [
+            "prod-nginz-https.wire.com"
+          ]
+        },
+        "L2": {
+          "status": "classical",
+          "evidence": "code",
+          "note": "Wire's CoreCrypto library now contains hybrid ML-KEM MLS cipher suites, but the default suite is still classical X25519 and the public cloud uses P-256 (whitepaper p.17). Proteus uses classical X3DH. Post-quantum support exists in code but is not shown to be deployed.",
+          "quote": "/// ML-KEM-768+X25519 hybrid KEM | AES-GCM 128 | SHA2-256 | Ed25519",
+          "sources": [
+            "wire-wireapp-core-crypto-cipher-suite-rs"
+          ]
+        },
+        "L3": {
+          "status": "classical",
+          "evidence": "documented",
+          "note": "The Proteus ratchet uses classical X25519; MLS updates would only be post-quantum in groups created with an ML-KEM suite, which is not the deployed default (see L2).",
+          "quote": "To initiate the ratchet, Alice generates a X25519 DH key pair (a Diffie-Hellman public and private key) which becomes her current ratchet key pair.",
+          "sources": [
+            "wire-wire-security-whitepaper-may-2025-p-14"
+          ]
+        },
+        "L4": {
+          "status": "pq",
+          "evidence": "documented",
+          "note": "Encrypted history export uses only symmetric crypto: Argon2i from a backup password, then XChaCha20-Poly1305 (p.31). Users can also choose an unencrypted backup.",
+          "quote": "The derived key is used to encrypt the backup with XChacha20Poly1305",
+          "sources": [
+            "wire-wire-security-whitepaper-may-2025-p-14"
+          ]
+        },
+        "L5": {
+          "status": "classical",
+          "evidence": "documented",
+          "note": "Proteus identity keys are Ed25519 (p.14); MLS identity keys follow the cipher suite (P-256 on the public cloud, p.17).",
+          "quote": "Identity keys are Ed25519 keys but are converted to X25519 keys during the X3DH phase.",
+          "sources": [
+            "wire-wire-security-whitepaper-may-2025-p-14"
+          ]
+        },
+        "L6": {
+          "status": "classical",
+          "evidence": "documented",
+          "note": "Verification compares fingerprints of classical identity keys; MLS verification checks X.509 certificates that are typically ECDSA P-256 (p.12, p.21).",
+          "quote": "For Proteus, users must manually compare the public identity key fingerprints they see on their device with the fingerprints displayed at their communication peer's devices.",
+          "sources": [
+            "wire-wire-security-whitepaper-may-2025-p-14"
+          ]
+        },
+        "L7": {
+          "status": "classical",
+          "evidence": "documented",
+          "note": "A new device registers as a new client with fresh classical identity keys, authorised by account login; existing devices are notified (p.9, p.17).",
+          "quote": "When a new client is registered with an account, all existing clients of the same account are notified of that event.",
+          "sources": [
+            "wire-wire-security-whitepaper-may-2025-p-14"
+          ]
+        },
+        "L8": {
+          "status": "none",
+          "evidence": "documented",
+          "note": "Wire has no key transparency log; its optional end-to-end identity uses an X.509 certificate authority trusted on first use (p.20-21).",
+          "quote": "This mechamism is based on trust on first use.",
+          "sources": [
+            "wire-wire-security-whitepaper-may-2025-p-14"
+          ]
+        }
       },
       "claims": []
     },
     {
-      "id": "session", "name": "Session", "tier": "Privacy", "protocol": "Session protocol (onion routed)",
-      "summary": "The 2020 whitepaper uses X25519 and has no post-quantum mechanism; newer protocol versions not yet assessed.",
+      "id": "session",
+      "name": "Session",
+      "tier": "Privacy",
+      "protocol": "Session protocol (onion routed)",
+      "summary": "Released Protocol V1 seals each message to a long-term X25519 key with no ratchet. Protocol V2 (ML-KEM-768 plus forward secrecy) exists only on a development branch.",
       "layers": {
-        "L1": {"status": "unknown", "evidence": "none", "note": "Onion-routed transport, not TLS to one server.", "sources": []},
-        "L2": {"status": "unknown", "evidence": "none", "note": "2020 whitepaper is classical (X25519); current protocol not yet verified.", "sources": ["session-wp"]},
-        "L3": {"status": "unknown", "evidence": "none", "note": "", "sources": []},
-        "L4": {"status": "unknown", "evidence": "none", "note": "", "sources": []},
-        "L5": {"status": "unknown", "evidence": "none", "note": "", "sources": []},
-        "L6": {"status": "unknown", "evidence": "none", "note": "", "sources": []},
-        "L7": {"status": "unknown", "evidence": "none", "note": "", "sources": []},
-        "L8": {"status": "unknown", "evidence": "none", "note": "", "sources": []}
+        "L1": {
+          "status": "classical",
+          "evidence": "code",
+          "note": "Onion requests encrypt each hop with an X25519 shared secret (crypto_scalarmult), then XChaCha20-Poly1305 or AES-GCM. No PQ KEM is used. The cited code is from libsession-util release v1.9.5.",
+          "quote": "for a message sent from client Alice to server Bob we use a shared key of a Blake2B 32-byte (i.e. crypto_aead_xchacha20poly1305_ietf_KEYBYTES) hash of H(aB || A || B)",
+          "sources": [
+            "session-libsession-util-v1-9-5-hop-encryption-hp"
+          ]
+        },
+        "L2": {
+          "status": "classical",
+          "evidence": "code",
+          "note": "The released Session Protocol V1 encrypts each message with a libsodium sealed box to the recipient's X25519 key and signs it with Ed25519. ML-KEM-768/X25519 (X-Wing-style) code exists only on the unreleased 'dev' branch (docs/protocol-v2.md). The vendor blog (13 Oct 2026) says V2 is not yet in the main app.",
+          "quote": "effectively generating an ephemeral X25519 keypair, making a shared secret of that and the recipient key, then encrypting using XSalsa20-Poly1305 from the shared secret",
+          "sources": [
+            "session-libsession-util-v1-9-5-session-encrypt-h"
+          ]
+        },
+        "L3": {
+          "status": "none",
+          "evidence": "documented",
+          "note": "V1 has no ratchet and no forward secrecy: every message is sealed to the long-term account key. Rotating ML-KEM/X25519 keys with PFS are planned for Protocol V2, which is still in development.",
+          "quote": "However, perfect forward secrecy will be re-implemented in Session Protocol V2 , which is currently under development.",
+          "sources": [
+            "session-session-faq"
+          ]
+        },
+        "L4": {
+          "status": "classical",
+          "evidence": "documented",
+          "note": "There is no backup feature. A restored device (same recovery password) re-downloads up to 14 days of messages from the swarm, and those messages are sealed boxes to the account's X25519 key, which is public-key crypto. The config sync data uses a symmetric key derived from the account seed.",
+          "quote": "When you restore using your recovery password Session will retrieve any messages sent during the last 14 days.",
+          "sources": [
+            "session-session-faq"
+          ]
+        },
+        "L5": {
+          "status": "classical",
+          "evidence": "documented",
+          "note": "The Account ID is an Ed25519 key pair, used as X25519 (05-prefixed) for encryption. No PQ identity key exists in the released protocol.",
+          "quote": "User identity is established through the generation of an Ed25519 public-private key pair.",
+          "sources": [
+            "session-session-docs-account-ids-and-self-manage"
+          ]
+        },
+        "L6": {
+          "status": "classical",
+          "evidence": "inferred",
+          "note": "There are no safety numbers. Verification means checking the Account ID (QR or text), which is the classical Ed25519/X25519 public key from L5. The FAQ suggests confirming identity over a secure secondary channel.",
+          "quote": "because messages are encrypted using the recipient address, Session is able to remove the trust on first use problem.",
+          "sources": [
+            "session-session-docs-account-ids-and-self-manage"
+          ]
+        },
+        "L7": {
+          "status": "classical",
+          "evidence": "documented",
+          "note": "In the released app, adding a device means entering the same recovery password (the long-term private key). All devices then share one classical account key. A V2 device-group design with ML-KEM-768 device keys and both-device confirmation is in development and not released.",
+          "quote": "Using your recovery password, you can restore your Session Account ID on any device with Session installed.",
+          "sources": [
+            "session-session-faq"
+          ]
+        },
+        "L8": {
+          "status": "none",
+          "evidence": "documented",
+          "note": "There is no key transparency. The Account ID is itself the public key. The planned on-chain Session Name Service, which maps names to Account IDs, is not deployed.",
+          "quote": "Note: SNS has not yet been deployed in the Session Token ecosystem.",
+          "sources": [
+            "session-session-docs-session-name-service"
+          ]
+        }
       },
       "claims": []
     },
     {
-      "id": "viber", "name": "Viber", "tier": "Mass market", "protocol": "Not yet assessed",
-      "summary": "Not yet assessed; its encryption overview is behind bot protection.",
+      "id": "viber",
+      "name": "Viber",
+      "tier": "Mass market",
+      "protocol": "Not yet assessed",
+      "summary": "The 2018 encryption overview uses Curve25519 throughout, with no post-quantum mechanism. Backups go to iCloud or Google Drive without Viber's end-to-end encryption.",
       "layers": {
-        "L1": {"status": "unknown", "evidence": "none", "note": "", "sources": [], "scan_hosts": ["www.viber.com"]},
-        "L2": {"status": "unknown", "evidence": "none", "note": "", "sources": []}, "L3": {"status": "unknown", "evidence": "none", "note": "", "sources": []},
-        "L4": {"status": "unknown", "evidence": "none", "note": "", "sources": []}, "L5": {"status": "unknown", "evidence": "none", "note": "", "sources": []},
-        "L6": {"status": "unknown", "evidence": "none", "note": "", "sources": []}, "L7": {"status": "unknown", "evidence": "none", "note": "", "sources": []},
-        "L8": {"status": "unknown", "evidence": "none", "note": "", "sources": []}
+        "L1": {
+          "status": "unknown",
+          "evidence": "documented",
+          "note": "Viber says only that some traffic is protected by 'encryption-in-transit', naming no protocol or key exchange. api.viber.com negotiated old finite-field DHE in a probe; what the app sends has not been observed yet.",
+          "quote": "These messages are protected by encryption-in-transit.",
+          "sources": [
+            "viber-viber-support-understanding-end-to-end-e"
+          ],
+          "scan_hosts": [
+            "www.viber.com"
+          ]
+        },
+        "L2": {
+          "status": "classical",
+          "evidence": "documented",
+          "note": "Session setup is a triple Diffie-Hellman over Curve25519 ID and handshake keys (Encryption Overview p.3), with no post-quantum KEM.",
+          "quote": "DH indicates the use of Elliptic-Curve Diffie-Hellman key-exchange algorithm.",
+          "sources": [
+            "viber-viber-encryption-overview"
+          ]
+        },
+        "L3": {
+          "status": "classical",
+          "evidence": "documented",
+          "note": "The double ratchet uses fresh Curve25519 ratchet keys (p.4); group keys use an HMAC-SHA256 hash ratchet. Neither adds post-quantum secrets.",
+          "quote": "Each time the direction of the conversation changes, the device whose turn it is randomly generates a new Ratchet key pair",
+          "sources": [
+            "viber-viber-encryption-overview"
+          ]
+        },
+        "L4": {
+          "status": "classical",
+          "evidence": "documented",
+          "note": "Chat backups go to iCloud or Google Drive and are not end-to-end encrypted by Viber; the cloud provider's terms apply.",
+          "quote": "are no longer protected by Viber’s end-to-end encryption nor Viber has any control over it.",
+          "sources": [
+            "viber-viber-privacy-policy"
+          ]
+        },
+        "L5": {
+          "status": "classical",
+          "evidence": "documented",
+          "note": "The long-term account identity key is Curve25519 (p.2).",
+          "quote": "ID Key - a long-term 256-bit Curve25519 key pair used to identify a Viber account.",
+          "sources": [
+            "viber-viber-encryption-overview"
+          ]
+        },
+        "L6": {
+          "status": "classical",
+          "evidence": "documented",
+          "note": "The verification string is a DH over the two Curve25519 ID keys, hashed with SHA256 (p.6).",
+          "quote": "Both devices perform DH calculation using their own private ID key and the peer public ID key as published during call setup phase.",
+          "sources": [
+            "viber-viber-encryption-overview"
+          ]
+        },
+        "L7": {
+          "status": "classical",
+          "evidence": "documented",
+          "note": "Linking a secondary device: a QR code carries an ephemeral Curve25519 public key, and the primary sends the private ID key encrypted under a Curve25519 DH secret (p.6).",
+          "quote": "The primary device also generates a 256-bit Curve-25519 key-pair and performs DH calculation with the public key from the QR.",
+          "sources": [
+            "viber-viber-encryption-overview"
+          ]
+        },
+        "L8": {
+          "status": "none",
+          "evidence": "inferred",
+          "note": "Viber's docs describe the server simply returning public keys, with no key transparency or auditable directory.",
+          "quote": "The server responds with the peer's public ID Key and a series of peer public PreKeys, one per each device registered on",
+          "sources": [
+            "viber-viber-encryption-overview"
+          ]
+        }
       },
       "claims": []
     },
     {
-      "id": "discord", "name": "Discord (calls)", "tier": "Mass market", "protocol": "MLS-based, calls only (per reports)",
-      "summary": "End-to-end encryption covers voice and video calls. Not yet assessed.",
+      "id": "discord",
+      "name": "Discord (calls)",
+      "tier": "Mass market",
+      "protocol": "MLS-based, calls only (per reports)",
+      "summary": "DAVE end-to-end encrypts voice and video calls only, using MLS with P-256 (classical). Text messages are not end-to-end encrypted.",
       "layers": {
-        "L1": {"status": "unknown", "evidence": "none", "note": "", "sources": [], "scan_hosts": ["discord.com"]},
-        "L2": {"status": "unknown", "evidence": "none", "note": "", "sources": []}, "L3": {"status": "unknown", "evidence": "none", "note": "", "sources": []},
-        "L4": {"status": "unknown", "evidence": "none", "note": "", "sources": []}, "L5": {"status": "unknown", "evidence": "none", "note": "", "sources": []},
-        "L6": {"status": "unknown", "evidence": "none", "note": "", "sources": []}, "L7": {"status": "unknown", "evidence": "none", "note": "", "sources": []},
-        "L8": {"status": "unknown", "evidence": "none", "note": "", "sources": []}
+        "L1": {
+          "status": "unknown",
+          "evidence": "documented",
+          "note": "Calls keep transport encryption to the media relay (SFU) under DAVE, but Discord does not document the TLS key exchange. gateway.discord.gg accepts X25519MLKEM768 when offered; what the app sends has not been observed yet.",
+          "quote": "Transport encryption between the client and the selective forwarding unit (SFU) is still used even in E2EE calls.",
+          "sources": [
+            "discord-discord-developer-docs-voice-connections"
+          ],
+          "scan_hosts": [
+            "discord.com"
+          ]
+        },
+        "L2": {
+          "status": "classical",
+          "evidence": "documented",
+          "note": "DAVE v1 uses MLS ciphersuite 2: P-256 DHKEM with ECDSA P-256. No post-quantum suite.",
+          "quote": "MLS ciphersuite is DHKEMP256_AES128GCM_SHA256_P256 (MLS ciphersuite 2)",
+          "sources": [
+            "discord-dave-protocol-whitepaper-v1-1"
+          ]
+        },
+        "L3": {
+          "status": "classical",
+          "evidence": "documented",
+          "note": "Keys change with each MLS epoch through classical P-256 DHKEM commits; per-sender keys are a symmetric hash ratchet from the MLS exporter. Nothing adds post-quantum secrets.",
+          "quote": "Each member derives a symmetric key for each sender, using a key ratchet whose base secret is an exported MLS secret.",
+          "sources": [
+            "discord-dave-protocol-whitepaper-v1-1"
+          ]
+        },
+        "L4": {
+          "status": "none",
+          "evidence": "documented",
+          "note": "Only audio and video calls are end-to-end encrypted. Text messages and history are not, so there is no E2EE backup.",
+          "quote": "While audio and video will be end-to-end encrypted, messages on Discord will continue to follow our content moderation approach and are not end-to-end encrypted.",
+          "sources": [
+            "discord-discord-blog-meet-dave"
+          ]
+        },
+        "L5": {
+          "status": "classical",
+          "evidence": "documented",
+          "note": "Identity and signature keys, ephemeral or persistent, are ECDSA P-256.",
+          "quote": "The signature key algorithm for our chosen MLS ciphersuite is ECDSA P256.",
+          "sources": [
+            "discord-dave-protocol-whitepaper-v1-1"
+          ]
+        },
+        "L6": {
+          "status": "classical",
+          "evidence": "inferred",
+          "note": "The Voice Privacy Code is the MLS epoch authenticator from the classical P-256 key schedule; identity fingerprints cover ECDSA P-256 keys.",
+          "quote": "Discord clients display the call’s epoch authenticator as a string of numbers referred to as the Voice Privacy Code.",
+          "sources": [
+            "discord-discord-blog-meet-dave"
+          ]
+        },
+        "L7": {
+          "status": "classical",
+          "evidence": "documented",
+          "note": "DAVE does not link devices: each device has its own ECDSA P-256 key pair and joins calls as its own MLS member.",
+          "quote": "Each device generates its own key pair, and there is no synchronization of private keys between a user’s devices.",
+          "sources": [
+            "discord-discord-blog-meet-dave"
+          ]
+        },
+        "L8": {
+          "status": "none",
+          "evidence": "inferred",
+          "note": "DAVE has no key transparency: persistent public keys are uploaded to Discord and checked through its API, with no auditable log described.",
+          "quote": "An authenticated user must upload the persistent signature public key (PSPub) for each key version to Discord.",
+          "sources": [
+            "discord-dave-protocol-whitepaper-v1-1"
+          ]
+        }
       },
       "claims": []
     },
     {
-      "id": "briar", "name": "Briar", "tier": "Privacy, activists", "protocol": "Bramble",
-      "summary": "Peer-to-peer over Tor, Wi-Fi and Bluetooth. Not yet assessed.",
+      "id": "briar",
+      "name": "Briar",
+      "tier": "Privacy, activists",
+      "protocol": "Bramble",
+      "summary": "Peer-to-peer over Tor, Wi-Fi and Bluetooth. All key agreement is X25519 and Ed25519; there is no backup, multi-device or key directory.",
       "layers": {
-        "L1": {"status": "unknown", "evidence": "none", "note": "No central server.", "sources": []},
-        "L2": {"status": "unknown", "evidence": "none", "note": "", "sources": []}, "L3": {"status": "unknown", "evidence": "none", "note": "", "sources": []},
-        "L4": {"status": "unknown", "evidence": "none", "note": "", "sources": []}, "L5": {"status": "unknown", "evidence": "none", "note": "", "sources": []},
-        "L6": {"status": "unknown", "evidence": "none", "note": "", "sources": []}, "L7": {"status": "unknown", "evidence": "none", "note": "", "sources": []},
-        "L8": {"status": "unknown", "evidence": "none", "note": "", "sources": []}
+        "L1": {
+          "status": "classical",
+          "evidence": "documented",
+          "note": "BTP itself is symmetric (XSalsa20/Poly1305, BLAKE2b), but its root keys come from BQP/BHP, which use X25519. Over the internet the traffic also runs through Tor onion services, whose handshake is classical.",
+          "quote": "BTP is designed to be used with a separate key agreement protocol that securely establishes the initial state.",
+          "sources": [
+            "briar-bramble-transport-protocol-spec"
+          ]
+        },
+        "L2": {
+          "status": "classical",
+          "evidence": "documented",
+          "note": "First key agreement uses BQP (in-person QR) or BHP (briar:// links / remote), and both use X25519 with BLAKE2b. No PQ KEM appears in the spec or in CryptoComponentImpl.",
+          "quote": "The key agreement function is X25519.",
+          "sources": [
+            "briar-bramble-qr-code-protocol-spec"
+          ]
+        },
+        "L3": {
+          "status": "classical",
+          "evidence": "inferred",
+          "note": "BTP rotation mode derives forward-secret temporary keys from the root key with a one-way KDF. No new PQ secrets are mixed in, so security rests on the classical X25519 root key from L2.",
+          "quote": "Forward secrecy is achieved by establishing an initial root key between two peers and using a one-way key derivation function to derive a series of temporary keys from the root key.",
+          "sources": [
+            "briar-bramble-transport-protocol-spec"
+          ]
+        },
+        "L4": {
+          "status": "none",
+          "evidence": "documented",
+          "note": "Briar has no account backup and no history sync. The local database is password-protected (scrypt plus XSalsa20-Poly1305 in CryptoComponentImpl).",
+          "quote": "Short Answer: This is not possible at the moment, but planned.",
+          "sources": [
+            "briar-briar-wiki-faq-how-do-i-back-up-my-accou"
+          ]
+        },
+        "L5": {
+          "status": "classical",
+          "evidence": "code",
+          "note": "The identity/signature key pair is Ed25519 (EdDSA) and the handshake/agreement keys are Curve25519. No PQ keys exist.",
+          "quote": "EdDSAPublicKey edPublicKey = (EdDSAPublicKey) keyPair.getPublic();",
+          "sources": [
+            "briar-briar-cryptocomponentimpl-java"
+          ]
+        },
+        "L6": {
+          "status": "classical",
+          "evidence": "documented",
+          "note": "Verification is mutual QR scanning (BQP): the QR codes commit to ephemeral X25519 public keys, and both sides exchange confirmation codes. Everything verified is classical.",
+          "quote": "The peers exchange confirmation codes to verify that they have received each other's public keys.",
+          "sources": [
+            "briar-bramble-qr-code-protocol-spec"
+          ]
+        },
+        "L7": {
+          "status": "none",
+          "evidence": "documented",
+          "note": "One account cannot be used on several devices.",
+          "quote": "Short answer: No, that's not possible.",
+          "sources": [
+            "briar-briar-wiki-faq-how-do-i-back-up-my-accou"
+          ]
+        },
+        "L8": {
+          "status": "none",
+          "evidence": "documented",
+          "note": "Briar is peer-to-peer with no central server and no key directory or transparency log. Contacts are added by QR, links or introductions.",
+          "quote": "Unlike traditional messaging apps, Briar doesn’t rely on a central server",
+          "sources": [
+            "briar-briar-how-it-works"
+          ]
+        }
       },
       "claims": []
     }

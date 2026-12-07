@@ -242,6 +242,7 @@
       <dl><dt>Status</dt><dd><span class="chip s-${esc(L.status)}">${esc(LABEL[L.status])}</span></dd>
       <dt>Evidence</dt><dd>${esc(L.evidence)}</dd>
       <dt>Note</dt><dd>${esc(L.note || "—")}</dd>
+      ${L.quote ? `<dt>Source says</dt><dd><q class="src-quote">${esc(L.quote)}</q></dd>` : ""}
       ${scans ? `<dt>Latest TLS scan</dt><dd>${scans}</dd>` : ""}
       <dt>Sources</dt><dd>${sourceLinks(L.sources)}</dd></dl>`;
     detail.scrollIntoView({ behavior: "smooth", block: "nearest" });

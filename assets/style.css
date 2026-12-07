@@ -155,3 +155,5 @@ table.lab td { vertical-align: top; }
 /* "Not offered": the app has no such feature (e.g. no key transparency) */
 .s-none { color: var(--unknown); background: transparent; border: 1px dashed currentColor; font-weight: 500; }
 .seg.k-none { background: repeating-linear-gradient(135deg, var(--st-off) 0 4px, var(--viz-surface) 4px 6px); color: var(--st-off-ink); }
+
+.src-quote{white-space:pre-wrap;font-style:italic}
