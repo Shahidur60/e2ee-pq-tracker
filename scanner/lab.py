@@ -59,7 +59,7 @@ SOURCES = {
 PLAY = {
     "messenger":       {"kind": "Google Play", "pkg": "com.facebook.orca", "signer_sha1": "8a3c4b262d721acd49a4bf97d5213199c86fa2b9",
                         "domains": ["messenger.com", "facebook.com", "facebook.net", "fbcdn.net", "fbsbx.com"]},
-    "google-messages": {"kind": "Google Play", "pkg": "com.google.android.apps.messaging", "signer_sha1": "38918a453d07199354f8b19af05ec6562ced5788",
+    "google-messages": {"kind": "Google Play", "pkg": "com.google.android.apps.messaging", "signer_sha1": "0980a12be993528c19107bc21ad811478c63cefc",  # CN=googlemessaging, O=Google Inc., as delivered by Google Play (2026-12-07)
                         "domains": ["instantmessaging-pa.googleapis.com", "messages.google.com", "jibemessages.com", "rcs.telephony.goog"]},
     "discord":         {"kind": "Google Play", "pkg": "com.discord", "domains": ["discord.com", "discord.gg", "discordapp.com", "discordapp.net", "discord.media"]},
     "viber":           {"kind": "Google Play", "pkg": "com.viber.voip", "domains": ["viber.com"]},
@@ -281,15 +281,21 @@ def onboard(app: str, deadline: float) -> list[str]:
 
 
 def pick_splits(splits: list[str], abilist: str) -> list[str]:
-    """All language/density splits, and only the best CPU split for this device."""
+    """All language/density/feature splits, and the best CPU split for each module (base and every feature)."""
     abis = [x.replace("-", "_") for x in abilist.split(",") if x]
-    cpu = {}
+    cpu: dict = {}
     rest = []
     for p in splits:
-        m = re.search(r"config\.(arm64_v8a|armeabi_v7a|x86_64|x86)\b", Path(p).name)
-        (cpu.__setitem__(m.group(1), p) if m else rest.append(p))
-    best = next((cpu[a] for a in abis if a in cpu), None)
-    return rest + ([best] if best else [])
+        m = re.search(r"^(.*?)config\.(arm64_v8a|armeabi_v7a|x86_64|x86)\.apk$", Path(p).name)
+        if m:
+            cpu.setdefault(m.group(1), {})[m.group(2)] = p
+        else:
+            rest.append(p)
+    for variants in cpu.values():
+        best = next((variants[a] for a in abis if a in variants), None)
+        if best:
+            rest.append(best)
+    return rest
 
 
 def cmd_run():
@@ -491,17 +497,27 @@ def cmd_finish():
         if s:
             hs = [f"{c['sni']}:{c['port'] or '443'}" for c in rec.get("traffic", {}).get("tls", []) if c["category"] == "vendor" and c["sni"]]
             s["p256_ca_hosts"] = sorted({h.split(":")[0] for h in hs if chains.get(h, {}).get("p256_ca")})
+    OUT.mkdir(parents=True, exist_ok=True)
+    prev_p = OUT / "latest.json"
+    prev = json.loads(prev_p.read_text(encoding="utf-8")) if prev_p.exists() else {}
+    apps_out = dict(state["apps"])
+    for a, r in (prev.get("apps") or {}).items():   # a partial run keeps the other apps' last results
+        if a not in apps_out or ("not_measured" in apps_out[a] and "not_measured" not in r):
+            apps_out[a] = {**r, "carried_from": r.get("carried_from") or prev.get("generated")}
+    keep = {f"{c['sni']}:{c['port'] or '443'}" for r in apps_out.values() for c in (r.get("traffic") or {}).get("tls", []) if c.get("sni")}
+    chains = {**{h: v for h, v in (prev.get("chains") or {}).items() if h in keep}, **chains}
     out = {"generated": now(), "started": state.get("started"), "emulator": state.get("emulator", {}),
            "launch_seconds": LAUNCH_SECONDS, "chrome_p256_distrust": CHROME_P256_DISTRUST,
-           "apps": state["apps"], "chains": chains}
-    OUT.mkdir(parents=True, exist_ok=True)
+           "apps": apps_out, "chains": chains}
     (OUT / "latest.json").write_text(json.dumps(out, indent=1, ensure_ascii=False), encoding="utf-8")
     # daily history for trends
     hist_p = OUT / "history.json"
     hist = json.loads(hist_p.read_text(encoding="utf-8")) if hist_p.exists() else []
     day = out["generated"][:10]
+    today = next((h for h in hist if h.get("date") == day), {"date": day, "apps": {}})
     hist = [h for h in hist if h.get("date") != day]
-    hist.append({"date": day, "apps": {a: r["summary"] for a, r in state["apps"].items() if r.get("summary")}})
+    today["apps"].update({a: r["summary"] for a, r in state["apps"].items() if r.get("summary")})
+    hist.append(today)
     hist_p.write_text(json.dumps(hist[-400:], indent=1), encoding="utf-8")
     log("wrote", OUT / "latest.json")
 
