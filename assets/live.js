@@ -72,7 +72,7 @@
   // ---- rolling log: the top row slides out and goes to the back of the queue
   const list = document.getElementById("live-list"), feed = document.getElementById("live-feed"), btn = document.getElementById("live-toggle");
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  let paused = still, hover = false;
+  let paused = false, hover = false;   // with reduced motion the log still advances, but steps without sliding
   const setBtn = () => { btn.textContent = paused ? "Play" : "Pause"; btn.setAttribute("aria-pressed", String(paused)); feed.classList.toggle("scrollable", paused); };
   setBtn();
   btn.addEventListener("click", () => { paused = !paused; setBtn(); });
@@ -83,6 +83,7 @@
   setInterval(() => {
     if (paused || hover || document.hidden || list.children.length < 6) return;
     const first = list.firstElementChild, h = first.offsetHeight;
+    if (still) { list.appendChild(first); return; }
     list.style.transition = "transform .6s ease"; list.style.transform = `translateY(-${h}px)`;
     setTimeout(() => { list.style.transition = "none"; list.style.transform = "none"; list.appendChild(first); }, 650);
   }, 2800);
