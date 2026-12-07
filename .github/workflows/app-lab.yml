@@ -47,13 +47,6 @@ jobs:
       - name: Download and read the APKs
         run: python scanner/lab.py fetch --apps "${{ github.event.inputs.apps || 'all' }}"
 
-      - name: Start recording network traffic on this machine
-        # the emulator's traffic leaves through the runner, so a capture here sees every app connection
-        run: |
-          mkdir -p lab-work
-          sudo sh -c 'nohup tcpdump -i any -s 0 -U -w "$1" "tcp or udp" > /tmp/tcpdump.log 2>&1 &' _ "$GITHUB_WORKSPACE/lab-work/all.pcap"
-          sleep 2; cat /tmp/tcpdump.log
-
       - name: Run each app in an Android emulator and record its traffic
         uses: reactivecircus/android-emulator-runner@v2
         with:
@@ -63,14 +56,6 @@ jobs:
           disable-animations: true
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot-save
           script: python scanner/lab.py run
-
-      - name: Stop recording
-        if: always()
-        run: |
-          sudo pkill -INT tcpdump || true
-          sleep 3
-          sudo chmod a+r lab-work/all.pcap || true
-          ls -la lab-work/all.pcap || true
 
       - name: Read the recordings and check certificate chains
         run: python scanner/lab.py finish

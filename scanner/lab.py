@@ -152,6 +152,9 @@ def cmd_run():
     state["emulator"] = {"abis": abi, "sdk": adb("shell", "getprop", "ro.build.version.sdk").stdout.strip(),
                          "image": adb("shell", "getprop", "ro.build.fingerprint").stdout.strip()}
     log("emulator", state["emulator"])
+    route = sh("ip", "route", "show", "default").stdout.split()
+    iface = route[route.index("dev") + 1] if "dev" in route else "eth0"
+    state["emulator"]["capture_interface"] = iface
     for app, rec in state["apps"].items():
         apk = WORK / f"{app}.apk"
         run = rec["run"] = {"started": now()}
@@ -164,7 +167,11 @@ def cmd_run():
             run["error"] = "install failed"
             log(app, "install failed", run["install"])
             continue
-        # the emulator records all traffic to lab-work/all.pcap (-tcpdump); we keep each app's time window
+        # record this app only: the emulator's traffic leaves through the runner's main network interface
+        pcap = pcaps / f"{app}.pcap"
+        cap = subprocess.Popen(["sudo", "tcpdump", "-i", iface, "-s", "0", "-U", "-w", str(pcap), "tcp or udp"],
+                               stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        time.sleep(2)
         t0 = time.time()
         run["t0"] = t0
         launch = adb("shell", "monkey", "-p", rec["pkg"], "-c", "android.intent.category.LAUNCHER", "1")
@@ -176,6 +183,13 @@ def cmd_run():
         run["crashed"] = bool(re.search(rf"\b{re.escape(rec['pkg'])}\b", adb("logcat", "-d", "-b", "crash").stdout))
         run["t1"] = time.time()
         run["seconds"] = round(run["t1"] - t0)
+        subprocess.run(["sudo", "pkill", "-INT", "-x", "tcpdump"], timeout=20)
+        try:
+            cap.wait(timeout=15)
+        except subprocess.TimeoutExpired:
+            cap.kill()
+        subprocess.run(["sudo", "chmod", "a+r", str(pcap)], timeout=20)
+        run["pcap_bytes"] = pcap.stat().st_size if pcap.exists() else 0
         shot = WORK / f"{app}.png"
         with shot.open("wb") as f:
             subprocess.run(["adb", "exec-out", "screencap", "-p"], stdout=f, timeout=30)
@@ -329,13 +343,6 @@ def cmd_finish():
     hosts_to_check: set = set()
     for app, rec in state["apps"].items():
         pcap = WORK / "pcap" / f"{app}.pcap"
-        allp = WORK / "all.pcap"
-        run = rec.get("run") or {}
-        if allp.exists() and run.get("t0"):
-            (WORK / "pcap").mkdir(exist_ok=True)
-            log(app, "splitting", allp.stat().st_size, "bytes")
-            sh("tshark", "-r", str(allp), "-Y", f"frame.time_epoch >= {run['t0']:.3f} && frame.time_epoch <= {run['t1']:.3f}",
-               "-w", str(pcap), timeout=300)
         if pcap.exists() and pcap.stat().st_size > 0:
             rec["traffic"] = analyse(pcap)
             rec["traffic"]["pcap_bytes"] = pcap.stat().st_size
