@@ -88,7 +88,7 @@
     const weak = /(RSA|DSA) (512|768|1024)\b/.test(k.key);
     return `${weak ? chip("classical", k.key, "Too short even without a quantum computer: RSA-896 has been factored") : esc(k.key)} <span class="muted small">(${esc(k.schemes.join(", "))})</span>`;
   }).join("<br>");
-  h += `<div class="table-scroll"><table class="plain lab"><thead><tr><th>App</th><th>Ran?</th><th>Connections to the app's own servers</th><th>Other protocols</th><th>APK signing key</th><th>P-256 CA chain</th><th>Post-quantum code shipped</th></tr></thead><tbody>`;
+  h += `<div class="table-scroll"><table class="plain lab"><thead><tr><th>App</th><th>Ran?</th><th>Connections to the app's own servers</th><th>Other protocols</th><th>APK signing key</th><th>P-256 CA chain</th><th>Post-quantum names in the code <span class="muted small">(often from bundled crypto libraries; not proof of use)</span></th></tr></thead><tbody>`;
   for (const [id, r] of measured) {
     const s = r.summary;
     const conn = s.app_tls
