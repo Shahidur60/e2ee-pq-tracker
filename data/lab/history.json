@@ -2,21 +2,20 @@
  {
   "date": "2026-12-07",
   "apps": {
-   "signal": {
-    "version": "8.37.3",
+   "messenger": {
+    "version": "589.0.0.118.98",
     "apk_ok": true,
     "ran": true,
     "run_error": "",
-    "app_tls": 3,
-    "app_tls_pq_offered": 2,
-    "app_tls_pq_selected": 2,
+    "app_tls": 4,
+    "app_tls_pq_offered": 0,
+    "app_tls_pq_selected": 0,
     "other_tcp": 0,
-    "third_party_tls": 13,
+    "third_party_tls": 16,
     "signing_keys": [
      {
       "key": "RSA 1024",
       "schemes": [
-       "v1",
        "v2",
        "v3"
       ]
@@ -29,70 +28,38 @@
      }
     ],
     "pq_code": [
-     "ML-DSA / Dilithium",
-     "ML-KEM / Kyber",
-     "PQXDH",
-     "SLH-DSA / SPHINCS+",
-     "SPQR / Triple Ratchet",
-     "X-Wing",
-     "libcrux"
-    ],
-    "p256_ca_hosts": []
-   },
-   "whatsapp": {
-    "version": "2.26.48.71",
-    "apk_ok": true,
-    "ran": true,
-    "run_error": "",
-    "app_tls": 3,
-    "app_tls_pq_offered": 0,
-    "app_tls_pq_selected": 0,
-    "other_tcp": 0,
-    "third_party_tls": 8,
-    "signing_keys": [
-     {
-      "key": "DSA 1024",
-      "schemes": [
-       "v1",
-       "v2",
-       "v3"
-      ]
-     },
-     {
-      "key": "RSA 4096",
-      "schemes": [
-       "v3.1"
-      ]
-     }
-    ],
-    "pq_code": [
-     "ML-DSA / Dilithium",
-     "ML-KEM / Kyber",
-     "SLH-DSA / SPHINCS+",
      "SPQR / Triple Ratchet"
     ],
     "p256_ca_hosts": []
    },
-   "telegram": {
-    "version": "13.4.4",
-    "apk_ok": true,
-    "ran": true,
-    "run_error": "",
+   "google-messages": {
+    "version": "messages.android_20261113_00_RC00.phone_dynamic",
+    "apk_ok": false,
+    "ran": false,
+    "run_error": "no APK",
     "app_tls": 0,
     "app_tls_pq_offered": 0,
     "app_tls_pq_selected": 0,
-    "other_tcp": 1,
-    "third_party_tls": 3,
+    "other_tcp": 0,
+    "third_party_tls": 0,
     "signing_keys": [
      {
-      "key": "RSA 1024",
+      "key": "RSA 2048",
       "schemes": [
-       "v1",
-       "v2"
+       "v2",
+       "v3"
+      ]
+     },
+     {
+      "key": "RSA 4096",
+      "schemes": [
+       "v3.1"
       ]
      }
     ],
     "pq_code": [
+     "Classic McEliece",
+     "Falcon / FN-DSA",
      "ML-DSA / Dilithium",
      "ML-KEM / Kyber",
      "SLH-DSA / SPHINCS+",
@@ -100,84 +67,8 @@
     ],
     "p256_ca_hosts": []
    },
-   "simplex": {
-    "version": "7.1.5",
-    "apk_ok": true,
-    "ran": true,
-    "run_error": "",
-    "app_tls": 0,
-    "app_tls_pq_offered": 0,
-    "app_tls_pq_selected": 0,
-    "other_tcp": 0,
-    "third_party_tls": 2,
-    "signing_keys": [
-     {
-      "key": "RSA 2048",
-      "schemes": [
-       "v1",
-       "v2",
-       "v3"
-      ]
-     }
-    ],
-    "pq_code": [],
-    "p256_ca_hosts": []
-   },
-   "session": {
-    "version": "1.33.9",
-    "apk_ok": true,
-    "ran": true,
-    "run_error": "",
-    "app_tls": 0,
-    "app_tls_pq_offered": 0,
-    "app_tls_pq_selected": 0,
-    "other_tcp": 0,
-    "third_party_tls": 4,
-    "signing_keys": [
-     {
-      "key": "RSA 2048",
-      "schemes": [
-       "v2"
-      ]
-     }
-    ],
-    "pq_code": [
-     "ML-DSA / Dilithium",
-     "ML-KEM / Kyber",
-     "SLH-DSA / SPHINCS+",
-     "X-Wing"
-    ],
-    "p256_ca_hosts": []
-   },
-   "element": {
-    "version": "26.11.1",
-    "apk_ok": true,
-    "ran": true,
-    "run_error": "",
-    "app_tls": 0,
-    "app_tls_pq_offered": 0,
-    "app_tls_pq_selected": 0,
-    "other_tcp": 0,
-    "third_party_tls": 2,
-    "signing_keys": [
-     {
-      "key": "RSA 2048",
-      "schemes": [
-       "v1",
-       "v2",
-       "v3"
-      ]
-     }
-    ],
-    "pq_code": [
-     "ML-DSA / Dilithium",
-     "ML-KEM / Kyber",
-     "X-Wing"
-    ],
-    "p256_ca_hosts": []
-   },
-   "wire": {
-    "version": "4.39.0-56291-prod",
+   "discord": {
+    "version": "357.13 - Stable",
     "apk_ok": true,
     "ran": true,
     "run_error": "",
@@ -185,79 +76,43 @@
     "app_tls_pq_offered": 0,
     "app_tls_pq_selected": 0,
     "other_tcp": 0,
-    "third_party_tls": 3,
+    "third_party_tls": 6,
     "signing_keys": [
      {
-      "key": "RSA 2048",
+      "key": "RSA 1024",
       "schemes": [
-       "v1",
-       "v2"
-      ]
-     },
-     {
-      "key": "RSA 4096",
-      "schemes": [
-       "v3"
-      ]
-     }
-    ],
-    "pq_code": [
-     "ML-DSA / Dilithium",
-     "ML-KEM / Kyber",
-     "SLH-DSA / SPHINCS+"
-    ],
-    "p256_ca_hosts": []
-   },
-   "threema": {
-    "version": "6.5.3l",
-    "apk_ok": true,
-    "ran": true,
-    "run_error": "",
-    "app_tls": 0,
-    "app_tls_pq_offered": 0,
-    "app_tls_pq_selected": 0,
-    "other_tcp": 0,
-    "third_party_tls": 2,
-    "signing_keys": [
-     {
-      "key": "RSA 4096",
-      "schemes": [
-       "v1",
        "v2",
        "v3"
       ]
      }
     ],
     "pq_code": [
-     "ML-DSA / Dilithium",
-     "ML-KEM / Kyber"
+     "ML-DSA / Dilithium"
     ],
-    "p256_ca_hosts": []
+    "p256_ca_hosts": [
+     "discord.com"
+    ]
    },
-   "briar": {
-    "version": "1.5.24",
+   "viber": {
+    "version": "29.8.1.0",
     "apk_ok": true,
-    "ran": true,
-    "run_error": "",
+    "ran": false,
+    "run_error": "install failed",
     "app_tls": 0,
     "app_tls_pq_offered": 0,
     "app_tls_pq_selected": 0,
     "other_tcp": 0,
-    "third_party_tls": 1,
+    "third_party_tls": 0,
     "signing_keys": [
      {
       "key": "RSA 2048",
       "schemes": [
-       "v1",
-       "v2"
+       "v2",
+       "v3"
       ]
      }
     ],
-    "pq_code": [
-     "ML-DSA / Dilithium",
-     "ML-KEM / Kyber",
-     "SLH-DSA / SPHINCS+"
-    ],
+    "pq_code": [],
     "p256_ca_hosts": []
    }
   }
