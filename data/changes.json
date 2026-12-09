@@ -1,5 +1,13 @@
 [
  {
+  "date": "2026-12-09",
+  "kind": "code",
+  "target": "signalapp/libsignal",
+  "app": "libsignal",
+  "summary": "post-quantum signature references: 0 -> 2",
+  "level": "important"
+ },
+ {
   "date": "2026-12-07",
   "kind": "code",
   "target": "jedisct1/libsodium",
