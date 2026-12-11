@@ -1,5 +1,21 @@
 [
  {
+  "date": "2026-12-11",
+  "kind": "code",
+  "target": "wireapp/core-crypto",
+  "app": "Wire core-crypto",
+  "summary": "post-quantum KEM references: 10 -> 9",
+  "level": "info"
+ },
+ {
+  "date": "2026-12-11",
+  "kind": "code",
+  "target": "wireapp/core-crypto",
+  "app": "Wire core-crypto",
+  "summary": "post-quantum signature references: 12 -> 11",
+  "level": "info"
+ },
+ {
   "date": "2026-12-09",
   "kind": "code",
   "target": "signalapp/libsignal",

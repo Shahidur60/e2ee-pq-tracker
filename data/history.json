@@ -38,5 +38,13 @@
   "repos_with_pq_kem": 6,
   "repos_with_pq_sig": 4,
   "docs_mentioning_pq": 4
+ },
+ {
+  "date": "2026-12-11",
+  "tls_scanned": 32,
+  "tls_pq": 30,
+  "repos_with_pq_kem": 6,
+  "repos_with_pq_sig": 4,
+  "docs_mentioning_pq": 4
  }
 ]
