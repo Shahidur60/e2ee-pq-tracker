@@ -1,5 +1,21 @@
 [
  {
+  "date": "2026-12-12",
+  "kind": "web",
+  "target": "https://web.whatsapp.com/",
+  "app": "whatsapp",
+  "summary": "ML-KEM/Kyber strings in web client: 0 -> 21",
+  "level": "important"
+ },
+ {
+  "date": "2026-12-12",
+  "kind": "web",
+  "target": "https://web.whatsapp.com/",
+  "app": "whatsapp",
+  "summary": "PQXDH strings in web client: 0 -> 22",
+  "level": "important"
+ },
+ {
   "date": "2026-12-11",
   "kind": "code",
   "target": "wireapp/core-crypto",
