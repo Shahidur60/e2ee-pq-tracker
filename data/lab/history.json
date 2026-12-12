@@ -1510,7 +1510,7 @@
     "app_tls_pq_offered": 0,
     "app_tls_pq_selected": 0,
     "other_tcp": 0,
-    "third_party_tls": 10,
+    "third_party_tls": 13,
     "signing_keys": [
      {
       "key": "RSA 1024",
@@ -1575,7 +1575,7 @@
     "app_tls_pq_offered": 0,
     "app_tls_pq_selected": 0,
     "other_tcp": 0,
-    "third_party_tls": 7,
+    "third_party_tls": 5,
     "signing_keys": [
      {
       "key": "RSA 1024",
@@ -1593,7 +1593,7 @@
     ]
    },
    "viber": {
-    "version": "29.8.1.0",
+    "version": "29.9.0.0",
     "apk_ok": true,
     "ran": true,
     "run_error": "",
@@ -1601,7 +1601,7 @@
     "app_tls_pq_offered": 1,
     "app_tls_pq_selected": 1,
     "other_tcp": 0,
-    "third_party_tls": 15,
+    "third_party_tls": 17,
     "signing_keys": [
      {
       "key": "RSA 2048",
@@ -1623,7 +1623,7 @@
     "app_tls_pq_offered": 2,
     "app_tls_pq_selected": 2,
     "other_tcp": 0,
-    "third_party_tls": 3,
+    "third_party_tls": 2,
     "signing_keys": [
      {
       "key": "RSA 1024",
@@ -1660,7 +1660,7 @@
     "app_tls_pq_offered": 0,
     "app_tls_pq_selected": 0,
     "other_tcp": 0,
-    "third_party_tls": 5,
+    "third_party_tls": 4,
     "signing_keys": [
      {
       "key": "DSA 1024",
@@ -1693,7 +1693,7 @@
     "app_tls_pq_offered": 0,
     "app_tls_pq_selected": 0,
     "other_tcp": 1,
-    "third_party_tls": 2,
+    "third_party_tls": 1,
     "signing_keys": [
      {
       "key": "RSA 1024",
@@ -1712,111 +1712,59 @@
     "p256_ca_hosts": []
    },
    "simplex": {
-    "version": "7.1.7",
-    "apk_ok": true,
-    "ran": true,
-    "run_error": "",
+    "version": null,
+    "apk_ok": false,
+    "ran": false,
+    "run_error": "no APK",
     "app_tls": 0,
     "app_tls_pq_offered": 0,
     "app_tls_pq_selected": 0,
     "other_tcp": 0,
-    "third_party_tls": 2,
-    "signing_keys": [
-     {
-      "key": "RSA 2048",
-      "schemes": [
-       "v1",
-       "v2",
-       "v3"
-      ]
-     }
-    ],
+    "third_party_tls": 0,
+    "signing_keys": [],
     "pq_code": [],
     "p256_ca_hosts": []
    },
    "session": {
-    "version": "1.33.10",
-    "apk_ok": true,
-    "ran": true,
-    "run_error": "",
+    "version": null,
+    "apk_ok": false,
+    "ran": false,
+    "run_error": "no APK",
     "app_tls": 0,
     "app_tls_pq_offered": 0,
     "app_tls_pq_selected": 0,
     "other_tcp": 0,
-    "third_party_tls": 4,
-    "signing_keys": [
-     {
-      "key": "RSA 2048",
-      "schemes": [
-       "v2"
-      ]
-     }
-    ],
-    "pq_code": [
-     "ML-DSA / Dilithium",
-     "ML-KEM / Kyber",
-     "SLH-DSA / SPHINCS+",
-     "X-Wing"
-    ],
+    "third_party_tls": 0,
+    "signing_keys": [],
+    "pq_code": [],
     "p256_ca_hosts": []
    },
    "element": {
-    "version": "26.12.0",
-    "apk_ok": true,
-    "ran": true,
-    "run_error": "",
+    "version": null,
+    "apk_ok": false,
+    "ran": false,
+    "run_error": "no APK",
     "app_tls": 0,
     "app_tls_pq_offered": 0,
     "app_tls_pq_selected": 0,
     "other_tcp": 0,
-    "third_party_tls": 2,
-    "signing_keys": [
-     {
-      "key": "RSA 2048",
-      "schemes": [
-       "v1",
-       "v2",
-       "v3"
-      ]
-     }
-    ],
-    "pq_code": [
-     "ML-DSA / Dilithium",
-     "ML-KEM / Kyber",
-     "X-Wing"
-    ],
+    "third_party_tls": 0,
+    "signing_keys": [],
+    "pq_code": [],
     "p256_ca_hosts": []
    },
    "wire": {
-    "version": "4.39.0-56291-prod",
-    "apk_ok": true,
-    "ran": true,
-    "run_error": "",
-    "app_tls": 1,
+    "version": null,
+    "apk_ok": false,
+    "ran": false,
+    "run_error": "no APK",
+    "app_tls": 0,
     "app_tls_pq_offered": 0,
     "app_tls_pq_selected": 0,
     "other_tcp": 0,
-    "third_party_tls": 3,
-    "signing_keys": [
-     {
-      "key": "RSA 2048",
-      "schemes": [
-       "v1",
-       "v2"
-      ]
-     },
-     {
-      "key": "RSA 4096",
-      "schemes": [
-       "v3"
-      ]
-     }
-    ],
-    "pq_code": [
-     "ML-DSA / Dilithium",
-     "ML-KEM / Kyber",
-     "SLH-DSA / SPHINCS+"
-    ],
+    "third_party_tls": 0,
+    "signing_keys": [],
+    "pq_code": [],
     "p256_ca_hosts": []
    },
    "threema": {
@@ -1854,7 +1802,7 @@
     "app_tls_pq_offered": 0,
     "app_tls_pq_selected": 0,
     "other_tcp": 0,
-    "third_party_tls": 1,
+    "third_party_tls": 0,
     "signing_keys": [
      {
       "key": "RSA 2048",
