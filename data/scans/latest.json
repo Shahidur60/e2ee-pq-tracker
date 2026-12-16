@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-16T02:25:20+00:00",
+ "generated_at": "2026-12-16T17:20:11+00:00",
  "openssl": "OpenSSL 3.5.10 1 Dec 2026 (Library: OpenSSL 3.5.10 1 Dec 2026)",
  "tls": [
   {
@@ -190,7 +190,7 @@
    "checked": "2026-12-16"
   },
   {
-   "host": "scontent-iad3-2.xx.fbcdn.net",
+   "host": "scontent-dfw5-1.xx.fbcdn.net",
    "ok": true,
    "group": "X25519MLKEM768",
    "pq": true,
@@ -201,7 +201,7 @@
    "checked": "2026-12-16"
   },
   {
-   "host": "scontent-sjc6-1.xx.fbcdn.net",
+   "host": "scontent-ord5-1.xx.fbcdn.net",
    "ok": true,
    "group": "X25519MLKEM768",
    "pq": true,
@@ -212,7 +212,7 @@
    "checked": "2026-12-16"
   },
   {
-   "host": "static-iad3-2.xx.fbcdn.net",
+   "host": "static-dfw5-1.xx.fbcdn.net",
    "ok": true,
    "group": "X25519MLKEM768",
    "pq": true,
@@ -469,10 +469,10 @@
   {
    "repo": "element-hq/element-web",
    "app": "element",
-   "commit": "27a896def20dd3695a5e22c1f5aa0acee51fa931",
+   "commit": "aec4ccb4750b69839225171eef62485e5fe3466a",
    "branch": "develop",
-   "commit_date": "2026-12-15T22:43:42Z",
-   "files": 5663,
+   "commit_date": "2026-12-16T16:47:19Z",
+   "files": 5667,
    "pq_kem": {
     "count": 0,
     "source_files": 0,
@@ -551,33 +551,33 @@
    "repo": "wireapp/core-crypto",
    "library": "Wire core-crypto",
    "used_by": "Wire (MLS)",
-   "commit": "371ff289e5bc2c92443354d69bef22f9dbf498f1",
+   "commit": "086964727fd6396dfd713ecdc7acf62980fded02",
    "branch": "main",
-   "commit_date": "2026-12-15T13:58:08+01:00",
-   "files": 840,
+   "commit_date": "2026-12-16T17:33:50+01:00",
+   "files": 844,
    "pq_kem": {
-    "count": 9,
-    "source_files": 5,
+    "count": 12,
+    "source_files": 6,
     "examples": [
      {
       "path": "crypto-ffi/src/cipher_suite.rs",
-      "url": "https://github.com/wireapp/core-crypto/blob/371ff289e5bc2c92443354d69bef22f9dbf498f1/crypto-ffi/src/cipher_suite.rs"
+      "url": "https://github.com/wireapp/core-crypto/blob/086964727fd6396dfd713ecdc7acf62980fded02/crypto-ffi/src/cipher_suite.rs"
+     },
+     {
+      "path": "crypto/src/mls/conversation/commit.rs",
+      "url": "https://github.com/wireapp/core-crypto/blob/086964727fd6396dfd713ecdc7acf62980fded02/crypto/src/mls/conversation/commit.rs"
      },
      {
       "path": "crypto/src/mls/conversation/config.rs",
-      "url": "https://github.com/wireapp/core-crypto/blob/371ff289e5bc2c92443354d69bef22f9dbf498f1/crypto/src/mls/conversation/config.rs"
+      "url": "https://github.com/wireapp/core-crypto/blob/086964727fd6396dfd713ecdc7acf62980fded02/crypto/src/mls/conversation/config.rs"
      },
      {
       "path": "crypto/src/mls_provider/crypto_provider.rs",
-      "url": "https://github.com/wireapp/core-crypto/blob/371ff289e5bc2c92443354d69bef22f9dbf498f1/crypto/src/mls_provider/crypto_provider.rs"
+      "url": "https://github.com/wireapp/core-crypto/blob/086964727fd6396dfd713ecdc7acf62980fded02/crypto/src/mls_provider/crypto_provider.rs"
      },
      {
       "path": "e2e-identity/src/acquisition/serialization.rs",
-      "url": "https://github.com/wireapp/core-crypto/blob/371ff289e5bc2c92443354d69bef22f9dbf498f1/e2e-identity/src/acquisition/serialization.rs"
-     },
-     {
-      "path": "keystore/src/migrations/historical.rs",
-      "url": "https://github.com/wireapp/core-crypto/blob/371ff289e5bc2c92443354d69bef22f9dbf498f1/keystore/src/migrations/historical.rs"
+      "url": "https://github.com/wireapp/core-crypto/blob/086964727fd6396dfd713ecdc7acf62980fded02/e2e-identity/src/acquisition/serialization.rs"
      }
     ]
    },
@@ -587,23 +587,23 @@
     "examples": [
      {
       "path": "crypto-ffi/src/cipher_suite.rs",
-      "url": "https://github.com/wireapp/core-crypto/blob/371ff289e5bc2c92443354d69bef22f9dbf498f1/crypto-ffi/src/cipher_suite.rs"
+      "url": "https://github.com/wireapp/core-crypto/blob/086964727fd6396dfd713ecdc7acf62980fded02/crypto-ffi/src/cipher_suite.rs"
      },
      {
       "path": "crypto/src/mls/conversation/config.rs",
-      "url": "https://github.com/wireapp/core-crypto/blob/371ff289e5bc2c92443354d69bef22f9dbf498f1/crypto/src/mls/conversation/config.rs"
+      "url": "https://github.com/wireapp/core-crypto/blob/086964727fd6396dfd713ecdc7acf62980fded02/crypto/src/mls/conversation/config.rs"
      },
      {
       "path": "crypto/src/mls/conversation/mutable/decrypt/inbox.rs",
-      "url": "https://github.com/wireapp/core-crypto/blob/371ff289e5bc2c92443354d69bef22f9dbf498f1/crypto/src/mls/conversation/mutable/decrypt/inbox.rs"
+      "url": "https://github.com/wireapp/core-crypto/blob/086964727fd6396dfd713ecdc7acf62980fded02/crypto/src/mls/conversation/mutable/decrypt/inbox.rs"
      },
      {
       "path": "crypto/src/mls/credential/ext.rs",
-      "url": "https://github.com/wireapp/core-crypto/blob/371ff289e5bc2c92443354d69bef22f9dbf498f1/crypto/src/mls/credential/ext.rs"
+      "url": "https://github.com/wireapp/core-crypto/blob/086964727fd6396dfd713ecdc7acf62980fded02/crypto/src/mls/credential/ext.rs"
      },
      {
       "path": "crypto/src/mls_provider/crypto_provider.rs",
-      "url": "https://github.com/wireapp/core-crypto/blob/371ff289e5bc2c92443354d69bef22f9dbf498f1/crypto/src/mls_provider/crypto_provider.rs"
+      "url": "https://github.com/wireapp/core-crypto/blob/086964727fd6396dfd713ecdc7acf62980fded02/crypto/src/mls_provider/crypto_provider.rs"
      }
     ]
    },
@@ -711,9 +711,9 @@
    "repo": "jedisct1/libsodium",
    "library": "libsodium",
    "used_by": "many custom E2EE apps",
-   "commit": "60a36106fbd32577a8bf8a2569ab584e8dd78308",
+   "commit": "afbeed145e907a093aebf343c9ddcf0b01c28ae6",
    "branch": "master",
-   "commit_date": "2026-12-15T14:17:53+01:00",
+   "commit_date": "2026-12-16T13:01:26+01:00",
    "files": 769,
    "pq_kem": {
     "count": 45,
@@ -721,23 +721,23 @@
     "examples": [
      {
       "path": "src/libsodium/crypto_kem/crypto_kem.c",
-      "url": "https://github.com/jedisct1/libsodium/blob/60a36106fbd32577a8bf8a2569ab584e8dd78308/src/libsodium/crypto_kem/crypto_kem.c"
+      "url": "https://github.com/jedisct1/libsodium/blob/afbeed145e907a093aebf343c9ddcf0b01c28ae6/src/libsodium/crypto_kem/crypto_kem.c"
      },
      {
       "path": "src/libsodium/crypto_kem/mlkem768/kem_mlkem768.c",
-      "url": "https://github.com/jedisct1/libsodium/blob/60a36106fbd32577a8bf8a2569ab584e8dd78308/src/libsodium/crypto_kem/mlkem768/kem_mlkem768.c"
+      "url": "https://github.com/jedisct1/libsodium/blob/afbeed145e907a093aebf343c9ddcf0b01c28ae6/src/libsodium/crypto_kem/mlkem768/kem_mlkem768.c"
      },
      {
       "path": "src/libsodium/crypto_kem/mlkem768/ref/kem_mlkem768_ref.c",
-      "url": "https://github.com/jedisct1/libsodium/blob/60a36106fbd32577a8bf8a2569ab584e8dd78308/src/libsodium/crypto_kem/mlkem768/ref/kem_mlkem768_ref.c"
+      "url": "https://github.com/jedisct1/libsodium/blob/afbeed145e907a093aebf343c9ddcf0b01c28ae6/src/libsodium/crypto_kem/mlkem768/ref/kem_mlkem768_ref.c"
      },
      {
       "path": "src/libsodium/crypto_kem/mlkem768/ref/kem_mlkem768_ref.h",
-      "url": "https://github.com/jedisct1/libsodium/blob/60a36106fbd32577a8bf8a2569ab584e8dd78308/src/libsodium/crypto_kem/mlkem768/ref/kem_mlkem768_ref.h"
+      "url": "https://github.com/jedisct1/libsodium/blob/afbeed145e907a093aebf343c9ddcf0b01c28ae6/src/libsodium/crypto_kem/mlkem768/ref/kem_mlkem768_ref.h"
      },
      {
       "path": "src/libsodium/crypto_kem/xwing/kem_xwing.c",
-      "url": "https://github.com/jedisct1/libsodium/blob/60a36106fbd32577a8bf8a2569ab584e8dd78308/src/libsodium/crypto_kem/xwing/kem_xwing.c"
+      "url": "https://github.com/jedisct1/libsodium/blob/afbeed145e907a093aebf343c9ddcf0b01c28ae6/src/libsodium/crypto_kem/xwing/kem_xwing.c"
      }
     ]
    },
@@ -747,23 +747,23 @@
     "examples": [
      {
       "path": "src/libsodium/crypto_pqsign/mldsa44/pqsign_mldsa44.c",
-      "url": "https://github.com/jedisct1/libsodium/blob/60a36106fbd32577a8bf8a2569ab584e8dd78308/src/libsodium/crypto_pqsign/mldsa44/pqsign_mldsa44.c"
+      "url": "https://github.com/jedisct1/libsodium/blob/afbeed145e907a093aebf343c9ddcf0b01c28ae6/src/libsodium/crypto_pqsign/mldsa44/pqsign_mldsa44.c"
      },
      {
       "path": "src/libsodium/crypto_pqsign/mldsa44/ref/pqsign_mldsa44_ref.c",
-      "url": "https://github.com/jedisct1/libsodium/blob/60a36106fbd32577a8bf8a2569ab584e8dd78308/src/libsodium/crypto_pqsign/mldsa44/ref/pqsign_mldsa44_ref.c"
+      "url": "https://github.com/jedisct1/libsodium/blob/afbeed145e907a093aebf343c9ddcf0b01c28ae6/src/libsodium/crypto_pqsign/mldsa44/ref/pqsign_mldsa44_ref.c"
      },
      {
       "path": "src/libsodium/crypto_pqsign/mldsa44/ref/pqsign_mldsa44_ref.h",
-      "url": "https://github.com/jedisct1/libsodium/blob/60a36106fbd32577a8bf8a2569ab584e8dd78308/src/libsodium/crypto_pqsign/mldsa44/ref/pqsign_mldsa44_ref.h"
+      "url": "https://github.com/jedisct1/libsodium/blob/afbeed145e907a093aebf343c9ddcf0b01c28ae6/src/libsodium/crypto_pqsign/mldsa44/ref/pqsign_mldsa44_ref.h"
      },
      {
       "path": "src/libsodium/crypto_pqsign/slhdsa/pqsign_slhdsa_sha2128s.c",
-      "url": "https://github.com/jedisct1/libsodium/blob/60a36106fbd32577a8bf8a2569ab584e8dd78308/src/libsodium/crypto_pqsign/slhdsa/pqsign_slhdsa_sha2128s.c"
+      "url": "https://github.com/jedisct1/libsodium/blob/afbeed145e907a093aebf343c9ddcf0b01c28ae6/src/libsodium/crypto_pqsign/slhdsa/pqsign_slhdsa_sha2128s.c"
      },
      {
       "path": "src/libsodium/crypto_pqsign/slhdsa/ref/pqsign_slhdsa_sha2128s_ref.c",
-      "url": "https://github.com/jedisct1/libsodium/blob/60a36106fbd32577a8bf8a2569ab584e8dd78308/src/libsodium/crypto_pqsign/slhdsa/ref/pqsign_slhdsa_sha2128s_ref.c"
+      "url": "https://github.com/jedisct1/libsodium/blob/afbeed145e907a093aebf343c9ddcf0b01c28ae6/src/libsodium/crypto_pqsign/slhdsa/ref/pqsign_slhdsa_sha2128s_ref.c"
      }
     ]
    },
@@ -796,7 +796,7 @@
    "ok": true,
    "scripts": 0,
    "scripts_scanned": 0,
-   "bytes": 41184,
+   "bytes": 41200,
    "hits": {
     "ML-KEM/Kyber": 0,
     "ML-DSA/Dilithium": 0,
@@ -844,7 +844,7 @@
    "ok": true,
    "scripts": 9,
    "scripts_scanned": 9,
-   "bytes": 340067,
+   "bytes": 341671,
    "hits": {
     "ML-KEM/Kyber": 0,
     "ML-DSA/Dilithium": 0,
@@ -1048,7 +1048,7 @@
    "url": "https://core.telegram.org/api/end-to-end",
    "format": "html",
    "ok": true,
-   "bytes": 27530,
+   "bytes": 27531,
    "chars": 15368,
    "text_sha256": "84b787dac783c41b8db4f3abe7cb5de52dc876f8f9d396e99a47d8c227ab5b7f",
    "content_sha256": "84b787dac783c41b8db4f3abe7cb5de52dc876f8f9d396e99a47d8c227ab5b7f",

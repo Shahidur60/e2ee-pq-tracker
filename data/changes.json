@@ -2,6 +2,14 @@
  {
   "date": "2026-12-16",
   "kind": "code",
+  "target": "wireapp/core-crypto",
+  "app": "Wire core-crypto",
+  "summary": "post-quantum KEM references: 9 -> 12",
+  "level": "info"
+ },
+ {
+  "date": "2026-12-16",
+  "kind": "code",
   "target": "simplex-chat/simplexmq",
   "app": "simplexmq",
   "summary": "post-quantum KEM references: 27 -> 30",
