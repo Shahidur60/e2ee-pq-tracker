@@ -2580,11 +2580,11 @@
     "apk_ok": true,
     "ran": true,
     "run_error": "",
-    "app_tls": 7,
+    "app_tls": 8,
     "app_tls_pq_offered": 0,
     "app_tls_pq_selected": 0,
     "other_tcp": 0,
-    "third_party_tls": 12,
+    "third_party_tls": 9,
     "signing_keys": [
      {
       "key": "RSA 1024",
@@ -2649,7 +2649,7 @@
     "app_tls_pq_offered": 0,
     "app_tls_pq_selected": 0,
     "other_tcp": 0,
-    "third_party_tls": 7,
+    "third_party_tls": 8,
     "signing_keys": [
      {
       "key": "RSA 1024",
@@ -2671,11 +2671,11 @@
     "apk_ok": true,
     "ran": true,
     "run_error": "",
-    "app_tls": 6,
-    "app_tls_pq_offered": 1,
-    "app_tls_pq_selected": 1,
+    "app_tls": 5,
+    "app_tls_pq_offered": 0,
+    "app_tls_pq_selected": 0,
     "other_tcp": 0,
-    "third_party_tls": 16,
+    "third_party_tls": 15,
     "signing_keys": [
      {
       "key": "RSA 2048",
@@ -2697,7 +2697,7 @@
     "app_tls_pq_offered": 2,
     "app_tls_pq_selected": 2,
     "other_tcp": 0,
-    "third_party_tls": 2,
+    "third_party_tls": 3,
     "signing_keys": [
      {
       "key": "RSA 1024",
@@ -2734,7 +2734,7 @@
     "app_tls_pq_offered": 0,
     "app_tls_pq_selected": 0,
     "other_tcp": 0,
-    "third_party_tls": 4,
+    "third_party_tls": 6,
     "signing_keys": [
      {
       "key": "DSA 1024",
@@ -2767,7 +2767,7 @@
     "app_tls_pq_offered": 0,
     "app_tls_pq_selected": 0,
     "other_tcp": 1,
-    "third_party_tls": 1,
+    "third_party_tls": 2,
     "signing_keys": [
      {
       "key": "RSA 1024",
@@ -2794,7 +2794,7 @@
     "app_tls_pq_offered": 0,
     "app_tls_pq_selected": 0,
     "other_tcp": 0,
-    "third_party_tls": 1,
+    "third_party_tls": 2,
     "signing_keys": [
      {
       "key": "RSA 2048",
@@ -2817,7 +2817,7 @@
     "app_tls_pq_offered": 0,
     "app_tls_pq_selected": 0,
     "other_tcp": 0,
-    "third_party_tls": 3,
+    "third_party_tls": 4,
     "signing_keys": [
      {
       "key": "RSA 2048",
@@ -2903,7 +2903,7 @@
     "app_tls_pq_offered": 0,
     "app_tls_pq_selected": 0,
     "other_tcp": 0,
-    "third_party_tls": 1,
+    "third_party_tls": 2,
     "signing_keys": [
      {
       "key": "RSA 4096",
