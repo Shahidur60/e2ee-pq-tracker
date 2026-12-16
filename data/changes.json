@@ -1,5 +1,13 @@
 [
  {
+  "date": "2026-12-16",
+  "kind": "code",
+  "target": "simplex-chat/simplexmq",
+  "app": "simplexmq",
+  "summary": "post-quantum KEM references: 27 -> 30",
+  "level": "info"
+ },
+ {
   "date": "2026-12-13",
   "kind": "web",
   "target": "https://web.whatsapp.com/",
