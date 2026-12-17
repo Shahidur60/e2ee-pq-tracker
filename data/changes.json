@@ -1,5 +1,21 @@
 [
  {
+  "date": "2026-12-17",
+  "kind": "code",
+  "target": "wireapp/core-crypto",
+  "app": "Wire core-crypto",
+  "summary": "post-quantum KEM references: 12 -> 13",
+  "level": "info"
+ },
+ {
+  "date": "2026-12-17",
+  "kind": "code",
+  "target": "simplex-chat/simplexmq",
+  "app": "simplexmq",
+  "summary": "post-quantum KEM references: 30 -> 37",
+  "level": "info"
+ },
+ {
   "date": "2026-12-16",
   "kind": "code",
   "target": "wireapp/core-crypto",

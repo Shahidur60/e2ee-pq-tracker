@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-16T17:20:11+00:00",
+ "generated_at": "2026-12-17T13:16:25+00:00",
  "openssl": "OpenSSL 3.5.10 1 Dec 2026 (Library: OpenSSL 3.5.10 1 Dec 2026)",
  "tls": [
   {
@@ -11,7 +11,7 @@
    "leaf_signature": "ecdsa_secp256r1_sha256",
    "app": "whatsapp",
    "role": "web client",
-   "checked": "2026-12-16"
+   "checked": "2026-12-17"
   },
   {
    "host": "chat.signal.org",
@@ -22,7 +22,7 @@
    "leaf_signature": "ed25519",
    "app": "signal",
    "role": "app transport",
-   "checked": "2026-12-16"
+   "checked": "2026-12-17"
   },
   {
    "host": "www.messenger.com",
@@ -33,7 +33,7 @@
    "leaf_signature": "ecdsa_secp256r1_sha256",
    "app": "messenger",
    "role": "web client",
-   "checked": "2026-12-16"
+   "checked": "2026-12-17"
   },
   {
    "host": "messages.google.com",
@@ -44,7 +44,7 @@
    "leaf_signature": "ecdsa_secp256r1_sha256",
    "app": "google-messages",
    "role": "web client",
-   "checked": "2026-12-16"
+   "checked": "2026-12-17"
   },
   {
    "host": "web.telegram.org",
@@ -55,7 +55,7 @@
    "leaf_signature": "rsa_pss_rsae_sha256",
    "app": "telegram",
    "role": "web client",
-   "checked": "2026-12-16"
+   "checked": "2026-12-17"
   },
   {
    "host": "app.wire.com",
@@ -66,7 +66,7 @@
    "leaf_signature": "rsa_pss_rsae_sha256",
    "app": "wire",
    "role": "web client",
-   "checked": "2026-12-16"
+   "checked": "2026-12-17"
   },
   {
    "host": "prod-nginz-https.wire.com",
@@ -77,7 +77,7 @@
    "leaf_signature": "rsa_pss_rsae_sha256",
    "app": "wire",
    "role": "app transport",
-   "checked": "2026-12-16"
+   "checked": "2026-12-17"
   },
   {
    "host": "web.threema.ch",
@@ -88,7 +88,7 @@
    "leaf_signature": "ecdsa_secp256r1_sha256",
    "app": "threema",
    "role": "web client",
-   "checked": "2026-12-16"
+   "checked": "2026-12-17"
   },
   {
    "host": "app.element.io",
@@ -99,7 +99,7 @@
    "leaf_signature": "ecdsa_secp256r1_sha256",
    "app": "element",
    "role": "web client",
-   "checked": "2026-12-16"
+   "checked": "2026-12-17"
   },
   {
    "host": "matrix-client.matrix.org",
@@ -110,7 +110,7 @@
    "leaf_signature": "ecdsa_secp256r1_sha256",
    "app": "element",
    "role": "app transport (matrix.org homeserver)",
-   "checked": "2026-12-16"
+   "checked": "2026-12-17"
   },
   {
    "host": "discord.com",
@@ -121,7 +121,7 @@
    "leaf_signature": "ecdsa_secp256r1_sha256",
    "app": "discord",
    "role": "web client",
-   "checked": "2026-12-16"
+   "checked": "2026-12-17"
   },
   {
    "host": "getsession.org",
@@ -132,7 +132,7 @@
    "leaf_signature": "ecdsa_secp256r1_sha256",
    "app": "session",
    "role": "project site",
-   "checked": "2026-12-16"
+   "checked": "2026-12-17"
   },
   {
    "host": "simplex.chat",
@@ -143,7 +143,7 @@
    "leaf_signature": "rsa_pss_rsae_sha256",
    "app": "simplex",
    "role": "project site",
-   "checked": "2026-12-16"
+   "checked": "2026-12-17"
   },
   {
    "host": "www.viber.com",
@@ -154,7 +154,7 @@
    "leaf_signature": "rsa_pss_rsae_sha256",
    "app": "viber",
    "role": "project site",
-   "checked": "2026-12-16"
+   "checked": "2026-12-17"
   },
   {
    "host": "www.icloud.com",
@@ -165,7 +165,7 @@
    "leaf_signature": "rsa_pss_rsae_sha256",
    "app": "imessage",
    "role": "web (iCloud)",
-   "checked": "2026-12-16"
+   "checked": "2026-12-17"
   },
   {
    "host": "b-graph.facebook.com",
@@ -176,7 +176,7 @@
    "leaf_signature": "ecdsa_secp256r1_sha256",
    "app": "messenger",
    "role": "Android app server (seen in lab)",
-   "checked": "2026-12-16"
+   "checked": "2026-12-17"
   },
   {
    "host": "lookaside.facebook.com",
@@ -187,10 +187,10 @@
    "leaf_signature": "ecdsa_secp256r1_sha256",
    "app": "messenger",
    "role": "Android app server (seen in lab)",
-   "checked": "2026-12-16"
+   "checked": "2026-12-17"
   },
   {
-   "host": "scontent-dfw5-1.xx.fbcdn.net",
+   "host": "scontent-lga3-1.xx.fbcdn.net",
    "ok": true,
    "group": "X25519MLKEM768",
    "pq": true,
@@ -198,10 +198,10 @@
    "leaf_signature": "ecdsa_secp256r1_sha256",
    "app": "messenger",
    "role": "Android app server (seen in lab)",
-   "checked": "2026-12-16"
+   "checked": "2026-12-17"
   },
   {
-   "host": "scontent-ord5-1.xx.fbcdn.net",
+   "host": "scontent-qro1-2.xx.fbcdn.net",
    "ok": true,
    "group": "X25519MLKEM768",
    "pq": true,
@@ -209,10 +209,10 @@
    "leaf_signature": "ecdsa_secp256r1_sha256",
    "app": "messenger",
    "role": "Android app server (seen in lab)",
-   "checked": "2026-12-16"
+   "checked": "2026-12-17"
   },
   {
-   "host": "static-dfw5-1.xx.fbcdn.net",
+   "host": "static-lga3-1.xx.fbcdn.net",
    "ok": true,
    "group": "X25519MLKEM768",
    "pq": true,
@@ -220,7 +220,7 @@
    "leaf_signature": "ecdsa_secp256r1_sha256",
    "app": "messenger",
    "role": "Android app server (seen in lab)",
-   "checked": "2026-12-16"
+   "checked": "2026-12-17"
   },
   {
    "host": "z-m-gateway.facebook.com",
@@ -231,7 +231,7 @@
    "leaf_signature": "ecdsa_secp256r1_sha256",
    "app": "messenger",
    "role": "Android app server (seen in lab)",
-   "checked": "2026-12-16"
+   "checked": "2026-12-17"
   },
   {
    "host": "cdn.signal.org",
@@ -242,7 +242,7 @@
    "leaf_signature": "rsa_pss_rsae_sha256",
    "app": "signal",
    "role": "Android app server (seen in lab)",
-   "checked": "2026-12-16"
+   "checked": "2026-12-17"
   },
   {
    "host": "grpc.chat.signal.org",
@@ -253,7 +253,7 @@
    "leaf_signature": "ed25519",
    "app": "signal",
    "role": "Android app server (seen in lab)",
-   "checked": "2026-12-16"
+   "checked": "2026-12-17"
   },
   {
    "host": "updates2.signal.org",
@@ -264,7 +264,7 @@
    "leaf_signature": "rsa_pss_rsae_sha256",
    "app": "signal",
    "role": "Android app server (seen in lab)",
-   "checked": "2026-12-16"
+   "checked": "2026-12-17"
   },
   {
    "host": "abff.viber.com",
@@ -275,7 +275,7 @@
    "leaf_signature": "rsa_pss_rsae_sha256",
    "app": "viber",
    "role": "Android app server (seen in lab)",
-   "checked": "2026-12-16"
+   "checked": "2026-12-17"
   },
   {
    "host": "abtest.api.viber.com",
@@ -286,7 +286,7 @@
    "leaf_signature": "rsa_pss_rsae_sha256",
    "app": "viber",
    "role": "Android app server (seen in lab)",
-   "checked": "2026-12-16"
+   "checked": "2026-12-17"
   },
   {
    "host": "content.cdn.viber.com",
@@ -297,7 +297,7 @@
    "leaf_signature": "rsa_pss_rsae_sha256",
    "app": "viber",
    "role": "Android app server (seen in lab)",
-   "checked": "2026-12-16"
+   "checked": "2026-12-17"
   },
   {
    "host": "data-events.cdn.viber.com",
@@ -308,7 +308,7 @@
    "leaf_signature": "rsa_pss_rsae_sha256",
    "app": "viber",
    "role": "Android app server (seen in lab)",
-   "checked": "2026-12-16"
+   "checked": "2026-12-17"
   },
   {
    "host": "secure.viber.com",
@@ -319,7 +319,7 @@
    "leaf_signature": "rsa_pss_rsae_sha256",
    "app": "viber",
    "role": "Android app server (seen in lab)",
-   "checked": "2026-12-16"
+   "checked": "2026-12-17"
   },
   {
    "host": "api.whatsapp.net",
@@ -330,7 +330,7 @@
    "leaf_signature": "ecdsa_secp256r1_sha256",
    "app": "whatsapp",
    "role": "Android app server (seen in lab)",
-   "checked": "2026-12-16"
+   "checked": "2026-12-17"
   },
   {
    "host": "static.whatsapp.net",
@@ -341,7 +341,7 @@
    "leaf_signature": "ecdsa_secp256r1_sha256",
    "app": "whatsapp",
    "role": "Android app server (seen in lab)",
-   "checked": "2026-12-16"
+   "checked": "2026-12-17"
   },
   {
    "host": "v.whatsapp.net",
@@ -352,7 +352,7 @@
    "leaf_signature": "ecdsa_secp256r1_sha256",
    "app": "whatsapp",
    "role": "Android app server (seen in lab)",
-   "checked": "2026-12-16"
+   "checked": "2026-12-17"
   }
  ],
  "code": [
@@ -404,38 +404,38 @@
      }
     ]
    },
-   "checked": "2026-12-16"
+   "checked": "2026-12-17"
   },
   {
    "repo": "signalapp/Signal-Android",
    "app": "signal",
-   "commit": "5242e9cdd04c78b171b17292941fce4afba3904d",
+   "commit": "1597362f0c575b3f5b2c73b552f9e458d70ede6d",
    "branch": "main",
-   "commit_date": "2026-12-15T15:59:30-05:00",
-   "files": 11755,
+   "commit_date": "2026-12-16T16:43:20-05:00",
+   "files": 11790,
    "pq_kem": {
     "count": 81,
-    "source_files": 58,
+    "source_files": 59,
     "examples": [
      {
       "path": "app/src/main/java/org/thoughtcrime/securesms/backup/FullBackupExporter.java",
-      "url": "https://github.com/signalapp/Signal-Android/blob/5242e9cdd04c78b171b17292941fce4afba3904d/app/src/main/java/org/thoughtcrime/securesms/backup/FullBackupExporter.java"
+      "url": "https://github.com/signalapp/Signal-Android/blob/1597362f0c575b3f5b2c73b552f9e458d70ede6d/app/src/main/java/org/thoughtcrime/securesms/backup/FullBackupExporter.java"
      },
      {
       "path": "app/src/main/java/org/thoughtcrime/securesms/backup/FullBackupImporter.java",
-      "url": "https://github.com/signalapp/Signal-Android/blob/5242e9cdd04c78b171b17292941fce4afba3904d/app/src/main/java/org/thoughtcrime/securesms/backup/FullBackupImporter.java"
+      "url": "https://github.com/signalapp/Signal-Android/blob/1597362f0c575b3f5b2c73b552f9e458d70ede6d/app/src/main/java/org/thoughtcrime/securesms/backup/FullBackupImporter.java"
      },
      {
       "path": "app/src/main/java/org/thoughtcrime/securesms/backup/v2/BackupRepository.kt",
-      "url": "https://github.com/signalapp/Signal-Android/blob/5242e9cdd04c78b171b17292941fce4afba3904d/app/src/main/java/org/thoughtcrime/securesms/backup/v2/BackupRepository.kt"
+      "url": "https://github.com/signalapp/Signal-Android/blob/1597362f0c575b3f5b2c73b552f9e458d70ede6d/app/src/main/java/org/thoughtcrime/securesms/backup/v2/BackupRepository.kt"
      },
      {
       "path": "app/src/main/java/org/thoughtcrime/securesms/components/settings/app/changenumber/ChangeNumberRepository.kt",
-      "url": "https://github.com/signalapp/Signal-Android/blob/5242e9cdd04c78b171b17292941fce4afba3904d/app/src/main/java/org/thoughtcrime/securesms/components/settings/app/changenumber/ChangeNumberRepository.kt"
+      "url": "https://github.com/signalapp/Signal-Android/blob/1597362f0c575b3f5b2c73b552f9e458d70ede6d/app/src/main/java/org/thoughtcrime/securesms/components/settings/app/changenumber/ChangeNumberRepository.kt"
      },
      {
       "path": "app/src/main/java/org/thoughtcrime/securesms/components/settings/app/internal/InternalSettingsFragment.kt",
-      "url": "https://github.com/signalapp/Signal-Android/blob/5242e9cdd04c78b171b17292941fce4afba3904d/app/src/main/java/org/thoughtcrime/securesms/components/settings/app/internal/InternalSettingsFragment.kt"
+      "url": "https://github.com/signalapp/Signal-Android/blob/1597362f0c575b3f5b2c73b552f9e458d70ede6d/app/src/main/java/org/thoughtcrime/securesms/components/settings/app/internal/InternalSettingsFragment.kt"
      }
     ]
    },
@@ -444,7 +444,7 @@
     "source_files": 0,
     "examples": []
    },
-   "checked": "2026-12-16"
+   "checked": "2026-12-17"
   },
   {
    "repo": "matrix-org/vodozemac",
@@ -464,15 +464,15 @@
     "source_files": 0,
     "examples": []
    },
-   "checked": "2026-12-16"
+   "checked": "2026-12-17"
   },
   {
    "repo": "element-hq/element-web",
    "app": "element",
-   "commit": "aec4ccb4750b69839225171eef62485e5fe3466a",
+   "commit": "dbf2bca5e8c550283cf587a866dac5230f370398",
    "branch": "develop",
-   "commit_date": "2026-12-16T16:47:19Z",
-   "files": 5667,
+   "commit_date": "2026-12-17T11:39:53Z",
+   "files": 5666,
    "pq_kem": {
     "count": 0,
     "source_files": 0,
@@ -483,7 +483,7 @@
     "source_files": 0,
     "examples": []
    },
-   "checked": "2026-12-16"
+   "checked": "2026-12-17"
   },
   {
    "repo": "openmls/openmls",
@@ -545,39 +545,39 @@
      }
     ]
    },
-   "checked": "2026-12-16"
+   "checked": "2026-12-17"
   },
   {
    "repo": "wireapp/core-crypto",
    "library": "Wire core-crypto",
    "used_by": "Wire (MLS)",
-   "commit": "086964727fd6396dfd713ecdc7acf62980fded02",
+   "commit": "b97afa4e3c9f7de6beb37858262c28dd9254d413",
    "branch": "main",
-   "commit_date": "2026-12-16T17:33:50+01:00",
-   "files": 844,
+   "commit_date": "2026-12-17T12:23:02+01:00",
+   "files": 846,
    "pq_kem": {
-    "count": 12,
-    "source_files": 6,
+    "count": 13,
+    "source_files": 7,
     "examples": [
      {
       "path": "crypto-ffi/src/cipher_suite.rs",
-      "url": "https://github.com/wireapp/core-crypto/blob/086964727fd6396dfd713ecdc7acf62980fded02/crypto-ffi/src/cipher_suite.rs"
+      "url": "https://github.com/wireapp/core-crypto/blob/b97afa4e3c9f7de6beb37858262c28dd9254d413/crypto-ffi/src/cipher_suite.rs"
      },
      {
       "path": "crypto/src/mls/conversation/commit.rs",
-      "url": "https://github.com/wireapp/core-crypto/blob/086964727fd6396dfd713ecdc7acf62980fded02/crypto/src/mls/conversation/commit.rs"
+      "url": "https://github.com/wireapp/core-crypto/blob/b97afa4e3c9f7de6beb37858262c28dd9254d413/crypto/src/mls/conversation/commit.rs"
      },
      {
       "path": "crypto/src/mls/conversation/config.rs",
-      "url": "https://github.com/wireapp/core-crypto/blob/086964727fd6396dfd713ecdc7acf62980fded02/crypto/src/mls/conversation/config.rs"
+      "url": "https://github.com/wireapp/core-crypto/blob/b97afa4e3c9f7de6beb37858262c28dd9254d413/crypto/src/mls/conversation/config.rs"
      },
      {
       "path": "crypto/src/mls_provider/crypto_provider.rs",
-      "url": "https://github.com/wireapp/core-crypto/blob/086964727fd6396dfd713ecdc7acf62980fded02/crypto/src/mls_provider/crypto_provider.rs"
+      "url": "https://github.com/wireapp/core-crypto/blob/b97afa4e3c9f7de6beb37858262c28dd9254d413/crypto/src/mls_provider/crypto_provider.rs"
      },
      {
       "path": "e2e-identity/src/acquisition/serialization.rs",
-      "url": "https://github.com/wireapp/core-crypto/blob/086964727fd6396dfd713ecdc7acf62980fded02/e2e-identity/src/acquisition/serialization.rs"
+      "url": "https://github.com/wireapp/core-crypto/blob/b97afa4e3c9f7de6beb37858262c28dd9254d413/e2e-identity/src/acquisition/serialization.rs"
      }
     ]
    },
@@ -587,59 +587,59 @@
     "examples": [
      {
       "path": "crypto-ffi/src/cipher_suite.rs",
-      "url": "https://github.com/wireapp/core-crypto/blob/086964727fd6396dfd713ecdc7acf62980fded02/crypto-ffi/src/cipher_suite.rs"
+      "url": "https://github.com/wireapp/core-crypto/blob/b97afa4e3c9f7de6beb37858262c28dd9254d413/crypto-ffi/src/cipher_suite.rs"
      },
      {
       "path": "crypto/src/mls/conversation/config.rs",
-      "url": "https://github.com/wireapp/core-crypto/blob/086964727fd6396dfd713ecdc7acf62980fded02/crypto/src/mls/conversation/config.rs"
+      "url": "https://github.com/wireapp/core-crypto/blob/b97afa4e3c9f7de6beb37858262c28dd9254d413/crypto/src/mls/conversation/config.rs"
      },
      {
       "path": "crypto/src/mls/conversation/mutable/decrypt/inbox.rs",
-      "url": "https://github.com/wireapp/core-crypto/blob/086964727fd6396dfd713ecdc7acf62980fded02/crypto/src/mls/conversation/mutable/decrypt/inbox.rs"
+      "url": "https://github.com/wireapp/core-crypto/blob/b97afa4e3c9f7de6beb37858262c28dd9254d413/crypto/src/mls/conversation/mutable/decrypt/inbox.rs"
      },
      {
       "path": "crypto/src/mls/credential/ext.rs",
-      "url": "https://github.com/wireapp/core-crypto/blob/086964727fd6396dfd713ecdc7acf62980fded02/crypto/src/mls/credential/ext.rs"
+      "url": "https://github.com/wireapp/core-crypto/blob/b97afa4e3c9f7de6beb37858262c28dd9254d413/crypto/src/mls/credential/ext.rs"
      },
      {
       "path": "crypto/src/mls_provider/crypto_provider.rs",
-      "url": "https://github.com/wireapp/core-crypto/blob/086964727fd6396dfd713ecdc7acf62980fded02/crypto/src/mls_provider/crypto_provider.rs"
+      "url": "https://github.com/wireapp/core-crypto/blob/b97afa4e3c9f7de6beb37858262c28dd9254d413/crypto/src/mls_provider/crypto_provider.rs"
      }
     ]
    },
-   "checked": "2026-12-16"
+   "checked": "2026-12-17"
   },
   {
    "repo": "simplex-chat/simplexmq",
    "library": "simplexmq",
    "used_by": "SimpleX Chat",
-   "commit": "ab2e289de9d02ca229c26c05df2660c3075819e6",
+   "commit": "63690e6cf80a6406a832cc9824009ff0b1067cf1",
    "branch": "master",
-   "commit_date": "2026-12-15T18:18:39Z",
-   "files": 647,
+   "commit_date": "2026-12-16T22:24:30Z",
+   "files": 654,
    "pq_kem": {
-    "count": 30,
-    "source_files": 10,
+    "count": 37,
+    "source_files": 9,
     "examples": [
      {
       "path": "cbits/sntrup761.c",
-      "url": "https://github.com/simplex-chat/simplexmq/blob/ab2e289de9d02ca229c26c05df2660c3075819e6/cbits/sntrup761.c"
+      "url": "https://github.com/simplex-chat/simplexmq/blob/63690e6cf80a6406a832cc9824009ff0b1067cf1/cbits/sntrup761.c"
      },
      {
       "path": "cbits/sntrup761.h",
-      "url": "https://github.com/simplex-chat/simplexmq/blob/ab2e289de9d02ca229c26c05df2660c3075819e6/cbits/sntrup761.h"
+      "url": "https://github.com/simplex-chat/simplexmq/blob/63690e6cf80a6406a832cc9824009ff0b1067cf1/cbits/sntrup761.h"
      },
      {
       "path": "src/Simplex/Messaging/Crypto/Lazy.hs",
-      "url": "https://github.com/simplex-chat/simplexmq/blob/ab2e289de9d02ca229c26c05df2660c3075819e6/src/Simplex/Messaging/Crypto/Lazy.hs"
+      "url": "https://github.com/simplex-chat/simplexmq/blob/63690e6cf80a6406a832cc9824009ff0b1067cf1/src/Simplex/Messaging/Crypto/Lazy.hs"
      },
      {
       "path": "src/Simplex/Messaging/Crypto/Ratchet.hs",
-      "url": "https://github.com/simplex-chat/simplexmq/blob/ab2e289de9d02ca229c26c05df2660c3075819e6/src/Simplex/Messaging/Crypto/Ratchet.hs"
+      "url": "https://github.com/simplex-chat/simplexmq/blob/63690e6cf80a6406a832cc9824009ff0b1067cf1/src/Simplex/Messaging/Crypto/Ratchet.hs"
      },
      {
       "path": "src/Simplex/Messaging/Crypto/SNTRUP761.hs",
-      "url": "https://github.com/simplex-chat/simplexmq/blob/ab2e289de9d02ca229c26c05df2660c3075819e6/src/Simplex/Messaging/Crypto/SNTRUP761.hs"
+      "url": "https://github.com/simplex-chat/simplexmq/blob/63690e6cf80a6406a832cc9824009ff0b1067cf1/src/Simplex/Messaging/Crypto/SNTRUP761.hs"
      }
     ]
    },
@@ -648,7 +648,7 @@
     "source_files": 0,
     "examples": []
    },
-   "checked": "2026-12-16"
+   "checked": "2026-12-17"
   },
   {
    "repo": "threema-ch/threema-android",
@@ -667,15 +667,15 @@
     "source_files": 0,
     "examples": []
    },
-   "checked": "2026-12-16"
+   "checked": "2026-12-17"
   },
   {
    "repo": "session-foundation/session-android",
    "app": "session",
-   "commit": "f0ce758643ab5dba55e744438c60036fa08847db",
+   "commit": "acc1520f6a54a50ee2f98f4a565beeeccff7c7d4",
    "branch": "dev",
-   "commit_date": "2026-12-14T14:47:40+11:00",
-   "files": 2214,
+   "commit_date": "2026-12-17T17:06:06+11:00",
+   "files": 2221,
    "pq_kem": {
     "count": 0,
     "source_files": 0,
@@ -686,7 +686,7 @@
     "source_files": 0,
     "examples": []
    },
-   "checked": "2026-12-16"
+   "checked": "2026-12-17"
   },
   {
    "repo": "briar/briar",
@@ -705,15 +705,15 @@
     "source_files": 0,
     "examples": []
    },
-   "checked": "2026-12-16"
+   "checked": "2026-12-17"
   },
   {
    "repo": "jedisct1/libsodium",
    "library": "libsodium",
    "used_by": "many custom E2EE apps",
-   "commit": "afbeed145e907a093aebf343c9ddcf0b01c28ae6",
+   "commit": "933909e6d25a5a1f703cac543bf99a86e57d5327",
    "branch": "master",
-   "commit_date": "2026-12-16T13:01:26+01:00",
+   "commit_date": "2026-12-16T20:51:08+01:00",
    "files": 769,
    "pq_kem": {
     "count": 45,
@@ -721,23 +721,23 @@
     "examples": [
      {
       "path": "src/libsodium/crypto_kem/crypto_kem.c",
-      "url": "https://github.com/jedisct1/libsodium/blob/afbeed145e907a093aebf343c9ddcf0b01c28ae6/src/libsodium/crypto_kem/crypto_kem.c"
+      "url": "https://github.com/jedisct1/libsodium/blob/933909e6d25a5a1f703cac543bf99a86e57d5327/src/libsodium/crypto_kem/crypto_kem.c"
      },
      {
       "path": "src/libsodium/crypto_kem/mlkem768/kem_mlkem768.c",
-      "url": "https://github.com/jedisct1/libsodium/blob/afbeed145e907a093aebf343c9ddcf0b01c28ae6/src/libsodium/crypto_kem/mlkem768/kem_mlkem768.c"
+      "url": "https://github.com/jedisct1/libsodium/blob/933909e6d25a5a1f703cac543bf99a86e57d5327/src/libsodium/crypto_kem/mlkem768/kem_mlkem768.c"
      },
      {
       "path": "src/libsodium/crypto_kem/mlkem768/ref/kem_mlkem768_ref.c",
-      "url": "https://github.com/jedisct1/libsodium/blob/afbeed145e907a093aebf343c9ddcf0b01c28ae6/src/libsodium/crypto_kem/mlkem768/ref/kem_mlkem768_ref.c"
+      "url": "https://github.com/jedisct1/libsodium/blob/933909e6d25a5a1f703cac543bf99a86e57d5327/src/libsodium/crypto_kem/mlkem768/ref/kem_mlkem768_ref.c"
      },
      {
       "path": "src/libsodium/crypto_kem/mlkem768/ref/kem_mlkem768_ref.h",
-      "url": "https://github.com/jedisct1/libsodium/blob/afbeed145e907a093aebf343c9ddcf0b01c28ae6/src/libsodium/crypto_kem/mlkem768/ref/kem_mlkem768_ref.h"
+      "url": "https://github.com/jedisct1/libsodium/blob/933909e6d25a5a1f703cac543bf99a86e57d5327/src/libsodium/crypto_kem/mlkem768/ref/kem_mlkem768_ref.h"
      },
      {
       "path": "src/libsodium/crypto_kem/xwing/kem_xwing.c",
-      "url": "https://github.com/jedisct1/libsodium/blob/afbeed145e907a093aebf343c9ddcf0b01c28ae6/src/libsodium/crypto_kem/xwing/kem_xwing.c"
+      "url": "https://github.com/jedisct1/libsodium/blob/933909e6d25a5a1f703cac543bf99a86e57d5327/src/libsodium/crypto_kem/xwing/kem_xwing.c"
      }
     ]
    },
@@ -747,35 +747,35 @@
     "examples": [
      {
       "path": "src/libsodium/crypto_pqsign/mldsa44/pqsign_mldsa44.c",
-      "url": "https://github.com/jedisct1/libsodium/blob/afbeed145e907a093aebf343c9ddcf0b01c28ae6/src/libsodium/crypto_pqsign/mldsa44/pqsign_mldsa44.c"
+      "url": "https://github.com/jedisct1/libsodium/blob/933909e6d25a5a1f703cac543bf99a86e57d5327/src/libsodium/crypto_pqsign/mldsa44/pqsign_mldsa44.c"
      },
      {
       "path": "src/libsodium/crypto_pqsign/mldsa44/ref/pqsign_mldsa44_ref.c",
-      "url": "https://github.com/jedisct1/libsodium/blob/afbeed145e907a093aebf343c9ddcf0b01c28ae6/src/libsodium/crypto_pqsign/mldsa44/ref/pqsign_mldsa44_ref.c"
+      "url": "https://github.com/jedisct1/libsodium/blob/933909e6d25a5a1f703cac543bf99a86e57d5327/src/libsodium/crypto_pqsign/mldsa44/ref/pqsign_mldsa44_ref.c"
      },
      {
       "path": "src/libsodium/crypto_pqsign/mldsa44/ref/pqsign_mldsa44_ref.h",
-      "url": "https://github.com/jedisct1/libsodium/blob/afbeed145e907a093aebf343c9ddcf0b01c28ae6/src/libsodium/crypto_pqsign/mldsa44/ref/pqsign_mldsa44_ref.h"
+      "url": "https://github.com/jedisct1/libsodium/blob/933909e6d25a5a1f703cac543bf99a86e57d5327/src/libsodium/crypto_pqsign/mldsa44/ref/pqsign_mldsa44_ref.h"
      },
      {
       "path": "src/libsodium/crypto_pqsign/slhdsa/pqsign_slhdsa_sha2128s.c",
-      "url": "https://github.com/jedisct1/libsodium/blob/afbeed145e907a093aebf343c9ddcf0b01c28ae6/src/libsodium/crypto_pqsign/slhdsa/pqsign_slhdsa_sha2128s.c"
+      "url": "https://github.com/jedisct1/libsodium/blob/933909e6d25a5a1f703cac543bf99a86e57d5327/src/libsodium/crypto_pqsign/slhdsa/pqsign_slhdsa_sha2128s.c"
      },
      {
       "path": "src/libsodium/crypto_pqsign/slhdsa/ref/pqsign_slhdsa_sha2128s_ref.c",
-      "url": "https://github.com/jedisct1/libsodium/blob/afbeed145e907a093aebf343c9ddcf0b01c28ae6/src/libsodium/crypto_pqsign/slhdsa/ref/pqsign_slhdsa_sha2128s_ref.c"
+      "url": "https://github.com/jedisct1/libsodium/blob/933909e6d25a5a1f703cac543bf99a86e57d5327/src/libsodium/crypto_pqsign/slhdsa/ref/pqsign_slhdsa_sha2128s_ref.c"
      }
     ]
    },
-   "checked": "2026-12-16"
+   "checked": "2026-12-17"
   },
   {
    "repo": "telegramdesktop/tdesktop",
    "app": "telegram",
-   "commit": "dfb6feeb3d4fcfd7f956c89ab9b2519ae01eeea3",
+   "commit": "a963d09456f2ebe9990987e99c0821347fab9e33",
    "branch": "dev",
-   "commit_date": "2026-12-12T18:46:24+03:00",
-   "files": 7773,
+   "commit_date": "2026-12-16T23:52:07+04:00",
+   "files": 7793,
    "pq_kem": {
     "count": 0,
     "source_files": 0,
@@ -786,7 +786,7 @@
     "source_files": 0,
     "examples": []
    },
-   "checked": "2026-12-16"
+   "checked": "2026-12-17"
   }
  ],
  "web": [
@@ -796,7 +796,7 @@
    "ok": true,
    "scripts": 0,
    "scripts_scanned": 0,
-   "bytes": 41200,
+   "bytes": 41487,
    "hits": {
     "ML-KEM/Kyber": 0,
     "ML-DSA/Dilithium": 0,
@@ -804,7 +804,7 @@
     "sntrup": 0,
     "PQXDH": 0
    },
-   "checked": "2026-12-16"
+   "checked": "2026-12-17"
   },
   {
    "url": "https://app.element.io/",
@@ -820,7 +820,7 @@
     "sntrup": 0,
     "PQXDH": 0
    },
-   "checked": "2026-12-16"
+   "checked": "2026-12-17"
   },
   {
    "url": "https://web.telegram.org/a/",
@@ -836,7 +836,7 @@
     "sntrup": 0,
     "PQXDH": 0
    },
-   "checked": "2026-12-16"
+   "checked": "2026-12-17"
   },
   {
    "url": "https://app.wire.com/",
@@ -852,7 +852,7 @@
     "sntrup": 0,
     "PQXDH": 0
    },
-   "checked": "2026-12-16"
+   "checked": "2026-12-17"
   }
  ],
  "docs": [
@@ -881,7 +881,7 @@
     "Curve25519/X25519": 21,
     "P-256/ECDSA": 0
    },
-   "checked": "2026-12-16"
+   "checked": "2026-12-17"
   },
   {
    "id": "signal-pqxdh",
@@ -906,7 +906,7 @@
     "Curve25519/X25519": 9,
     "P-256/ECDSA": 0
    },
-   "checked": "2026-12-16"
+   "checked": "2026-12-17"
   },
   {
    "id": "signal-doubleratchet",
@@ -931,7 +931,7 @@
     "Curve25519/X25519": 2,
     "P-256/ECDSA": 0
    },
-   "checked": "2026-12-16"
+   "checked": "2026-12-17"
   },
   {
    "id": "apple-platform-security",
@@ -958,7 +958,7 @@
     "Curve25519/X25519": 8,
     "P-256/ECDSA": 16
    },
-   "checked": "2026-12-16"
+   "checked": "2026-12-17"
   },
   {
    "id": "messenger-e2ee",
@@ -985,7 +985,7 @@
     "Curve25519/X25519": 7,
     "P-256/ECDSA": 0
    },
-   "checked": "2026-12-16"
+   "checked": "2026-12-17"
   },
   {
    "id": "google-messages-e2ee",
@@ -1012,7 +1012,7 @@
     "Curve25519/X25519": 1,
     "P-256/ECDSA": 0
    },
-   "checked": "2026-12-16"
+   "checked": "2026-12-17"
   },
   {
    "id": "threema-crypto",
@@ -1039,7 +1039,7 @@
     "Curve25519/X25519": 14,
     "P-256/ECDSA": 3
    },
-   "checked": "2026-12-16"
+   "checked": "2026-12-17"
   },
   {
    "id": "telegram-e2e",
@@ -1064,7 +1064,7 @@
     "Curve25519/X25519": 0,
     "P-256/ECDSA": 0
    },
-   "checked": "2026-12-16"
+   "checked": "2026-12-17"
   },
   {
    "id": "session-whitepaper",
@@ -1090,7 +1090,7 @@
     "Curve25519/X25519": 12,
     "P-256/ECDSA": 0
    },
-   "checked": "2026-12-16"
+   "checked": "2026-12-17"
   },
   {
    "id": "matrix-cs-spec",
@@ -1115,7 +1115,7 @@
     "Curve25519/X25519": 95,
     "P-256/ECDSA": 0
    },
-   "checked": "2026-12-16"
+   "checked": "2026-12-17"
   },
   {
    "id": "simplex-pqdr",
@@ -1140,7 +1140,7 @@
     "Curve25519/X25519": 0,
     "P-256/ECDSA": 0
    },
-   "checked": "2026-12-16"
+   "checked": "2026-12-17"
   }
  ]
 }
