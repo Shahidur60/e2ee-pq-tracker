@@ -1,5 +1,13 @@
 [
  {
+  "date": "2026-12-18",
+  "kind": "docs",
+  "target": "Matrix Client-Server API specification",
+  "app": "element",
+  "summary": "Document text changed (no change in post-quantum wording)",
+  "level": "info"
+ },
+ {
   "date": "2026-12-17",
   "kind": "code",
   "target": "wireapp/core-crypto",
