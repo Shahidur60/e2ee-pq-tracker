@@ -1,5 +1,21 @@
 [
  {
+  "date": "2026-12-19",
+  "kind": "code",
+  "target": "signalapp/libsignal",
+  "app": "libsignal",
+  "summary": "post-quantum KEM references: 119 -> 124",
+  "level": "info"
+ },
+ {
+  "date": "2026-12-19",
+  "kind": "code",
+  "target": "simplex-chat/simplexmq",
+  "app": "simplexmq",
+  "summary": "post-quantum KEM references: 37 -> 38",
+  "level": "info"
+ },
+ {
   "date": "2026-12-18",
   "kind": "docs",
   "target": "Matrix Client-Server API specification",
