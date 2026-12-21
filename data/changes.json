@@ -1,5 +1,29 @@
 [
  {
+  "date": "2026-12-21",
+  "kind": "code",
+  "target": "jedisct1/libsodium",
+  "app": "libsodium",
+  "summary": "post-quantum signature references: 43 -> 44",
+  "level": "info"
+ },
+ {
+  "date": "2026-12-21",
+  "kind": "web",
+  "target": "https://web.whatsapp.com/",
+  "app": "whatsapp",
+  "summary": "ML-KEM/Kyber strings in web client: 34 -> 0",
+  "level": "important"
+ },
+ {
+  "date": "2026-12-21",
+  "kind": "web",
+  "target": "https://web.whatsapp.com/",
+  "app": "whatsapp",
+  "summary": "PQXDH strings in web client: 35 -> 0",
+  "level": "important"
+ },
+ {
   "date": "2026-12-20",
   "kind": "web",
   "target": "https://web.whatsapp.com/",
