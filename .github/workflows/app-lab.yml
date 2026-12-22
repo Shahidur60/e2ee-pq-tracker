@@ -29,6 +29,8 @@ jobs:
     timeout-minutes: 100
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0   # the analysis reads past results from git history
 
       - uses: actions/setup-python@v5
         with:
@@ -79,6 +81,9 @@ jobs:
       - name: Read the recordings and check certificate chains
         run: python scanner/lab.py finish
 
+      - name: Match app connections with server scans, across all days
+        run: python scanner/analyze.py
+
       - name: Keep recordings and screenshots for 14 days
         if: always()
         uses: actions/upload-artifact@v4
@@ -94,7 +99,7 @@ jobs:
         run: |
           git config user.name "e2ee-pq-tracker bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/lab
+          git add data/lab data/analysis.json
           git diff --cached --quiet && exit 0
           git commit -m "App lab results $(date -u +%F)"
           for i in 1 2 3; do git pull --rebase -q && git push -q && exit 0; sleep 5; done

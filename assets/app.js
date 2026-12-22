@@ -13,9 +13,9 @@
   });
   syncTheme();
 
-  const [appsData, libsData, scan, changes, history, lab] = await Promise.all([
+  const [appsData, libsData, scan, changes, history, lab, analysis] = await Promise.all([
     load("data/apps.json"), load("data/libraries.json"), load("data/scans/latest.json"), load("data/changes.json"), load("data/history.json"),
-    load("data/lab/latest.json"),
+    load("data/lab/latest.json"), load("data/analysis.json"),
   ]);
   if (!appsData) { document.getElementById("lead").textContent = "Could not load tracker data."; return; }
 
@@ -45,8 +45,9 @@
       const s = la.summary;
       const st = s.app_tls_pq_selected === s.app_tls ? "pq" : s.app_tls_pq_selected ? "partial" : "classical";
       const hosts = ((la.traffic && la.traffic.tls) || []).filter((c) => c.category === "vendor").map((c) => `${c.sni} (${c.selected || "no answer"})`).join(", ");
-      return { ...L, status: st, evidence: "observed", sources: [],
-        note: `Measured in the live lab (${String(lab.generated).slice(0, 10)}): the real Android app, fresh install before sign-in, connected to its own servers ${hosts}. ${s.app_tls_pq_selected} of ${s.app_tls} used post-quantum key exchange.` };
+      return { ...L, status: st, evidence: "observed",
+        note: `Measured in the live lab (${String(lab.generated).slice(0, 10)}): the real Android app, fresh install before sign-in, connected to its own servers ${hosts}. ${s.app_tls_pq_selected} of ${s.app_tls} used post-quantum key exchange.${L.context ? " " + L.context : ""}`,
+        sources: (L.sources || []).filter((k) => k !== "lab") };
     }
     if (L.status !== "auto") return L;
     const rows = (L.scan_hosts || []).map((h) => tlsByHost[h]).filter((r) => r && r.ok);
@@ -135,15 +136,18 @@
         href: "#apps", link: `See the “${esc(lname("L7"))}” column` };
     })(),
     (() => {
-      const wa = apps.find((a) => a.id === "whatsapp");
-      if (!wa) return null;
-      const ids = ["L1", "L2", "L3", "L4", "L5", "L6", "L7", "L8"];
-      const cl = ids.filter((l) => layerStatus(wa, l).status === "classical").length;
-      return { tone: "bad", stat: `${cl} of ${ids.length}`, unit: "parts of WhatsApp use old-style keys only",
-        title: "WhatsApp is not quantum-safe yet.",
-        text: `The most used encrypted messenger still relies on old-style keys in ${cl === ids.length ? "every part" : "most parts"} we check.`,
-        detail: `Its v10 whitepaper (Oct 30, 2026) uses Curve25519 for session setup, ratchet, identity, verification and device linking, and in our lab the Android app used classical X25519 to its own servers.`,
-        href: "#apps", link: "Open WhatsApp's report card", app: "whatsapp" };
+      const mig = ((analysis && analysis.transitions) || []).filter((t) => t.kind === "migration");
+      if (!mig.length) return null;
+      const nm = (id) => short(apps.find((a) => a.id === id) || { name: id });
+      const day = (d) => new Date(d + "T00:00:00Z").toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "UTC" });
+      const wa = mig.find((t) => t.app === "whatsapp");
+      return { tone: "warn", stat: String(mig.length), unit: `app${mig.length === 1 ? "" : "s"} changed while we were watching`,
+        title: wa ? "We saw WhatsApp switch on, before it was announced." : "We saw apps switch on.",
+        text: (wa ? `On ${day(wa.to_day)} the WhatsApp Android app started using quantum-safe connections to its servers. Meta announced its WhatsApp rollout on Dec 21. ` : "") +
+          `The change arrived with a new app version, not a server change: the servers were already ready.`,
+        detail: mig.map((t) => `${esc(nm(t.app))}: ${esc(t.from)} connections post-quantum (v${esc(t.from_version)}, ${esc(t.from_day)}) → ${esc(t.to)} (v${esc(t.to_version)}, ${esc(t.to_day)})`).join("; ") +
+          `. The lab measures connections made before sign-in only. Meta's announcement also covers end-to-end encryption for one-to-one chats, which we have not yet verified.`,
+        href: "#time-chart", link: "See the timeline" };
     })(),
   ].filter(Boolean);
   const TONE = { good: "Quantum-safe", warn: "Partly", bad: "Not safe yet" };
@@ -259,23 +263,60 @@
       `<table class="plain"><thead><tr><th>Grade</th><th>Apps</th><th>Which</th></tr></thead><tbody>${Object.keys(GN).map((g) => `<tr><td>${g} · ${esc(GN[g])}</td><td>${by[g].length}</td><td>${esc(by[g].map((a) => a.name).join(", "))}</td></tr>`).join("")}</tbody></table>`);
   }
 
-  // Chart 3: servers accept post-quantum, but do the apps use it?
-  {
-    const sc = { pq: 0, partial: 0, classical: 0, none: 0, unknown: 0 }, sp = { pq: "", partial: "", classical: "", none: "", unknown: "" };
-    for (const r of tls) { const k = !r.ok ? "unknown" : r.pq ? "pq" : "classical"; sc[k]++; sp[k] += `<span class="pill">${esc(r.host)}</span>`; }
-    const ac = { pq: 0, partial: 0, classical: 0, none: 0, unknown: 0 }, apk = { pq: "", partial: "", classical: "", none: "", unknown: "" };
+  // Chart 3: every connection an app made, matched with our own handshake to the same server.
+  if (analysis && analysis.matched) {
+    const M = analysis.matched, all = M.all_days_connection_days, nd = analysis.lab_days.length;
+    const MAP = { negotiated: "pq", app_gap: "classical", server_gap: "partial", classical: "none", unmatched: "unknown" };
+    const MN = { negotiated: "Post-quantum used", app_gap: "Server accepts it, app did not ask", server_gap: "App asked, server refused", classical: "Neither side", unmatched: "Server not scanned" };
+    const rows = analysis.connections_latest_day || [];
+    let body = `<div class="bars wide">`, trs = "";
     for (const a of apps) {
-      const s = lab && lab.apps && lab.apps[a.id] && lab.apps[a.id].summary;
-      const k = !s || !s.ran || !s.app_tls ? "unknown" : s.app_tls_pq_selected === s.app_tls ? "pq" : s.app_tls_pq_selected ? "partial" : "classical";
-      ac[k]++; apk[k] += appBtn(a, "L1");
+      const mine = rows.filter((r) => r.app === a.id);
+      if (!mine.length) continue;
+      const counts = { pq: 0, partial: 0, classical: 0, none: 0, unknown: 0 }, picks = { pq: "", partial: "", classical: "", none: "", unknown: "" };
+      for (const r of mine) { const k = MAP[r.class]; counts[k]++; picks[k] += `<span class="pill">${esc(r.host)} · ${esc(r.proto)} · ${esc(r.selected || "no answer")}</span>`; }
+      body += `<div class="rl">${esc(short(a))}</div>${stack(counts, mine.length, short(a) + " connections", picks)}`;
+      const t = M.by_app_latest[a.id] || {};
+      trs += `<tr><td>${esc(short(a))}</td><td>${t.negotiated || 0}</td><td>${t.app_gap || 0}</td><td>${t.server_gap || 0}</td><td>${t.classical || 0}</td><td>${t.unmatched || 0}</td></tr>`;
     }
-    const sTot = tls.length || 1;
-    const body = `<div class="bars wide"><div class="rl">Servers that accept it <b>our scan</b></div>${stack(sc, sTot, "Servers that accept post-quantum", sp)}` +
-      `<div class="rl">Android apps that use it <b>our lab</b></div>${stack(ac, apps.length, "Android apps that use post-quantum", apk)}</div>${PICK0}`;
-    frame($("tls-chart"), "Servers are ready. Most apps are not using it.",
-      `Top bar: we connect to ${tls.length} app servers and ask for post-quantum. Bottom bar: we run the ${apps.length} real Android apps and watch what they ask for. Grey means the app made no readable connection (its own protocol, nothing before sign-in, or it could not run). Partial means only some of its connections.`,
-      legendHtml(["pq", "partial", "classical", "unknown"]).replace("Unknown", "Could not tell"), body,
-      `<table class="plain"><thead><tr><th></th><th>Post-quantum</th><th>Partial</th><th>Classical</th><th>Could not tell</th></tr></thead><tbody><tr><td>Servers (scan)</td><td>${sc.pq}</td><td>-</td><td>${sc.classical}</td><td>${sc.unknown}</td></tr><tr><td>Android apps (lab)</td><td>${ac.pq}</td><td>${ac.partial}</td><td>${ac.classical}</td><td>${ac.unknown}</td></tr></tbody></table>`);
+    body += `</div>${PICK0}`;
+    const no = analysis.app_level && analysis.app_level.not_measurable ? Object.keys(analysis.app_level.not_measurable).map((id) => short(apps.find((a) => a.id === id) || { name: id })) : [];
+    const lg = ["negotiated", "app_gap", "server_gap", "classical"].map((k) => `<span><i style="background:var(--st-${{ pq: "good", classical: "crit", partial: "warn", none: "off" }[MAP[k]]})"></i>${MN[k]}</span>`).join("");
+    frame($("tls-chart"), "When a connection is not quantum-safe, it is the app that did not ask.",
+      `Each bar is one app's connections to its own servers on ${esc(M.latest_day)}. For every connection we also connect to the same server ourselves and ask for post-quantum. ` +
+      `Over ${nd} days and ${all.total} connections: ${all.negotiated} were post-quantum, ${all.app_gap} went to a server that accepts it but the app did not ask, and ${all.server_gap} times a server refused an app that asked.` +
+      (no.length ? ` Not shown: ${esc(no.join(", "))} (no readable connection before sign-in).` : ""),
+      lg, body,
+      `<table class="plain"><thead><tr><th>App (${esc(M.latest_day)})</th><th>${MN.negotiated}</th><th>${MN.app_gap}</th><th>${MN.server_gap}</th><th>${MN.classical}</th><th>${MN.unmatched}</th></tr></thead><tbody>${trs}` +
+      `<tr><td><strong>All ${nd} days</strong></td><td>${all.negotiated}</td><td>${all.app_gap}</td><td>${all.server_gap}</td><td>${all.classical}</td><td>${all.unmatched}</td></tr></tbody></table>`);
+  }
+
+  // Chart 4: one row per app, one square per day. Shows when an app changed.
+  if (analysis && analysis.timeline && $("time-chart")) {
+    const days = analysis.lab_days, CK = { all: "pq", some: "partial", none: "classical", no_vendor_tls: "unknown" };
+    const CN = { all: "Every connection post-quantum", some: "Some connections post-quantum", none: "No connection post-quantum", no_vendor_tls: "No readable connection" };
+    const mig = (analysis.transitions || []).filter((t) => t.kind === "migration");
+    let body = `<div class="tl" style="--n:${days.length}"><div></div>${days.map((d) => `<div class="tl-d">${esc(d.slice(8))}</div>`).join("")}`, trs = "";
+    for (const a of apps) {
+      const tl = analysis.timeline[a.id];
+      if (!tl || !tl.some((x) => x.vendor_tls)) continue;
+      const by = Object.fromEntries(tl.map((x) => [x.day, x]));
+      body += `<div class="rl">${esc(short(a))}</div>` + days.map((d, i) => {
+        const x = by[d];
+        if (!x) return `<div class="tl-c tl-x" data-tip="<strong>${esc(short(a))} · ${esc(d)}</strong>Not measured"></div>`;
+        const prev = by[days[i - 1]], newv = prev && prev.version !== x.version, m = mig.some((t) => t.app === a.id && t.to_day === d);
+        return `<div class="tl-c k-${CK[x.class]}${m ? " tl-m" : ""}" tabindex="0" data-tip="<strong>${esc(short(a))} · ${esc(d)}</strong>${CN[x.class]}: ${x.pq_offered} of ${x.vendor_tls}<br>Version ${esc(x.version)}${newv ? " (new version)" : ""}${m ? "<br><strong>Changed here</strong>" : ""}">${newv ? "•" : ""}</div>`;
+      }).join("");
+      trs += `<tr><td>${esc(short(a))}</td>${days.map((d) => `<td>${by[d] ? `${by[d].pq_offered}/${by[d].vendor_tls}` : "–"}</td>`).join("")}</tr>`;
+    }
+    body += `</div>`;
+    const st = analysis.stability || {};
+    frame($("time-chart"), "Day by day: which apps changed",
+      `One square per daily lab run, ${esc(days[0])} to ${esc(days[days.length - 1])}. A dot marks a new app version; an outlined square marks a real change. ` +
+      (mig.length ? `${mig.map((t) => `${esc(short(apps.find((a) => a.id === t.app) || { name: t.app }))} changed on ${esc(t.to_day)} with version ${esc(t.to_version)}`).join("; ")}. ` : "") +
+      (st.overall_class_agreement ? `Runs of the same app version agreed ${Math.round(st.overall_class_agreement * 100)}% of the time.` : ""),
+      ["all", "some", "none"].map((k) => `<span><i style="background:var(--st-${{ pq: "good", partial: "warn", classical: "crit" }[CK[k]]})"></i>${CN[k]}</span>`).join(""), body,
+      `<table class="plain"><thead><tr><th>App</th>${days.map((d) => `<th>${esc(d.slice(5))}</th>`).join("")}</tr></thead><tbody>${trs}</tbody></table>`);
   }
   document.addEventListener("click", (ev) => {
     const seg = ev.target.closest("[data-pick]");
@@ -297,7 +338,7 @@
   const secrecy = LAYERS.filter((l) => l.group === "secrecy");
   const authL = LAYERS.filter((l) => l.group === "auth");
   let html = `<thead><tr><th></th><th></th><th class="groupcap" colspan="${secrecy.length}">Secrecy (harvest now, decrypt later)</th><th class="groupcap sep" colspan="${authL.length}">Authentication (impersonation)</th></tr>`;
-  html += `<tr><th>App</th><th>Grade</th>${LAYERS.map((l, i) => `<th class="layer${i === secrecy.length ? " sep" : ""}" title="${esc(l.question)}">${l.id}<br>${esc(l.name)}</th>`).join("")}</tr></thead><tbody>`;
+  html += `<tr><th>App</th><th>Grade</th>${LAYERS.map((l, i) => `<th class="layer${i === secrecy.length ? " sep" : ""}" title="${esc(l.question + (l.attacker ? " Attacker: " + l.attacker : ""))}">${l.id}<br>${esc(l.name)}</th>`).join("")}</tr></thead><tbody>`;
   for (const { a, g } of graded) {
     html += `<tr><td class="app"><button data-app="${esc(a.id)}">${esc(a.name)}</button><small>${esc(a.tier)}</small></td>`;
     html += `<td><span class="grade g-${g}" title="Grade ${g}">${g}</span></td>`;
@@ -377,6 +418,9 @@
     if ($("watch-table")) $("watch-table").innerHTML = `<thead><tr><th>App build</th><th>Fix we are waiting for</th><th>Library version pinned</th><th>Fix arrives in</th><th>Includes the fix</th><th>Checked</th></tr></thead><tbody>` +
       (scan.watch || []).map((w) => `<tr><td><a href="${esc(w.page)}">${esc(w.client)}</a></td><td>${esc(w.what)}</td><td>${w.ok ? `<code>${esc(w.version)}</code>` : `<span class="muted">${esc(w.error || "")}</span>`}</td><td><code>${esc(w.fixed_from)}</code></td><td>${w.ok ? (w.has_fix ? '<span class="yes">Yes</span>' : '<span class="no">Not yet</span>') : "—"}</td><td>${esc(w.checked || "")}</td></tr>`).join("") + "</tbody>";
   }
+
+  if ($("threat-table")) $("threat-table").innerHTML = `<thead><tr><th>Layer</th><th>Attacker</th><th>When it matters</th><th>What the attacker gains</th></tr></thead><tbody>` +
+    LAYERS.map((l) => `<tr><td><strong>${esc(l.id)} ${esc(l.name)}</strong></td><td>${esc(l.attacker || "")}</td><td>${esc(l.when || "")}</td><td>${esc(l.gain || "")}</td></tr>`).join("") + "</tbody>";
 
   // ---------------------------------------------------------------- changes
   $("change-list").innerHTML = (changes || []).slice(0, 60).map((c) => `<li><span class="date">${esc(c.date)}</span><span class="tag ${esc(c.level)}">${esc(c.kind)}</span>${c.app ? `<strong>${esc(c.app)}</strong> · ` : ""}${esc(c.target)}: ${esc(c.summary)}</li>`).join("") || "<li class='muted'>No changes recorded yet.</li>";

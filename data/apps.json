@@ -5,49 +5,73 @@
       "id": "L1",
       "name": "Transport",
       "group": "secrecy",
-      "question": "Is the app-to-server connection post-quantum (TLS with ML-KEM, or a post-quantum Noise handshake)?"
+      "question": "Is the app-to-server connection post-quantum (TLS with ML-KEM, or a post-quantum Noise handshake)?",
+      "attacker": "Someone who records the network traffic between the app and its server today.",
+      "when": "Harvest now, decrypt later: no quantum computer is needed today.",
+      "gain": "The outer connection only: who talks to the server and anything not end-to-end encrypted. Not the message text, if the layers below hold."
     },
     {
       "id": "L2",
       "name": "Session setup",
       "group": "secrecy",
-      "question": "Is the first end-to-end key agreement post-quantum (PQXDH, PQ3, a PQ MLS cipher suite)?"
+      "question": "Is the first end-to-end key agreement post-quantum (PQXDH, PQ3, a PQ MLS cipher suite)?",
+      "attacker": "Someone who records the encrypted messages today, including the service itself.",
+      "when": "Harvest now, decrypt later.",
+      "gain": "The content of recorded chats."
     },
     {
       "id": "L3",
       "name": "Ratchet",
       "group": "secrecy",
-      "question": "Does the ongoing ratchet keep mixing in post-quantum secrets (SPQR, PQ3 rekeying, PQ double ratchet)?"
+      "question": "Does the ongoing ratchet keep mixing in post-quantum secrets (SPQR, PQ3 rekeying, PQ double ratchet)?",
+      "attacker": "Someone who records the encrypted messages today and later breaks or steals one session key.",
+      "when": "Harvest now, decrypt later.",
+      "gain": "Later messages in a chat that a post-quantum ratchet would have healed."
     },
     {
       "id": "L4",
       "name": "History and backup",
       "group": "secrecy",
-      "question": "Are device-to-device history sync and encrypted backups post-quantum?"
+      "question": "Are device-to-device history sync and encrypted backups post-quantum?",
+      "attacker": "Someone who holds a copy of a backup or of a history transfer, including the storage provider.",
+      "when": "Harvest now, decrypt later.",
+      "gain": "Stored message history, even when live messages are post-quantum."
     },
     {
       "id": "L5",
       "name": "Identity keys",
       "group": "auth",
-      "question": "Are long-term identity keys and the signatures over them post-quantum?"
+      "question": "Are long-term identity keys and the signatures over them post-quantum?",
+      "attacker": "An active attacker who has a quantum computer at the time of the attack.",
+      "when": "Future only: recorded traffic does not help.",
+      "gain": "Pretending to be a user. It does not decrypt past messages."
     },
     {
       "id": "L6",
       "name": "Verification",
       "group": "auth",
-      "question": "Does the safety number or QR verification cover post-quantum identity material, so that a quantum attacker cannot pass it?"
+      "question": "Does the safety number or QR verification cover post-quantum identity material, so that a quantum attacker cannot pass it?",
+      "attacker": "The same active attacker, facing a user who checks safety numbers.",
+      "when": "Future only.",
+      "gain": "The check still passes, so the impersonation goes unnoticed."
     },
     {
       "id": "L7",
       "name": "Device linking",
       "group": "auth",
-      "question": "Is adding a new device (QR or code linking) authenticated with post-quantum crypto?"
+      "question": "Is adding a new device (QR or code linking) authenticated with post-quantum crypto?",
+      "attacker": "Two different attackers: one who records a linking session today, and an active one who links a rogue device later.",
+      "when": "Harvest now, decrypt later if secret keys are sent to the new device; otherwise future only.",
+      "gain": "Long-term keys or history sent to the new device, or a rogue device on the account."
     },
     {
       "id": "L8",
       "name": "Key directory",
       "group": "auth",
-      "question": "Are key-transparency or key-directory signatures post-quantum?"
+      "question": "Are key-transparency or key-directory signatures post-quantum?",
+      "attacker": "An active attacker with a quantum computer, or a dishonest directory.",
+      "when": "Future only.",
+      "gain": "Handing out a false key for a user without the log showing it."
     }
   ],
   "sources": {
@@ -274,6 +298,14 @@
     "signal-libsignal-pq-provisioning": {
       "title": "libsignal commit 8e12b15: Implement PQ device provisioning (Dec 18, 2026)",
       "url": "https://github.com/signalapp/libsignal/commit/8e12b1526f34313ca1d5a59dcea355e47caecde8"
+    },
+    "meta-pq-2026-12": {
+      "title": "Accelerating Meta's Migration to Post-Quantum Cryptography (Engineering at Meta, Dec 21, 2026)",
+      "url": "https://engineering.fb.com/2026/12/21/security/accelerating-metas-migration-to-post-quantum-cryptography/"
+    },
+    "analysis": {
+      "title": "This tracker's matched client-server analysis (data/analysis.json)",
+      "url": "https://shahidur60.github.io/e2ee-pq-tracker/data/analysis.json"
     }
   },
   "apps": [
@@ -282,31 +314,37 @@
       "name": "WhatsApp",
       "tier": "Mass market",
       "protocol": "Signal Protocol (Meta implementation)",
-      "summary": "Every end-to-end layer in the v10 whitepaper is Curve25519; the whitepaper never mentions post-quantum. Meta told EFF in Dec 2026 a post-quantum rollout is in progress, with no details published.",
+      "summary": "Changing right now. Meta announced on Dec 21, 2026 that post-quantum end-to-end encryption is rolling out for one-to-one chats; our lab saw the Android app switch its server connections to post-quantum on Dec 18. The published whitepaper (v10) still describes Curve25519 everywhere, and identity, verification and device linking remain classical.",
       "layers": {
         "L1": {
-          "status": "partial",
-          "evidence": "documented",
-          "note": "Mobile app transport is Noise Pipes with Curve25519 (p.35). The web client's outer TLS (web.whatsapp.com) negotiates X25519MLKEM768 in our scan.",
-          "sources": [
-            "wa-wp"
-          ],
+          "status": "auto",
+          "evidence": "observed",
           "scan_hosts": [
             "web.whatsapp.com"
+          ],
+          "context": "The lab reads the TLS and QUIC connections the app opens before sign-in. Chat traffic itself runs over WhatsApp's own Noise channel, which the lab cannot read. The v10 whitepaper (Oct 30, 2026) describes that channel with Curve25519; Meta said on Dec 21, 2026 that the connection to its messaging servers already uses hybrid post-quantum protection. We have not verified that part. Our lab first saw the Android app offer X25519MLKEM768 in version 2.27.1.70 on Dec 18, 2026; every earlier run back to Dec 7 was classical.",
+          "note": "Status comes from the live lab.",
+          "sources": [
+            "lab",
+            "meta-pq-2026-12",
+            "wa-wp"
           ]
         },
         "L2": {
-          "status": "classical",
-          "evidence": "documented",
-          "note": "Session setup is four Curve25519 ECDH operations (X3DH-style), p.14.",
+          "status": "claimed",
+          "evidence": "claimed",
+          "note": "Meta announced on Dec 21, 2026 that hybrid post-quantum protection has begun rolling out in WhatsApp's end-to-end encryption, starting with one-to-one messages on mobile and web. It does not say which users, versions or regions have it. The v10 whitepaper (Oct 30, 2026) still describes session setup as Curve25519 only (p.14). In our lab the Android APK gained the code names X-Wing and Triple Ratchet in version 2.27.1.70, first seen Dec 18. We have not yet verified it between two real accounts.",
+          "quote": "begun rolling out hybrid post-quantum protection in WhatsApp",
           "sources": [
-            "wa-wp"
+            "meta-pq-2026-12",
+            "wa-wp",
+            "lab"
           ]
         },
         "L3": {
           "status": "classical",
           "evidence": "documented",
-          "note": "\"A new ECDH agreement is performed with each message roundtrip\" (p.15). No post-quantum ratchet.",
+          "note": "\"A new ECDH agreement is performed with each message roundtrip\" (v10 whitepaper, p.15). No post-quantum ratchet is documented. Meta's Dec 21, 2026 announcement does not say whether the ratchet is part of the rollout.",
           "sources": [
             "wa-wp"
           ]
@@ -355,6 +393,10 @@
         }
       },
       "claims": [
+        {
+          "text": "Meta (Dec 21, 2026): hybrid post-quantum protection has begun rolling out in WhatsApp's end-to-end encryption, starting with one-to-one messages on mobile and web.",
+          "source": "meta-pq-2026-12"
+        },
         {
           "text": "Meta confirmed to EFF it is \"in the process of rolling out post-quantum protections for WhatsApp\".",
           "source": "eff-2026"
@@ -537,17 +579,19 @@
       "summary": "Message encryption is classical Curve25519. Encrypted message storage (Labyrinth 1.1) is partly post-quantum, which Meta itself calls partial. Key transparency is classical.",
       "layers": {
         "L1": {
-          "status": "classical",
+          "status": "auto",
           "evidence": "observed",
-          "note": "Observed 2026-12-07 (Messenger 589.0.0.118.98 from Google Play): every connection to Meta's own servers (graph, lookaside, CDN, and the chat gateway over QUIC) offered only x25519 and secp256r1 and used X25519. The app did not offer any post-quantum group. Meta's whitepaper also describes a classical Noise (Curve25519) channel inside.",
+          "note": "Status comes from the live lab.",
           "quote": "Some communication to Messenger's chat servers is layered within a separate encrypted channel using Noise Pipes with Curve25519, AES-GCM, and SHA-256 from the Noise Protocol Framework for long running interactive connections.",
           "sources": [
-            "messenger-messenger-end-to-end-encryption-overview",
-            "lab"
+            "lab",
+            "messenger-messenger-end-to-end-encryption-overview"
           ],
           "scan_hosts": [
             "www.messenger.com"
-          ]
+          ],
+          "first_observation": "Observed 2026-12-07 (Messenger 589.0.0.118.98 from Google Play): every connection to Meta's own servers (graph, lookaside, CDN, and the chat gateway over QUIC) offered only x25519 and secp256r1 and used X25519. The app did not offer any post-quantum group. Meta's whitepaper also describes a classical Noise (Curve25519) channel inside.",
+          "context": "Chat traffic also runs inside Meta's own Noise channel (Curve25519 in the Dec 2023 whitepaper), which the lab cannot read. Meta's Dec 21, 2026 post names WhatsApp, not Messenger."
         },
         "L2": {
           "status": "classical",
@@ -1198,17 +1242,19 @@
       "summary": "The 2018 encryption overview uses Curve25519 throughout, with no post-quantum mechanism. Backups go to iCloud or Google Drive without Viber's end-to-end encryption.",
       "layers": {
         "L1": {
-          "status": "partial",
+          "status": "auto",
           "evidence": "observed",
-          "note": "Observed 2026-12-07 (Viber 29.8.1.0 from Google Play): 6 TLS connections to Viber servers. 5 (secure, abtest.api, abff, mixpanel.cdn, content.cdn) offered only classical groups and used X25519. One connection to content.cdn.viber.com offered and used X25519MLKEM768, probably from a different network stack inside the app. Viber's documentation names no transport key exchange.",
+          "note": "Status comes from the live lab.",
           "quote": "These messages are protected by encryption-in-transit.",
           "sources": [
-            "viber-viber-support-understanding-end-to-end-e",
-            "lab"
+            "lab",
+            "viber-viber-support-understanding-end-to-end-e"
           ],
           "scan_hosts": [
             "www.viber.com"
-          ]
+          ],
+          "first_observation": "Observed 2026-12-07 (Viber 29.8.1.0 from Google Play): 6 TLS connections to Viber servers. 5 (secure, abtest.api, abff, mixpanel.cdn, content.cdn) offered only classical groups and used X25519. One connection to content.cdn.viber.com offered and used X25519MLKEM768, probably from a different network stack inside the app. Viber's documentation names no transport key exchange.",
+          "context": "Only connections made before sign-in are measured. One content-CDN connection appears in some runs and not others, so this cell can move between 'classical' and 'partial' from day to day."
         },
         "L2": {
           "status": "classical",
@@ -1284,9 +1330,9 @@
       "summary": "DAVE end-to-end encrypts voice and video calls only, using MLS with P-256 (classical). Text messages are not end-to-end encrypted.",
       "layers": {
         "L1": {
-          "status": "classical",
+          "status": "auto",
           "evidence": "observed",
-          "note": "Observed 2026-12-07 (Discord 357.13 from Google Play): the app's TLS connection to discord.com offered only x25519, secp256r1 and secp384r1 and used X25519. The app crashed later in the run on the emulator, so only this first connection was seen. discord.com's certificate chain has a P-256 intermediate (Google Trust Services WE1).",
+          "note": "Status comes from the live lab.",
           "quote": "Transport encryption between the client and the selective forwarding unit (SFU) is still used even in E2EE calls.",
           "sources": [
             "discord-discord-developer-docs-voice-connections",
@@ -1294,7 +1340,9 @@
           ],
           "scan_hosts": [
             "discord.com"
-          ]
+          ],
+          "first_observation": "Observed 2026-12-07 (Discord 357.13 from Google Play): the app's TLS connection to discord.com offered only x25519, secp256r1 and secp384r1 and used X25519. The app crashed later in the run on the emulator, so only this first connection was seen. discord.com's certificate chain has a P-256 intermediate (Google Trust Services WE1).",
+          "context": "Only connections made before sign-in are measured."
         },
         "L2": {
           "status": "classical",

@@ -6,7 +6,7 @@
 <title>E2EE Post-Quantum Tracker</title>
 <meta name="description" content="Which end-to-end encrypted messaging apps are safe against quantum computers, layer by layer, with daily scans and cited evidence.">
 <script>try{var t=localStorage.getItem("theme");if(t==="dark")document.documentElement.dataset.theme="dark";}catch(e){}</script>
-<link rel="stylesheet" href="assets/style.css?v=14">
+<link rel="stylesheet" href="assets/style.css?v=15">
 <link rel="alternate" type="application/atom+xml" title="Tracker changes" href="feed.xml">
 </head>
 <body>
@@ -66,6 +66,7 @@
       <div class="chart" id="grade-chart"></div>
       <div class="chart" id="layer-chart"></div>
       <div class="chart" id="tls-chart"></div>
+      <div class="chart" id="time-chart"></div>
     </div>
   </section>
 
@@ -147,7 +148,7 @@
   <!-- 5. Changes -->
   <section id="changes">
     <h2>What changed</h2>
-    <p class="muted">Every difference between two daily scans. Report cards change only after a researcher reviews the evidence. <a href="feed.xml">Atom feed</a>.</p>
+    <p class="muted">Every difference between two daily scans. Measured cells update on their own; other cells change after review. <a href="feed.xml">Atom feed</a>.</p>
     <ul class="changes" id="change-list"></ul>
   </section>
 
@@ -161,8 +162,15 @@
         <li><strong>Evidence levels.</strong> Each cell carries one of: <em>observed</em> (seen in our own lab or scan), <em>code</em> (read in the app's published source), <em>documented</em> (stated in an official whitepaper or spec), <em>inferred</em> (follows from documented algorithms, not stated outright), or <em>claimed</em> (announced, not verified). Cells quote their source.</li>
         <li><strong>Android app lab.</strong> Each official app is downloaded (vendor site, F-Droid, GitHub release or Google Play), its signing key is checked, and it is run on an emulator while its traffic is recorded.</li>
         <li><strong>Daily scans.</strong> A TLS handshake per server with OpenSSL 3.5 or later, a scan of each security document, a code scan of public repositories, and a scan of web-client bundles.</li>
-        <li><strong>Human review.</strong> Scans flag changes; a researcher reads the evidence before any status or grade changes.</li>
+        <li><strong>Matched measurement.</strong> Every connection an app makes in the lab is paired with our own handshake to the same server, so we can say which side, app or server, kept a connection classical. Results from all days are compared to find when an app changed.</li>
+        <li><strong>Review.</strong> Cells measured by the lab or the scan update on their own. All other cells were assessed with AI-assisted research; every quote is checked by a program against its source, and the authors review changes. An independent second assessment by human experts has not been done yet.</li>
+        <li><strong>What counts as post-quantum.</strong> A layer is post-quantum when breaking elliptic-curve or RSA cryptography does not break it. That includes hybrid schemes and designs that rely only on strong symmetric keys or hashes, not only ML-KEM.</li>
       </ol>
+    </details>
+    <details class="fold" id="threat">
+      <summary>Who is the attacker for each layer</summary>
+      <p class="muted">The eight layers do not face the same attacker. Secrecy layers matter for traffic recorded today. Authentication layers matter only once a quantum computer exists, and a break there does not decrypt old messages.</p>
+      <div class="table-scroll"><table class="plain" id="threat-table"></table></div>
     </details>
     <details class="fold" id="limits">
       <summary>Limits</summary>
@@ -185,7 +193,7 @@
 </footer>
 
 <script src="assets/config.js?v=5"></script>
-<script src="assets/app.js?v=15"></script>
+<script src="assets/app.js?v=16"></script>
 <script src="assets/lab.js?v=4"></script>
 <script src="assets/live.js?v=4"></script>
 </body>

@@ -1,0 +1,2391 @@
+{
+ "generated": "2026-12-22T17:40:21+00:00",
+ "lab_days": [
+  "2026-12-07",
+  "2026-12-08",
+  "2026-12-09",
+  "2026-12-11",
+  "2026-12-12",
+  "2026-12-13",
+  "2026-12-15",
+  "2026-12-16",
+  "2026-12-18",
+  "2026-12-19",
+  "2026-12-20",
+  "2026-12-21",
+  "2026-12-22"
+ ],
+ "scan_days": [
+  "2026-12-06",
+  "2026-12-07",
+  "2026-12-08",
+  "2026-12-09",
+  "2026-12-10",
+  "2026-12-11",
+  "2026-12-12",
+  "2026-12-13",
+  "2026-12-15",
+  "2026-12-16",
+  "2026-12-17",
+  "2026-12-18",
+  "2026-12-19",
+  "2026-12-20",
+  "2026-12-21",
+  "2026-12-22"
+ ],
+ "missing_lab_days": [
+  "2026-12-10",
+  "2026-12-14",
+  "2026-12-17"
+ ],
+ "matched": {
+  "unit_note": "connection-day = one connection on one day; pair = one (app, host, offered or not) on the latest day",
+  "all_days_connection_days": {
+   "negotiated": 56,
+   "app_gap": 198,
+   "server_gap": 0,
+   "classical": 13,
+   "unmatched": 3,
+   "total": 270
+  },
+  "latest_day": "2026-12-22",
+  "latest_day_connections": {
+   "negotiated": 7,
+   "app_gap": 12,
+   "server_gap": 0,
+   "classical": 1,
+   "unmatched": 1,
+   "total": 21
+  },
+  "latest_day_pairs": {
+   "negotiated": 7,
+   "app_gap": 12,
+   "server_gap": 0,
+   "classical": 1,
+   "unmatched": 1,
+   "total": 21
+  },
+  "by_app_latest": {
+   "discord": {
+    "negotiated": 0,
+    "app_gap": 1,
+    "server_gap": 0,
+    "classical": 0,
+    "unmatched": 0,
+    "total": 1
+   },
+   "messenger": {
+    "negotiated": 0,
+    "app_gap": 5,
+    "server_gap": 0,
+    "classical": 0,
+    "unmatched": 1,
+    "total": 6
+   },
+   "signal": {
+    "negotiated": 3,
+    "app_gap": 0,
+    "server_gap": 0,
+    "classical": 0,
+    "unmatched": 0,
+    "total": 3
+   },
+   "viber": {
+    "negotiated": 1,
+    "app_gap": 4,
+    "server_gap": 0,
+    "classical": 1,
+    "unmatched": 0,
+    "total": 6
+   },
+   "whatsapp": {
+    "negotiated": 3,
+    "app_gap": 1,
+    "server_gap": 0,
+    "classical": 0,
+    "unmatched": 0,
+    "total": 4
+   },
+   "wire": {
+    "negotiated": 0,
+    "app_gap": 1,
+    "server_gap": 0,
+    "classical": 0,
+    "unmatched": 0,
+    "total": 1
+   }
+  },
+  "by_app_all_days": {
+   "discord": {
+    "negotiated": 0,
+    "app_gap": 10,
+    "server_gap": 0,
+    "classical": 0,
+    "unmatched": 0,
+    "total": 10
+   },
+   "messenger": {
+    "negotiated": 0,
+    "app_gap": 83,
+    "server_gap": 0,
+    "classical": 0,
+    "unmatched": 3,
+    "total": 86
+   },
+   "signal": {
+    "negotiated": 31,
+    "app_gap": 8,
+    "server_gap": 0,
+    "classical": 0,
+    "unmatched": 0,
+    "total": 39
+   },
+   "viber": {
+    "negotiated": 9,
+    "app_gap": 52,
+    "server_gap": 0,
+    "classical": 13,
+    "unmatched": 0,
+    "total": 74
+   },
+   "whatsapp": {
+    "negotiated": 16,
+    "app_gap": 33,
+    "server_gap": 0,
+    "classical": 0,
+    "unmatched": 0,
+    "total": 49
+   },
+   "wire": {
+    "negotiated": 0,
+    "app_gap": 12,
+    "server_gap": 0,
+    "classical": 0,
+    "unmatched": 0,
+    "total": 12
+   }
+  },
+  "server_accepts_pq_share": {
+   "k": 254,
+   "n": 267,
+   "ci95": [
+    0.918,
+    0.971
+   ],
+   "unit": "connection-days with a scan"
+  },
+  "app_offers_pq_share": {
+   "k": 56,
+   "n": 270,
+   "ci95": [
+    0.163,
+    0.26
+   ],
+   "unit": "connection-days"
+  }
+ },
+ "app_level": {
+  "latest_day": "2026-12-22",
+  "apps_run": [
+   "briar",
+   "discord",
+   "element",
+   "messenger",
+   "session",
+   "signal",
+   "simplex",
+   "telegram",
+   "threema",
+   "viber",
+   "whatsapp",
+   "wire"
+  ],
+  "measurable": [
+   "discord",
+   "messenger",
+   "signal",
+   "viber",
+   "whatsapp",
+   "wire"
+  ],
+  "not_measurable": {
+   "briar": "no connection to its own servers before sign-in",
+   "element": "no connection to its own servers before sign-in",
+   "session": "no connection to its own servers before sign-in",
+   "simplex": "no connection to its own servers before sign-in",
+   "telegram": "own protocol, not TLS",
+   "threema": "no connection to its own servers before sign-in"
+  },
+  "class": {
+   "discord": "none",
+   "messenger": "none",
+   "signal": "all",
+   "viber": "some",
+   "whatsapp": "some",
+   "wire": "none"
+  },
+  "n_all": {
+   "k": 1,
+   "n": 6,
+   "ci95": [
+    0.03,
+    0.564
+   ]
+  },
+  "n_some": {
+   "k": 2,
+   "n": 6,
+   "ci95": [
+    0.097,
+    0.7
+   ]
+  },
+  "n_none": {
+   "k": 3,
+   "n": 6,
+   "ci95": [
+    0.188,
+    0.812
+   ]
+  }
+ },
+ "transitions": [
+  {
+   "app": "signal",
+   "from_day": "2026-12-16",
+   "to_day": "2026-12-18",
+   "from_class": "some",
+   "to_class": "all",
+   "from_version": "8.38.5",
+   "to_version": "8.39.5",
+   "version_changed": true,
+   "from": "2 of 3",
+   "to": "3 of 3",
+   "kind": "migration"
+  },
+  {
+   "app": "viber",
+   "from_day": "2026-12-07",
+   "to_day": "2026-12-08",
+   "from_class": "some",
+   "to_class": "none",
+   "from_version": "29.8.1.0",
+   "to_version": "29.8.1.0",
+   "version_changed": false,
+   "from": "1 of 6",
+   "to": "0 of 5",
+   "kind": "run-to-run variation"
+  },
+  {
+   "app": "viber",
+   "from_day": "2026-12-08",
+   "to_day": "2026-12-09",
+   "from_class": "none",
+   "to_class": "some",
+   "from_version": "29.8.1.0",
+   "to_version": "29.8.1.0",
+   "version_changed": false,
+   "from": "0 of 5",
+   "to": "1 of 6",
+   "kind": "run-to-run variation"
+  },
+  {
+   "app": "viber",
+   "from_day": "2026-12-09",
+   "to_day": "2026-12-11",
+   "from_class": "some",
+   "to_class": "none",
+   "from_version": "29.8.1.0",
+   "to_version": "29.8.1.0",
+   "version_changed": false,
+   "from": "1 of 6",
+   "to": "0 of 5",
+   "kind": "run-to-run variation"
+  },
+  {
+   "app": "viber",
+   "from_day": "2026-12-11",
+   "to_day": "2026-12-12",
+   "from_class": "none",
+   "to_class": "some",
+   "from_version": "29.8.1.0",
+   "to_version": "29.9.0.0",
+   "version_changed": true,
+   "from": "0 of 5",
+   "to": "1 of 6",
+   "kind": "run-to-run variation"
+  },
+  {
+   "app": "viber",
+   "from_day": "2026-12-13",
+   "to_day": "2026-12-15",
+   "from_class": "some",
+   "to_class": "none",
+   "from_version": "29.9.0.0",
+   "to_version": "29.9.0.0",
+   "version_changed": false,
+   "from": "1 of 6",
+   "to": "0 of 5",
+   "kind": "run-to-run variation"
+  },
+  {
+   "app": "viber",
+   "from_day": "2026-12-16",
+   "to_day": "2026-12-18",
+   "from_class": "none",
+   "to_class": "some",
+   "from_version": "29.9.0.0",
+   "to_version": "29.9.0.0",
+   "version_changed": false,
+   "from": "0 of 5",
+   "to": "1 of 6",
+   "kind": "run-to-run variation"
+  },
+  {
+   "app": "whatsapp",
+   "from_day": "2026-12-16",
+   "to_day": "2026-12-18",
+   "from_class": "none",
+   "to_class": "some",
+   "from_version": "2.26.49.81",
+   "to_version": "2.27.1.70",
+   "version_changed": true,
+   "from": "0 of 3",
+   "to": "3 of 4",
+   "kind": "migration"
+  }
+ ],
+ "stability": {
+  "overall_class_agreement": 0.946,
+  "by_app": {
+   "discord": {
+    "days": 10,
+    "versions": 5,
+    "class_agreement_within_version": 1.0,
+    "host_set_jaccard_mean": 1.0
+   },
+   "messenger": {
+    "days": 13,
+    "versions": 3,
+    "class_agreement_within_version": 1.0,
+    "host_set_jaccard_mean": 0.417
+   },
+   "signal": {
+    "days": 13,
+    "versions": 4,
+    "class_agreement_within_version": 1.0,
+    "host_set_jaccard_mean": 1.0
+   },
+   "viber": {
+    "days": 13,
+    "versions": 3,
+    "class_agreement_within_version": 0.692,
+    "host_set_jaccard_mean": 0.972
+   },
+   "whatsapp": {
+    "days": 13,
+    "versions": 7,
+    "class_agreement_within_version": 1.0,
+    "host_set_jaccard_mean": 1.0
+   },
+   "wire": {
+    "days": 12,
+    "versions": 2,
+    "class_agreement_within_version": 1.0,
+    "host_set_jaccard_mean": 1.0
+   }
+  }
+ },
+ "code_vs_behaviour": {
+  "summary": {
+   "apks_scanned": 13,
+   "with_pq_code": 11,
+   "with_pq_code_and_measurable": 5,
+   "with_pq_code_measurable_and_used": 2,
+   "note": "A code name in the APK shows a library is bundled, not that the app uses it."
+  },
+  "by_app": {
+   "messenger": {
+    "pq_code_names": [
+     "ML-KEM / Kyber",
+     "X-Wing"
+    ],
+    "has_pq_code": true,
+    "used_pq_key_exchange": false,
+    "measurable": true
+   },
+   "google-messages": {
+    "pq_code_names": [
+     "Falcon / FN-DSA",
+     "FrodoKEM",
+     "ML-DSA / Dilithium",
+     "ML-KEM / Kyber",
+     "SLH-DSA / SPHINCS+",
+     "X-Wing"
+    ],
+    "has_pq_code": true,
+    "used_pq_key_exchange": false,
+    "measurable": false
+   },
+   "discord": {
+    "pq_code_names": [
+     "ML-DSA / Dilithium"
+    ],
+    "has_pq_code": true,
+    "used_pq_key_exchange": false,
+    "measurable": true
+   },
+   "viber": {
+    "pq_code_names": [],
+    "has_pq_code": false,
+    "used_pq_key_exchange": true,
+    "measurable": true
+   },
+   "signal": {
+    "pq_code_names": [
+     "ML-DSA / Dilithium",
+     "ML-KEM / Kyber",
+     "PQXDH",
+     "SLH-DSA / SPHINCS+",
+     "SPQR / Triple Ratchet",
+     "X-Wing",
+     "libcrux"
+    ],
+    "has_pq_code": true,
+    "used_pq_key_exchange": true,
+    "measurable": true
+   },
+   "whatsapp": {
+    "pq_code_names": [
+     "ML-DSA / Dilithium",
+     "ML-KEM / Kyber",
+     "SLH-DSA / SPHINCS+",
+     "SPQR / Triple Ratchet",
+     "X-Wing"
+    ],
+    "has_pq_code": true,
+    "used_pq_key_exchange": true,
+    "measurable": true
+   },
+   "telegram": {
+    "pq_code_names": [
+     "ML-DSA / Dilithium",
+     "ML-KEM / Kyber",
+     "SLH-DSA / SPHINCS+",
+     "X-Wing"
+    ],
+    "has_pq_code": true,
+    "used_pq_key_exchange": false,
+    "measurable": false
+   },
+   "simplex": {
+    "pq_code_names": [],
+    "has_pq_code": false,
+    "used_pq_key_exchange": false,
+    "measurable": false
+   },
+   "session": {
+    "pq_code_names": [
+     "ML-DSA / Dilithium",
+     "ML-KEM / Kyber",
+     "SLH-DSA / SPHINCS+",
+     "X-Wing"
+    ],
+    "has_pq_code": true,
+    "used_pq_key_exchange": false,
+    "measurable": false
+   },
+   "element": {
+    "pq_code_names": [
+     "ML-DSA / Dilithium",
+     "ML-KEM / Kyber",
+     "X-Wing"
+    ],
+    "has_pq_code": true,
+    "used_pq_key_exchange": false,
+    "measurable": false
+   },
+   "wire": {
+    "pq_code_names": [
+     "ML-DSA / Dilithium",
+     "ML-KEM / Kyber",
+     "SLH-DSA / SPHINCS+",
+     "X-Wing"
+    ],
+    "has_pq_code": true,
+    "used_pq_key_exchange": false,
+    "measurable": true
+   },
+   "threema": {
+    "pq_code_names": [
+     "ML-DSA / Dilithium",
+     "ML-KEM / Kyber"
+    ],
+    "has_pq_code": true,
+    "used_pq_key_exchange": false,
+    "measurable": false
+   },
+   "briar": {
+    "pq_code_names": [
+     "ML-DSA / Dilithium",
+     "ML-KEM / Kyber",
+     "SLH-DSA / SPHINCS+"
+    ],
+    "has_pq_code": true,
+    "used_pq_key_exchange": false,
+    "measurable": false
+   }
+  }
+ },
+ "infrastructure": {
+  "hosts": {
+   "b-graph.facebook.com": {
+    "app": "messenger",
+    "ip": "57.144.230.1",
+    "asn": 32934,
+    "operator": "FACEBOOK - Meta Platforms, Inc., US"
+   },
+   "lookaside.facebook.com": {
+    "app": "messenger",
+    "ip": "57.145.2.128",
+    "asn": 32934,
+    "operator": "FACEBOOK - Meta Platforms, Inc., US"
+   },
+   "scontent-dfw5-1.xx.fbcdn.net": {
+    "app": "messenger",
+    "ip": "57.144.218.128",
+    "asn": 32934,
+    "operator": "FACEBOOK - Meta Platforms, Inc., US"
+   },
+   "scontent-sjc3-1.xx.fbcdn.net": {
+    "app": "messenger",
+    "ip": "57.145.24.128",
+    "asn": 32934,
+    "operator": "FACEBOOK - Meta Platforms, Inc., US"
+   },
+   "static-sjc3-1.xx.fbcdn.net": {
+    "app": "messenger",
+    "ip": "57.145.24.128",
+    "asn": 32934,
+    "operator": "FACEBOOK - Meta Platforms, Inc., US"
+   },
+   "z-m-gateway.facebook.com": {
+    "app": "messenger",
+    "ip": "57.145.2.3",
+    "asn": 32934,
+    "operator": "FACEBOOK - Meta Platforms, Inc., US"
+   },
+   "discord.com": {
+    "app": "discord",
+    "ip": "162.159.136.232",
+    "asn": 13335,
+    "operator": "CLOUDFLARENET - Cloudflare, Inc., US"
+   },
+   "abff.viber.com": {
+    "app": "viber",
+    "ip": "13.226.38.31",
+    "asn": 16509,
+    "operator": "AMAZON-02 - Amazon.com, Inc., US"
+   },
+   "abtest.api.viber.com": {
+    "app": "viber",
+    "ip": "98.82.149.242",
+    "asn": 16509,
+    "operator": "AMAZON-02 - Amazon.com, Inc., US"
+   },
+   "content.cdn.viber.com": {
+    "app": "viber",
+    "ip": "3.169.183.123",
+    "asn": 16509,
+    "operator": "AMAZON-02 - Amazon.com, Inc., US"
+   },
+   "data-events.cdn.viber.com": {
+    "app": "viber",
+    "ip": "13.226.38.103",
+    "asn": 16509,
+    "operator": "AMAZON-02 - Amazon.com, Inc., US"
+   },
+   "secure.viber.com": {
+    "app": "viber",
+    "ip": "18.238.192.71",
+    "asn": 16509,
+    "operator": "AMAZON-02 - Amazon.com, Inc., US"
+   },
+   "cdn.signal.org": {
+    "app": "signal",
+    "ip": "108.139.10.35",
+    "asn": 16509,
+    "operator": "AMAZON-02 - Amazon.com, Inc., US"
+   },
+   "grpc.chat.signal.org": {
+    "app": "signal",
+    "ip": "15.197.251.99",
+    "asn": 16509,
+    "operator": "AMAZON-02 - Amazon.com, Inc., US"
+   },
+   "updates2.signal.org": {
+    "app": "signal",
+    "ip": "104.18.27.44",
+    "asn": 13335,
+    "operator": "CLOUDFLARENET - Cloudflare, Inc., US"
+   },
+   "api.whatsapp.net": {
+    "app": "whatsapp",
+    "ip": "57.144.231.32",
+    "asn": 32934,
+    "operator": "FACEBOOK - Meta Platforms, Inc., US"
+   },
+   "static.whatsapp.net": {
+    "app": "whatsapp",
+    "ip": "57.144.231.32",
+    "asn": 32934,
+    "operator": "FACEBOOK - Meta Platforms, Inc., US"
+   },
+   "v.whatsapp.net": {
+    "app": "whatsapp",
+    "ip": "57.144.231.32",
+    "asn": 32934,
+    "operator": "FACEBOOK - Meta Platforms, Inc., US"
+   },
+   "prod-nginz-https.wire.com": {
+    "app": "wire",
+    "ip": "54.195.237.247",
+    "asn": 16509,
+    "operator": "AMAZON-02 - Amazon.com, Inc., US"
+   }
+  },
+  "operators": {
+   "AMAZON-02 - Amazon.com, Inc., US": [
+    "abff.viber.com",
+    "abtest.api.viber.com",
+    "cdn.signal.org",
+    "content.cdn.viber.com",
+    "data-events.cdn.viber.com",
+    "grpc.chat.signal.org",
+    "prod-nginz-https.wire.com",
+    "secure.viber.com"
+   ],
+   "CLOUDFLARENET - Cloudflare, Inc., US": [
+    "discord.com",
+    "updates2.signal.org"
+   ],
+   "FACEBOOK - Meta Platforms, Inc., US": [
+    "api.whatsapp.net",
+    "b-graph.facebook.com",
+    "lookaside.facebook.com",
+    "scontent-dfw5-1.xx.fbcdn.net",
+    "scontent-sjc3-1.xx.fbcdn.net",
+    "static-sjc3-1.xx.fbcdn.net",
+    "static.whatsapp.net",
+    "v.whatsapp.net",
+    "z-m-gateway.facebook.com"
+   ]
+  }
+ },
+ "timeline": {
+  "briar": [
+   {
+    "day": "2026-12-07",
+    "version": "1.5.24",
+    "vendor_tls": 0,
+    "pq_offered": 0,
+    "pq_selected": 0,
+    "class": "no_vendor_tls"
+   },
+   {
+    "day": "2026-12-08",
+    "version": "1.5.24",
+    "vendor_tls": 0,
+    "pq_offered": 0,
+    "pq_selected": 0,
+    "class": "no_vendor_tls"
+   },
+   {
+    "day": "2026-12-09",
+    "version": "1.5.24",
+    "vendor_tls": 0,
+    "pq_offered": 0,
+    "pq_selected": 0,
+    "class": "no_vendor_tls"
+   },
+   {
+    "day": "2026-12-11",
+    "version": "1.5.24",
+    "vendor_tls": 0,
+    "pq_offered": 0,
+    "pq_selected": 0,
+    "class": "no_vendor_tls"
+   },
+   {
+    "day": "2026-12-12",
+    "version": "1.5.24",
+    "vendor_tls": 0,
+    "pq_offered": 0,
+    "pq_selected": 0,
+    "class": "no_vendor_tls"
+   },
+   {
+    "day": "2026-12-13",
+    "version": "1.5.24",
+    "vendor_tls": 0,
+    "pq_offered": 0,
+    "pq_selected": 0,
+    "class": "no_vendor_tls"
+   },
+   {
+    "day": "2026-12-15",
+    "version": "1.5.24",
+    "vendor_tls": 0,
+    "pq_offered": 0,
+    "pq_selected": 0,
+    "class": "no_vendor_tls"
+   },
+   {
+    "day": "2026-12-16",
+    "version": "1.5.24",
+    "vendor_tls": 0,
+    "pq_offered": 0,
+    "pq_selected": 0,
+    "class": "no_vendor_tls"
+   },
+   {
+    "day": "2026-12-18",
+    "version": "1.5.24",
+    "vendor_tls": 0,
+    "pq_offered": 0,
+    "pq_selected": 0,
+    "class": "no_vendor_tls"
+   },
+   {
+    "day": "2026-12-19",
+    "version": "1.5.24",
+    "vendor_tls": 0,
+    "pq_offered": 0,
+    "pq_selected": 0,
+    "class": "no_vendor_tls"
+   },
+   {
+    "day": "2026-12-20",
+    "version": "1.5.24",
+    "vendor_tls": 0,
+    "pq_offered": 0,
+    "pq_selected": 0,
+    "class": "no_vendor_tls"
+   },
+   {
+    "day": "2026-12-21",
+    "version": "1.5.24",
+    "vendor_tls": 0,
+    "pq_offered": 0,
+    "pq_selected": 0,
+    "class": "no_vendor_tls"
+   },
+   {
+    "day": "2026-12-22",
+    "version": "1.5.24",
+    "vendor_tls": 0,
+    "pq_offered": 0,
+    "pq_selected": 0,
+    "class": "no_vendor_tls"
+   }
+  ],
+  "discord": [
+   {
+    "day": "2026-12-07",
+    "version": "357.13 - Stable",
+    "vendor_tls": 1,
+    "pq_offered": 0,
+    "pq_selected": 0,
+    "class": "none"
+   },
+   {
+    "day": "2026-12-08",
+    "version": "357.13 - Stable",
+    "vendor_tls": 0,
+    "pq_offered": 0,
+    "pq_selected": 0,
+    "class": "no_vendor_tls"
+   },
+   {
+    "day": "2026-12-09",
+    "version": "357.13 - Stable",
+    "vendor_tls": 0,
+    "pq_offered": 0,
+    "pq_selected": 0,
+    "class": "no_vendor_tls"
+   },
+   {
+    "day": "2026-12-11",
+    "version": "357.17 - Stable",
+    "vendor_tls": 1,
+    "pq_offered": 0,
+    "pq_selected": 0,
+    "class": "none"
+   },
+   {
+    "day": "2026-12-12",
+    "version": "357.17 - Stable",
+    "vendor_tls": 1,
+    "pq_offered": 0,
+    "pq_selected": 0,
+    "class": "none"
+   },
+   {
+    "day": "2026-12-13",
+    "version": "357.17 - Stable",
+    "vendor_tls": 1,
+    "pq_offered": 0,
+    "pq_selected": 0,
+    "class": "none"
+   },
+   {
+    "day": "2026-12-15",
+    "version": "357.17 - Stable",
+    "vendor_tls": 1,
+    "pq_offered": 0,
+    "pq_selected": 0,
+    "class": "none"
+   },
+   {
+    "day": "2026-12-16",
+    "version": "358.15 - Stable",
+    "vendor_tls": 1,
+    "pq_offered": 0,
+    "pq_selected": 0,
+    "class": "none"
+   },
+   {
+    "day": "2026-12-18",
+    "version": "358.15 - Stable",
+    "vendor_tls": 1,
+    "pq_offered": 0,
+    "pq_selected": 0,
+    "class": "none"
+   },
+   {
+    "day": "2026-12-19",
+    "version": "359.20 - Stable",
+    "vendor_tls": 1,
+    "pq_offered": 0,
+    "pq_selected": 0,
+    "class": "none"
+   },
+   {
+    "day": "2026-12-20",
+    "version": "359.20 - Stable",
+    "vendor_tls": 1,
+    "pq_offered": 0,
+    "pq_selected": 0,
+    "class": "none"
+   },
+   {
+    "day": "2026-12-21",
+    "version": "359.20 - Stable",
+    "vendor_tls": 0,
+    "pq_offered": 0,
+    "pq_selected": 0,
+    "class": "no_vendor_tls"
+   },
+   {
+    "day": "2026-12-22",
+    "version": "359.24 - Stable",
+    "vendor_tls": 1,
+    "pq_offered": 0,
+    "pq_selected": 0,
+    "class": "none"
+   }
+  ],
+  "element": [
+   {
+    "day": "2026-12-07",
+    "version": "26.11.1",
+    "vendor_tls": 0,
+    "pq_offered": 0,
+    "pq_selected": 0,
+    "class": "no_vendor_tls"
+   },
+   {
+    "day": "2026-12-08",
+    "version": "26.11.1",
+    "vendor_tls": 0,
+    "pq_offered": 0,
+    "pq_selected": 0,
+    "class": "no_vendor_tls"
+   },
+   {
+    "day": "2026-12-09",
+    "version": "26.12.0",
+    "vendor_tls": 0,
+    "pq_offered": 0,
+    "pq_selected": 0,
+    "class": "no_vendor_tls"
+   },
+   {
+    "day": "2026-12-11",
+    "version": "26.12.0",
+    "vendor_tls": 0,
+    "pq_offered": 0,
+    "pq_selected": 0,
+    "class": "no_vendor_tls"
+   },
+   {
+    "day": "2026-12-13",
+    "version": "26.12.0",
+    "vendor_tls": 0,
+    "pq_offered": 0,
+    "pq_selected": 0,
+    "class": "no_vendor_tls"
+   },
+   {
+    "day": "2026-12-15",
+    "version": "26.12.0",
+    "vendor_tls": 0,
+    "pq_offered": 0,
+    "pq_selected": 0,
+    "class": "no_vendor_tls"
+   },
+   {
+    "day": "2026-12-16",
+    "version": "26.12.0",
+    "vendor_tls": 0,
+    "pq_offered": 0,
+    "pq_selected": 0,
+    "class": "no_vendor_tls"
+   },
+   {
+    "day": "2026-12-18",
+    "version": "26.12.3",
+    "vendor_tls": 0,
+    "pq_offered": 0,
+    "pq_selected": 0,
+    "class": "no_vendor_tls"
+   },
+   {
+    "day": "2026-12-19",
+    "version": "26.12.3",
+    "vendor_tls": 0,
+    "pq_offered": 0,
+    "pq_selected": 0,
+    "class": "no_vendor_tls"
+   },
+   {
+    "day": "2026-12-20",
+    "version": "26.12.3",
+    "vendor_tls": 0,
+    "pq_offered": 0,
+    "pq_selected": 0,
+    "class": "no_vendor_tls"
+   },
+   {
+    "day": "2026-12-21",
+    "version": "26.12.3",
+    "vendor_tls": 0,
+    "pq_offered": 0,
+    "pq_selected": 0,
+    "class": "no_vendor_tls"
+   },
+   {
+    "day": "2026-12-22",
+    "version": "26.12.3",
+    "vendor_tls": 0,
+    "pq_offered": 0,
+    "pq_selected": 0,
+    "class": "no_vendor_tls"
+   }
+  ],
+  "messenger": [
+   {
+    "day": "2026-12-07",
+    "version": "589.0.0.118.98",
+    "vendor_tls": 4,
+    "pq_offered": 0,
+    "pq_selected": 0,
+    "class": "none"
+   },
+   {
+    "day": "2026-12-08",
+    "version": "589.0.0.118.98",
+    "vendor_tls": 4,
+    "pq_offered": 0,
+    "pq_selected": 0,
+    "class": "none"
+   },
+   {
+    "day": "2026-12-09",
+    "version": "589.0.0.118.98",
+    "vendor_tls": 5,
+    "pq_offered": 0,
+    "pq_selected": 0,
+    "class": "none"
+   },
+   {
+    "day": "2026-12-11",
+    "version": "590.0.0.61.199",
+    "vendor_tls": 6,
+    "pq_offered": 0,
+    "pq_selected": 0,
+    "class": "none"
+   },
+   {
+    "day": "2026-12-12",
+    "version": "590.0.0.61.199",
+    "vendor_tls": 7,
+    "pq_offered": 0,
+    "pq_selected": 0,
+    "class": "none"
+   },
+   {
+    "day": "2026-12-13",
+    "version": "590.0.0.61.199",
+    "vendor_tls": 7,
+    "pq_offered": 0,
+    "pq_selected": 0,
+    "class": "none"
+   },
+   {
+    "day": "2026-12-15",
+    "version": "590.0.0.61.199",
+    "vendor_tls": 8,
+    "pq_offered": 0,
+    "pq_selected": 0,
+    "class": "none"
+   },
+   {
+    "day": "2026-12-16",
+    "version": "590.0.0.61.199",
+    "vendor_tls": 8,
+    "pq_offered": 0,
+    "pq_selected": 0,
+    "class": "none"
+   },
+   {
+    "day": "2026-12-18",
+    "version": "591.1.0.72.94",
+    "vendor_tls": 8,
+    "pq_offered": 0,
+    "pq_selected": 0,
+    "class": "none"
+   },
+   {
+    "day": "2026-12-19",
+    "version": "591.1.0.72.94",
+    "vendor_tls": 8,
+    "pq_offered": 0,
+    "pq_selected": 0,
+    "class": "none"
+   },
+   {
+    "day": "2026-12-20",
+    "version": "591.1.0.72.94",
+    "vendor_tls": 7,
+    "pq_offered": 0,
+    "pq_selected": 0,
+    "class": "none"
+   },
+   {
+    "day": "2026-12-21",
+    "version": "591.1.0.72.94",
+    "vendor_tls": 8,
+    "pq_offered": 0,
+    "pq_selected": 0,
+    "class": "none"
+   },
+   {
+    "day": "2026-12-22",
+    "version": "591.1.0.72.94",
+    "vendor_tls": 6,
+    "pq_offered": 0,
+    "pq_selected": 0,
+    "class": "none"
+   }
+  ],
+  "session": [
+   {
+    "day": "2026-12-07",
+    "version": "1.33.9",
+    "vendor_tls": 0,
+    "pq_offered": 0,
+    "pq_selected": 0,
+    "class": "no_vendor_tls"
+   },
+   {
+    "day": "2026-12-08",
+    "version": "1.33.9",
+    "vendor_tls": 0,
+    "pq_offered": 0,
+    "pq_selected": 0,
+    "class": "no_vendor_tls"
+   },
+   {
+    "day": "2026-12-09",
+    "version": "1.33.9",
+    "vendor_tls": 0,
+    "pq_offered": 0,
+    "pq_selected": 0,
+    "class": "no_vendor_tls"
+   },
+   {
+    "day": "2026-12-11",
+    "version": "1.33.9",
+    "vendor_tls": 0,
+    "pq_offered": 0,
+    "pq_selected": 0,
+    "class": "no_vendor_tls"
+   },
+   {
+    "day": "2026-12-13",
+    "version": "1.33.10",
+    "vendor_tls": 0,
+    "pq_offered": 0,
+    "pq_selected": 0,
+    "class": "no_vendor_tls"
+   },
+   {
+    "day": "2026-12-15",
+    "version": "1.33.11",
+    "vendor_tls": 0,
+    "pq_offered": 0,
+    "pq_selected": 0,
+    "class": "no_vendor_tls"
+   },
+   {
+    "day": "2026-12-16",
+    "version": "1.33.11",
+    "vendor_tls": 0,
+    "pq_offered": 0,
+    "pq_selected": 0,
+    "class": "no_vendor_tls"
+   },
+   {
+    "day": "2026-12-18",
+    "version": "1.33.12",
+    "vendor_tls": 0,
+    "pq_offered": 0,
+    "pq_selected": 0,
+    "class": "no_vendor_tls"
+   },
+   {
+    "day": "2026-12-19",
+    "version": "1.33.12",
+    "vendor_tls": 0,
+    "pq_offered": 0,
+    "pq_selected": 0,
+    "class": "no_vendor_tls"
+   },
+   {
+    "day": "2026-12-20",
+    "version": "1.33.12",
+    "vendor_tls": 0,
+    "pq_offered": 0,
+    "pq_selected": 0,
+    "class": "no_vendor_tls"
+   },
+   {
+    "day": "2026-12-21",
+    "version": "1.33.12",
+    "vendor_tls": 0,
+    "pq_offered": 0,
+    "pq_selected": 0,
+    "class": "no_vendor_tls"
+   },
+   {
+    "day": "2026-12-22",
+    "version": "1.33.12",
+    "vendor_tls": 0,
+    "pq_offered": 0,
+    "pq_selected": 0,
+    "class": "no_vendor_tls"
+   }
+  ],
+  "signal": [
+   {
+    "day": "2026-12-07",
+    "version": "8.37.3",
+    "vendor_tls": 3,
+    "pq_offered": 2,
+    "pq_selected": 2,
+    "class": "some"
+   },
+   {
+    "day": "2026-12-08",
+    "version": "8.37.3",
+    "vendor_tls": 3,
+    "pq_offered": 2,
+    "pq_selected": 2,
+    "class": "some"
+   },
+   {
+    "day": "2026-12-09",
+    "version": "8.38.3",
+    "vendor_tls": 3,
+    "pq_offered": 2,
+    "pq_selected": 2,
+    "class": "some"
+   },
+   {
+    "day": "2026-12-11",
+    "version": "8.38.5",
+    "vendor_tls": 3,
+    "pq_offered": 2,
+    "pq_selected": 2,
+    "class": "some"
+   },
+   {
+    "day": "2026-12-12",
+    "version": "8.38.5",
+    "vendor_tls": 3,
+    "pq_offered": 2,
+    "pq_selected": 2,
+    "class": "some"
+   },
+   {
+    "day": "2026-12-13",
+    "version": "8.38.5",
+    "vendor_tls": 3,
+    "pq_offered": 2,
+    "pq_selected": 2,
+    "class": "some"
+   },
+   {
+    "day": "2026-12-15",
+    "version": "8.38.5",
+    "vendor_tls": 3,
+    "pq_offered": 2,
+    "pq_selected": 2,
+    "class": "some"
+   },
+   {
+    "day": "2026-12-16",
+    "version": "8.38.5",
+    "vendor_tls": 3,
+    "pq_offered": 2,
+    "pq_selected": 2,
+    "class": "some"
+   },
+   {
+    "day": "2026-12-18",
+    "version": "8.39.5",
+    "vendor_tls": 3,
+    "pq_offered": 3,
+    "pq_selected": 3,
+    "class": "all"
+   },
+   {
+    "day": "2026-12-19",
+    "version": "8.39.5",
+    "vendor_tls": 3,
+    "pq_offered": 3,
+    "pq_selected": 3,
+    "class": "all"
+   },
+   {
+    "day": "2026-12-20",
+    "version": "8.39.5",
+    "vendor_tls": 3,
+    "pq_offered": 3,
+    "pq_selected": 3,
+    "class": "all"
+   },
+   {
+    "day": "2026-12-21",
+    "version": "8.39.5",
+    "vendor_tls": 3,
+    "pq_offered": 3,
+    "pq_selected": 3,
+    "class": "all"
+   },
+   {
+    "day": "2026-12-22",
+    "version": "8.39.5",
+    "vendor_tls": 3,
+    "pq_offered": 3,
+    "pq_selected": 3,
+    "class": "all"
+   }
+  ],
+  "simplex": [
+   {
+    "day": "2026-12-07",
+    "version": "7.1.5",
+    "vendor_tls": 0,
+    "pq_offered": 0,
+    "pq_selected": 0,
+    "class": "no_vendor_tls"
+   },
+   {
+    "day": "2026-12-08",
+    "version": "7.1.5",
+    "vendor_tls": 0,
+    "pq_offered": 0,
+    "pq_selected": 0,
+    "class": "no_vendor_tls"
+   },
+   {
+    "day": "2026-12-09",
+    "version": "7.1.5",
+    "vendor_tls": 0,
+    "pq_offered": 0,
+    "pq_selected": 0,
+    "class": "no_vendor_tls"
+   },
+   {
+    "day": "2026-12-11",
+    "version": "7.1.5",
+    "vendor_tls": 0,
+    "pq_offered": 0,
+    "pq_selected": 0,
+    "class": "no_vendor_tls"
+   },
+   {
+    "day": "2026-12-13",
+    "version": "7.1.7",
+    "vendor_tls": 0,
+    "pq_offered": 0,
+    "pq_selected": 0,
+    "class": "no_vendor_tls"
+   },
+   {
+    "day": "2026-12-15",
+    "version": "7.1.7",
+    "vendor_tls": 0,
+    "pq_offered": 0,
+    "pq_selected": 0,
+    "class": "no_vendor_tls"
+   },
+   {
+    "day": "2026-12-16",
+    "version": "7.1.7",
+    "vendor_tls": 0,
+    "pq_offered": 0,
+    "pq_selected": 0,
+    "class": "no_vendor_tls"
+   },
+   {
+    "day": "2026-12-18",
+    "version": "7.1.7",
+    "vendor_tls": 0,
+    "pq_offered": 0,
+    "pq_selected": 0,
+    "class": "no_vendor_tls"
+   },
+   {
+    "day": "2026-12-19",
+    "version": "7.1.10",
+    "vendor_tls": 0,
+    "pq_offered": 0,
+    "pq_selected": 0,
+    "class": "no_vendor_tls"
+   },
+   {
+    "day": "2026-12-20",
+    "version": "7.1.10",
+    "vendor_tls": 0,
+    "pq_offered": 0,
+    "pq_selected": 0,
+    "class": "no_vendor_tls"
+   },
+   {
+    "day": "2026-12-21",
+    "version": "7.1.10",
+    "vendor_tls": 0,
+    "pq_offered": 0,
+    "pq_selected": 0,
+    "class": "no_vendor_tls"
+   },
+   {
+    "day": "2026-12-22",
+    "version": "7.1.10",
+    "vendor_tls": 0,
+    "pq_offered": 0,
+    "pq_selected": 0,
+    "class": "no_vendor_tls"
+   }
+  ],
+  "telegram": [
+   {
+    "day": "2026-12-07",
+    "version": "13.4.6",
+    "vendor_tls": 0,
+    "pq_offered": 0,
+    "pq_selected": 0,
+    "class": "no_vendor_tls"
+   },
+   {
+    "day": "2026-12-08",
+    "version": "13.4.6",
+    "vendor_tls": 0,
+    "pq_offered": 0,
+    "pq_selected": 0,
+    "class": "no_vendor_tls"
+   },
+   {
+    "day": "2026-12-09",
+    "version": "13.4.6",
+    "vendor_tls": 0,
+    "pq_offered": 0,
+    "pq_selected": 0,
+    "class": "no_vendor_tls"
+   },
+   {
+    "day": "2026-12-11",
+    "version": "13.4.6",
+    "vendor_tls": 0,
+    "pq_offered": 0,
+    "pq_selected": 0,
+    "class": "no_vendor_tls"
+   },
+   {
+    "day": "2026-12-12",
+    "version": "13.4.6",
+    "vendor_tls": 0,
+    "pq_offered": 0,
+    "pq_selected": 0,
+    "class": "no_vendor_tls"
+   },
+   {
+    "day": "2026-12-13",
+    "version": "13.4.6",
+    "vendor_tls": 0,
+    "pq_offered": 0,
+    "pq_selected": 0,
+    "class": "no_vendor_tls"
+   },
+   {
+    "day": "2026-12-15",
+    "version": "13.4.6",
+    "vendor_tls": 0,
+    "pq_offered": 0,
+    "pq_selected": 0,
+    "class": "no_vendor_tls"
+   },
+   {
+    "day": "2026-12-16",
+    "version": "13.4.6",
+    "vendor_tls": 0,
+    "pq_offered": 0,
+    "pq_selected": 0,
+    "class": "no_vendor_tls"
+   },
+   {
+    "day": "2026-12-18",
+    "version": "13.4.6",
+    "vendor_tls": 0,
+    "pq_offered": 0,
+    "pq_selected": 0,
+    "class": "no_vendor_tls"
+   },
+   {
+    "day": "2026-12-19",
+    "version": "13.4.6",
+    "vendor_tls": 0,
+    "pq_offered": 0,
+    "pq_selected": 0,
+    "class": "no_vendor_tls"
+   },
+   {
+    "day": "2026-12-20",
+    "version": "13.4.6",
+    "vendor_tls": 0,
+    "pq_offered": 0,
+    "pq_selected": 0,
+    "class": "no_vendor_tls"
+   },
+   {
+    "day": "2026-12-21",
+    "version": "13.4.6",
+    "vendor_tls": 0,
+    "pq_offered": 0,
+    "pq_selected": 0,
+    "class": "no_vendor_tls"
+   },
+   {
+    "day": "2026-12-22",
+    "version": "13.4.6",
+    "vendor_tls": 0,
+    "pq_offered": 0,
+    "pq_selected": 0,
+    "class": "no_vendor_tls"
+   }
+  ],
+  "threema": [
+   {
+    "day": "2026-12-07",
+    "version": "6.5.3l",
+    "vendor_tls": 0,
+    "pq_offered": 0,
+    "pq_selected": 0,
+    "class": "no_vendor_tls"
+   },
+   {
+    "day": "2026-12-08",
+    "version": "6.5.3l",
+    "vendor_tls": 0,
+    "pq_offered": 0,
+    "pq_selected": 0,
+    "class": "no_vendor_tls"
+   },
+   {
+    "day": "2026-12-09",
+    "version": "6.5.3l",
+    "vendor_tls": 0,
+    "pq_offered": 0,
+    "pq_selected": 0,
+    "class": "no_vendor_tls"
+   },
+   {
+    "day": "2026-12-11",
+    "version": "6.5.3l",
+    "vendor_tls": 0,
+    "pq_offered": 0,
+    "pq_selected": 0,
+    "class": "no_vendor_tls"
+   },
+   {
+    "day": "2026-12-12",
+    "version": "6.5.3l",
+    "vendor_tls": 0,
+    "pq_offered": 0,
+    "pq_selected": 0,
+    "class": "no_vendor_tls"
+   },
+   {
+    "day": "2026-12-13",
+    "version": "6.5.3l",
+    "vendor_tls": 0,
+    "pq_offered": 0,
+    "pq_selected": 0,
+    "class": "no_vendor_tls"
+   },
+   {
+    "day": "2026-12-15",
+    "version": "6.5.3l",
+    "vendor_tls": 0,
+    "pq_offered": 0,
+    "pq_selected": 0,
+    "class": "no_vendor_tls"
+   },
+   {
+    "day": "2026-12-16",
+    "version": "6.5.3l",
+    "vendor_tls": 0,
+    "pq_offered": 0,
+    "pq_selected": 0,
+    "class": "no_vendor_tls"
+   },
+   {
+    "day": "2026-12-18",
+    "version": "6.5.3l",
+    "vendor_tls": 0,
+    "pq_offered": 0,
+    "pq_selected": 0,
+    "class": "no_vendor_tls"
+   },
+   {
+    "day": "2026-12-19",
+    "version": "6.5.3l",
+    "vendor_tls": 0,
+    "pq_offered": 0,
+    "pq_selected": 0,
+    "class": "no_vendor_tls"
+   },
+   {
+    "day": "2026-12-20",
+    "version": "6.5.3l",
+    "vendor_tls": 0,
+    "pq_offered": 0,
+    "pq_selected": 0,
+    "class": "no_vendor_tls"
+   },
+   {
+    "day": "2026-12-21",
+    "version": "6.5.3l",
+    "vendor_tls": 0,
+    "pq_offered": 0,
+    "pq_selected": 0,
+    "class": "no_vendor_tls"
+   },
+   {
+    "day": "2026-12-22",
+    "version": "6.5.3l",
+    "vendor_tls": 0,
+    "pq_offered": 0,
+    "pq_selected": 0,
+    "class": "no_vendor_tls"
+   }
+  ],
+  "viber": [
+   {
+    "day": "2026-12-07",
+    "version": "29.8.1.0",
+    "vendor_tls": 6,
+    "pq_offered": 1,
+    "pq_selected": 1,
+    "class": "some"
+   },
+   {
+    "day": "2026-12-08",
+    "version": "29.8.1.0",
+    "vendor_tls": 5,
+    "pq_offered": 0,
+    "pq_selected": 0,
+    "class": "none"
+   },
+   {
+    "day": "2026-12-09",
+    "version": "29.8.1.0",
+    "vendor_tls": 6,
+    "pq_offered": 1,
+    "pq_selected": 1,
+    "class": "some"
+   },
+   {
+    "day": "2026-12-11",
+    "version": "29.8.1.0",
+    "vendor_tls": 5,
+    "pq_offered": 0,
+    "pq_selected": 0,
+    "class": "none"
+   },
+   {
+    "day": "2026-12-12",
+    "version": "29.9.0.0",
+    "vendor_tls": 6,
+    "pq_offered": 1,
+    "pq_selected": 1,
+    "class": "some"
+   },
+   {
+    "day": "2026-12-13",
+    "version": "29.9.0.0",
+    "vendor_tls": 6,
+    "pq_offered": 1,
+    "pq_selected": 1,
+    "class": "some"
+   },
+   {
+    "day": "2026-12-15",
+    "version": "29.9.0.0",
+    "vendor_tls": 5,
+    "pq_offered": 0,
+    "pq_selected": 0,
+    "class": "none"
+   },
+   {
+    "day": "2026-12-16",
+    "version": "29.9.0.0",
+    "vendor_tls": 5,
+    "pq_offered": 0,
+    "pq_selected": 0,
+    "class": "none"
+   },
+   {
+    "day": "2026-12-18",
+    "version": "29.9.0.0",
+    "vendor_tls": 6,
+    "pq_offered": 1,
+    "pq_selected": 1,
+    "class": "some"
+   },
+   {
+    "day": "2026-12-19",
+    "version": "29.9.0.0",
+    "vendor_tls": 6,
+    "pq_offered": 1,
+    "pq_selected": 1,
+    "class": "some"
+   },
+   {
+    "day": "2026-12-20",
+    "version": "29.9.0.0",
+    "vendor_tls": 6,
+    "pq_offered": 1,
+    "pq_selected": 1,
+    "class": "some"
+   },
+   {
+    "day": "2026-12-21",
+    "version": "29.9.0.0",
+    "vendor_tls": 6,
+    "pq_offered": 1,
+    "pq_selected": 1,
+    "class": "some"
+   },
+   {
+    "day": "2026-12-22",
+    "version": "29.10.1.0",
+    "vendor_tls": 6,
+    "pq_offered": 1,
+    "pq_selected": 1,
+    "class": "some"
+   }
+  ],
+  "whatsapp": [
+   {
+    "day": "2026-12-07",
+    "version": "2.26.48.75",
+    "vendor_tls": 4,
+    "pq_offered": 0,
+    "pq_selected": 0,
+    "class": "none"
+   },
+   {
+    "day": "2026-12-08",
+    "version": "2.26.48.75",
+    "vendor_tls": 4,
+    "pq_offered": 0,
+    "pq_selected": 0,
+    "class": "none"
+   },
+   {
+    "day": "2026-12-09",
+    "version": "2.26.48.79",
+    "vendor_tls": 3,
+    "pq_offered": 0,
+    "pq_selected": 0,
+    "class": "none"
+   },
+   {
+    "day": "2026-12-11",
+    "version": "2.26.49.70",
+    "vendor_tls": 4,
+    "pq_offered": 0,
+    "pq_selected": 0,
+    "class": "none"
+   },
+   {
+    "day": "2026-12-12",
+    "version": "2.26.49.75",
+    "vendor_tls": 3,
+    "pq_offered": 0,
+    "pq_selected": 0,
+    "class": "none"
+   },
+   {
+    "day": "2026-12-13",
+    "version": "2.26.49.75",
+    "vendor_tls": 4,
+    "pq_offered": 0,
+    "pq_selected": 0,
+    "class": "none"
+   },
+   {
+    "day": "2026-12-15",
+    "version": "2.26.49.81",
+    "vendor_tls": 3,
+    "pq_offered": 0,
+    "pq_selected": 0,
+    "class": "none"
+   },
+   {
+    "day": "2026-12-16",
+    "version": "2.26.49.81",
+    "vendor_tls": 3,
+    "pq_offered": 0,
+    "pq_selected": 0,
+    "class": "none"
+   },
+   {
+    "day": "2026-12-18",
+    "version": "2.27.1.70",
+    "vendor_tls": 4,
+    "pq_offered": 3,
+    "pq_selected": 3,
+    "class": "some"
+   },
+   {
+    "day": "2026-12-19",
+    "version": "2.27.1.71",
+    "vendor_tls": 4,
+    "pq_offered": 3,
+    "pq_selected": 3,
+    "class": "some"
+   },
+   {
+    "day": "2026-12-20",
+    "version": "2.27.1.71",
+    "vendor_tls": 5,
+    "pq_offered": 4,
+    "pq_selected": 4,
+    "class": "some"
+   },
+   {
+    "day": "2026-12-21",
+    "version": "2.27.1.71",
+    "vendor_tls": 4,
+    "pq_offered": 3,
+    "pq_selected": 3,
+    "class": "some"
+   },
+   {
+    "day": "2026-12-22",
+    "version": "2.27.1.71",
+    "vendor_tls": 4,
+    "pq_offered": 3,
+    "pq_selected": 3,
+    "class": "some"
+   }
+  ],
+  "wire": [
+   {
+    "day": "2026-12-07",
+    "version": "4.39.0-56291-prod",
+    "vendor_tls": 1,
+    "pq_offered": 0,
+    "pq_selected": 0,
+    "class": "none"
+   },
+   {
+    "day": "2026-12-08",
+    "version": "4.39.0-56291-prod",
+    "vendor_tls": 1,
+    "pq_offered": 0,
+    "pq_selected": 0,
+    "class": "none"
+   },
+   {
+    "day": "2026-12-09",
+    "version": "4.39.0-56291-prod",
+    "vendor_tls": 1,
+    "pq_offered": 0,
+    "pq_selected": 0,
+    "class": "none"
+   },
+   {
+    "day": "2026-12-11",
+    "version": "4.39.0-56291-prod",
+    "vendor_tls": 1,
+    "pq_offered": 0,
+    "pq_selected": 0,
+    "class": "none"
+   },
+   {
+    "day": "2026-12-13",
+    "version": "4.39.0-56291-prod",
+    "vendor_tls": 1,
+    "pq_offered": 0,
+    "pq_selected": 0,
+    "class": "none"
+   },
+   {
+    "day": "2026-12-15",
+    "version": "4.40.0-59243-prod",
+    "vendor_tls": 1,
+    "pq_offered": 0,
+    "pq_selected": 0,
+    "class": "none"
+   },
+   {
+    "day": "2026-12-16",
+    "version": "4.40.0-59243-prod",
+    "vendor_tls": 1,
+    "pq_offered": 0,
+    "pq_selected": 0,
+    "class": "none"
+   },
+   {
+    "day": "2026-12-18",
+    "version": "4.40.0-59243-prod",
+    "vendor_tls": 1,
+    "pq_offered": 0,
+    "pq_selected": 0,
+    "class": "none"
+   },
+   {
+    "day": "2026-12-19",
+    "version": "4.40.0-59243-prod",
+    "vendor_tls": 1,
+    "pq_offered": 0,
+    "pq_selected": 0,
+    "class": "none"
+   },
+   {
+    "day": "2026-12-20",
+    "version": "4.40.0-59243-prod",
+    "vendor_tls": 1,
+    "pq_offered": 0,
+    "pq_selected": 0,
+    "class": "none"
+   },
+   {
+    "day": "2026-12-21",
+    "version": "4.40.0-59243-prod",
+    "vendor_tls": 1,
+    "pq_offered": 0,
+    "pq_selected": 0,
+    "class": "none"
+   },
+   {
+    "day": "2026-12-22",
+    "version": "4.40.0-59243-prod",
+    "vendor_tls": 1,
+    "pq_offered": 0,
+    "pq_selected": 0,
+    "class": "none"
+   }
+  ]
+ },
+ "connections_latest_day": [
+  {
+   "day": "2026-12-22",
+   "app": "messenger",
+   "version": "591.1.0.72.94",
+   "host": "b-graph.facebook.com",
+   "ip": "57.144.230.1",
+   "proto": "QUIC",
+   "offered": [
+    "x25519",
+    "secp256r1"
+   ],
+   "selected": "x25519",
+   "app_offered_pq": false,
+   "negotiated_pq": false,
+   "server_accepts_pq": true,
+   "server_scan_day": "2026-12-22",
+   "class": "app_gap"
+  },
+  {
+   "day": "2026-12-22",
+   "app": "messenger",
+   "version": "591.1.0.72.94",
+   "host": "lookaside.facebook.com",
+   "ip": "57.145.2.128",
+   "proto": "QUIC",
+   "offered": [
+    "x25519",
+    "secp256r1"
+   ],
+   "selected": "x25519",
+   "app_offered_pq": false,
+   "negotiated_pq": false,
+   "server_accepts_pq": true,
+   "server_scan_day": "2026-12-22",
+   "class": "app_gap"
+  },
+  {
+   "day": "2026-12-22",
+   "app": "messenger",
+   "version": "591.1.0.72.94",
+   "host": "scontent-dfw5-1.xx.fbcdn.net",
+   "ip": "57.144.218.128",
+   "proto": "QUIC",
+   "offered": [
+    "x25519",
+    "secp256r1"
+   ],
+   "selected": "x25519",
+   "app_offered_pq": false,
+   "negotiated_pq": false,
+   "server_accepts_pq": true,
+   "server_scan_day": "2026-12-16",
+   "class": "app_gap"
+  },
+  {
+   "day": "2026-12-22",
+   "app": "messenger",
+   "version": "591.1.0.72.94",
+   "host": "scontent-sjc3-1.xx.fbcdn.net",
+   "ip": "57.145.24.128",
+   "proto": "QUIC",
+   "offered": [
+    "x25519",
+    "secp256r1"
+   ],
+   "selected": "x25519",
+   "app_offered_pq": false,
+   "negotiated_pq": false,
+   "server_accepts_pq": true,
+   "server_scan_day": "2026-12-21",
+   "class": "app_gap"
+  },
+  {
+   "day": "2026-12-22",
+   "app": "messenger",
+   "version": "591.1.0.72.94",
+   "host": "static-sjc3-1.xx.fbcdn.net",
+   "ip": "57.145.24.128",
+   "proto": "QUIC",
+   "offered": [
+    "x25519",
+    "secp256r1"
+   ],
+   "selected": "x25519",
+   "app_offered_pq": false,
+   "negotiated_pq": false,
+   "server_accepts_pq": null,
+   "server_scan_day": null,
+   "class": "unmatched"
+  },
+  {
+   "day": "2026-12-22",
+   "app": "messenger",
+   "version": "591.1.0.72.94",
+   "host": "z-m-gateway.facebook.com",
+   "ip": "57.145.2.3",
+   "proto": "QUIC",
+   "offered": [
+    "x25519",
+    "secp256r1"
+   ],
+   "selected": "x25519",
+   "app_offered_pq": false,
+   "negotiated_pq": false,
+   "server_accepts_pq": true,
+   "server_scan_day": "2026-12-22",
+   "class": "app_gap"
+  },
+  {
+   "day": "2026-12-22",
+   "app": "discord",
+   "version": "359.24 - Stable",
+   "host": "discord.com",
+   "ip": "162.159.136.232",
+   "proto": "TLS",
+   "offered": [
+    "x25519",
+    "secp256r1",
+    "secp384r1"
+   ],
+   "selected": "x25519",
+   "app_offered_pq": false,
+   "negotiated_pq": false,
+   "server_accepts_pq": true,
+   "server_scan_day": "2026-12-22",
+   "class": "app_gap"
+  },
+  {
+   "day": "2026-12-22",
+   "app": "viber",
+   "version": "29.10.1.0",
+   "host": "abff.viber.com",
+   "ip": "13.226.38.31",
+   "proto": "TLS",
+   "offered": [
+    "x25519",
+    "secp256r1",
+    "secp384r1"
+   ],
+   "selected": "x25519",
+   "app_offered_pq": false,
+   "negotiated_pq": false,
+   "server_accepts_pq": true,
+   "server_scan_day": "2026-12-22",
+   "class": "app_gap"
+  },
+  {
+   "day": "2026-12-22",
+   "app": "viber",
+   "version": "29.10.1.0",
+   "host": "abtest.api.viber.com",
+   "ip": "98.82.149.242",
+   "proto": "TLS",
+   "offered": [
+    "x25519",
+    "secp256r1",
+    "secp384r1"
+   ],
+   "selected": "x25519",
+   "app_offered_pq": false,
+   "negotiated_pq": false,
+   "server_accepts_pq": false,
+   "server_scan_day": "2026-12-22",
+   "class": "classical"
+  },
+  {
+   "day": "2026-12-22",
+   "app": "viber",
+   "version": "29.10.1.0",
+   "host": "content.cdn.viber.com",
+   "ip": "3.169.183.123",
+   "proto": "TLS",
+   "offered": [
+    "x25519",
+    "secp256r1",
+    "secp384r1"
+   ],
+   "selected": "x25519",
+   "app_offered_pq": false,
+   "negotiated_pq": false,
+   "server_accepts_pq": true,
+   "server_scan_day": "2026-12-22",
+   "class": "app_gap"
+  },
+  {
+   "day": "2026-12-22",
+   "app": "viber",
+   "version": "29.10.1.0",
+   "host": "content.cdn.viber.com",
+   "ip": "3.169.183.123",
+   "proto": "TLS",
+   "offered": [
+    "X25519MLKEM768",
+    "x25519",
+    "secp256r1",
+    "secp384r1"
+   ],
+   "selected": "X25519MLKEM768",
+   "app_offered_pq": true,
+   "negotiated_pq": true,
+   "server_accepts_pq": true,
+   "server_scan_day": "2026-12-22",
+   "class": "negotiated"
+  },
+  {
+   "day": "2026-12-22",
+   "app": "viber",
+   "version": "29.10.1.0",
+   "host": "data-events.cdn.viber.com",
+   "ip": "13.226.38.103",
+   "proto": "TLS",
+   "offered": [
+    "x25519",
+    "secp256r1",
+    "secp384r1"
+   ],
+   "selected": "x25519",
+   "app_offered_pq": false,
+   "negotiated_pq": false,
+   "server_accepts_pq": true,
+   "server_scan_day": "2026-12-22",
+   "class": "app_gap"
+  },
+  {
+   "day": "2026-12-22",
+   "app": "viber",
+   "version": "29.10.1.0",
+   "host": "secure.viber.com",
+   "ip": "18.238.192.71",
+   "proto": "TLS",
+   "offered": [
+    "x25519",
+    "secp256r1",
+    "secp384r1"
+   ],
+   "selected": "x25519",
+   "app_offered_pq": false,
+   "negotiated_pq": false,
+   "server_accepts_pq": true,
+   "server_scan_day": "2026-12-22",
+   "class": "app_gap"
+  },
+  {
+   "day": "2026-12-22",
+   "app": "signal",
+   "version": "8.39.5",
+   "host": "cdn.signal.org",
+   "ip": "108.139.10.35",
+   "proto": "TLS",
+   "offered": [
+    "X25519MLKEM768",
+    "x25519",
+    "secp256r1",
+    "secp384r1"
+   ],
+   "selected": "X25519MLKEM768",
+   "app_offered_pq": true,
+   "negotiated_pq": true,
+   "server_accepts_pq": true,
+   "server_scan_day": "2026-12-22",
+   "class": "negotiated"
+  },
+  {
+   "day": "2026-12-22",
+   "app": "signal",
+   "version": "8.39.5",
+   "host": "grpc.chat.signal.org",
+   "ip": "15.197.251.99",
+   "proto": "TLS",
+   "offered": [
+    "X25519MLKEM768",
+    "x25519",
+    "secp256r1",
+    "secp384r1"
+   ],
+   "selected": "X25519MLKEM768",
+   "app_offered_pq": true,
+   "negotiated_pq": true,
+   "server_accepts_pq": true,
+   "server_scan_day": "2026-12-22",
+   "class": "negotiated"
+  },
+  {
+   "day": "2026-12-22",
+   "app": "signal",
+   "version": "8.39.5",
+   "host": "updates2.signal.org",
+   "ip": "104.18.27.44",
+   "proto": "TLS",
+   "offered": [
+    "X25519MLKEM768",
+    "x25519",
+    "secp256r1",
+    "secp384r1"
+   ],
+   "selected": "X25519MLKEM768",
+   "app_offered_pq": true,
+   "negotiated_pq": true,
+   "server_accepts_pq": true,
+   "server_scan_day": "2026-12-22",
+   "class": "negotiated"
+  },
+  {
+   "day": "2026-12-22",
+   "app": "whatsapp",
+   "version": "2.27.1.71",
+   "host": "api.whatsapp.net",
+   "ip": "57.144.231.32",
+   "proto": "QUIC",
+   "offered": [
+    "X25519MLKEM768",
+    "x25519",
+    "secp256r1"
+   ],
+   "selected": "X25519MLKEM768",
+   "app_offered_pq": true,
+   "negotiated_pq": true,
+   "server_accepts_pq": true,
+   "server_scan_day": "2026-12-22",
+   "class": "negotiated"
+  },
+  {
+   "day": "2026-12-22",
+   "app": "whatsapp",
+   "version": "2.27.1.71",
+   "host": "static.whatsapp.net",
+   "ip": "57.144.231.32",
+   "proto": "QUIC",
+   "offered": [
+    "X25519MLKEM768",
+    "x25519",
+    "secp256r1"
+   ],
+   "selected": "X25519MLKEM768",
+   "app_offered_pq": true,
+   "negotiated_pq": true,
+   "server_accepts_pq": true,
+   "server_scan_day": "2026-12-22",
+   "class": "negotiated"
+  },
+  {
+   "day": "2026-12-22",
+   "app": "whatsapp",
+   "version": "2.27.1.71",
+   "host": "v.whatsapp.net",
+   "ip": "57.144.231.32",
+   "proto": "QUIC",
+   "offered": [
+    "X25519MLKEM768",
+    "x25519",
+    "secp256r1"
+   ],
+   "selected": "X25519MLKEM768",
+   "app_offered_pq": true,
+   "negotiated_pq": true,
+   "server_accepts_pq": true,
+   "server_scan_day": "2026-12-22",
+   "class": "negotiated"
+  },
+  {
+   "day": "2026-12-22",
+   "app": "whatsapp",
+   "version": "2.27.1.71",
+   "host": "v.whatsapp.net",
+   "ip": "57.144.231.32",
+   "proto": "QUIC",
+   "offered": [
+    "x25519",
+    "secp256r1"
+   ],
+   "selected": "x25519",
+   "app_offered_pq": false,
+   "negotiated_pq": false,
+   "server_accepts_pq": true,
+   "server_scan_day": "2026-12-22",
+   "class": "app_gap"
+  },
+  {
+   "day": "2026-12-22",
+   "app": "wire",
+   "version": "4.40.0-59243-prod",
+   "host": "prod-nginz-https.wire.com",
+   "ip": "54.195.237.247",
+   "proto": "TLS",
+   "offered": [
+    "x25519",
+    "secp256r1",
+    "secp384r1"
+   ],
+   "selected": "x25519",
+   "app_offered_pq": false,
+   "negotiated_pq": false,
+   "server_accepts_pq": true,
+   "server_scan_day": "2026-12-22",
+   "class": "app_gap"
+  }
+ ],
+ "asn_cache": {
+  "57.144.230.1": {
+   "asn": 32934,
+   "operator": "FACEBOOK - Meta Platforms, Inc., US"
+  },
+  "57.145.2.128": {
+   "asn": 32934,
+   "operator": "FACEBOOK - Meta Platforms, Inc., US"
+  },
+  "57.144.218.128": {
+   "asn": 32934,
+   "operator": "FACEBOOK - Meta Platforms, Inc., US"
+  },
+  "57.145.24.128": {
+   "asn": 32934,
+   "operator": "FACEBOOK - Meta Platforms, Inc., US"
+  },
+  "57.145.2.3": {
+   "asn": 32934,
+   "operator": "FACEBOOK - Meta Platforms, Inc., US"
+  },
+  "162.159.136.232": {
+   "asn": 13335,
+   "operator": "CLOUDFLARENET - Cloudflare, Inc., US"
+  },
+  "13.226.38.31": {
+   "asn": 16509,
+   "operator": "AMAZON-02 - Amazon.com, Inc., US"
+  },
+  "98.82.149.242": {
+   "asn": 16509,
+   "operator": "AMAZON-02 - Amazon.com, Inc., US"
+  },
+  "3.169.183.123": {
+   "asn": 16509,
+   "operator": "AMAZON-02 - Amazon.com, Inc., US"
+  },
+  "13.226.38.103": {
+   "asn": 16509,
+   "operator": "AMAZON-02 - Amazon.com, Inc., US"
+  },
+  "18.238.192.71": {
+   "asn": 16509,
+   "operator": "AMAZON-02 - Amazon.com, Inc., US"
+  },
+  "108.139.10.35": {
+   "asn": 16509,
+   "operator": "AMAZON-02 - Amazon.com, Inc., US"
+  },
+  "15.197.251.99": {
+   "asn": 16509,
+   "operator": "AMAZON-02 - Amazon.com, Inc., US"
+  },
+  "104.18.27.44": {
+   "asn": 13335,
+   "operator": "CLOUDFLARENET - Cloudflare, Inc., US"
+  },
+  "57.144.231.32": {
+   "asn": 32934,
+   "operator": "FACEBOOK - Meta Platforms, Inc., US"
+  },
+  "54.195.237.247": {
+   "asn": 16509,
+   "operator": "AMAZON-02 - Amazon.com, Inc., US"
+  }
+ }
+}
