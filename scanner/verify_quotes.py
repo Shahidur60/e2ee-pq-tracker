@@ -40,6 +40,8 @@ def raw_url(url: str) -> str:
     m = re.match(r"https://github\.com/([^/]+/[^/]+)/blob/([^#?]+)", url)
     if m:
         return f"https://raw.githubusercontent.com/{m.group(1)}/{m.group(2)}"
+    if re.search(r"/-/wikis/[^/?#.]+$", url.split("#")[0]):  # GitLab wiki pages are rendered by script
+        return url.split("#")[0] + ".md"
     if "/-/blob/" in url:  # GitLab
         return url.split("#")[0].replace("/-/blob/", "/-/raw/")
     return url.split("#")[0]

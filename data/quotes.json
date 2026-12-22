@@ -1,31 +1,12 @@
 {
- "generated": "2026-12-22T18:21:03+00:00",
+ "generated": "2026-12-22T18:23:54+00:00",
  "cells": 155,
  "summary": {
   "measured": 4,
-  "found": 129,
-  "no_quote": 20,
-  "unreachable": 1,
-  "not_found": 1
+  "found": 131,
+  "no_quote": 20
  },
- "problems": [
-  {
-   "app": "viber",
-   "layer": "L4",
-   "status": "classical",
-   "evidence": "documented",
-   "result": "unreachable",
-   "checked_url": "https://www.viber.com/en/terms/viber-privacy-policy/"
-  },
-  {
-   "app": "briar",
-   "layer": "L7",
-   "status": "none",
-   "evidence": "documented",
-   "result": "not_found",
-   "checked_url": "https://code.briarproject.org/briar/briar/-/wikis/FAQ"
-  }
- ],
+ "problems": [],
  "all": [
   {
    "app": "whatsapp",
@@ -738,8 +719,9 @@
    "layer": "L4",
    "status": "classical",
    "evidence": "documented",
-   "result": "unreachable",
-   "checked_url": "https://www.viber.com/en/terms/viber-privacy-policy/"
+   "via_archive": true,
+   "result": "found",
+   "checked_url": "https://web.archive.org/web/20261207214929/https://www.viber.com/en/terms/viber-privacy-policy/"
   },
   {
    "app": "viber",
@@ -894,7 +876,7 @@
    "layer": "L7",
    "status": "none",
    "evidence": "documented",
-   "result": "not_found",
+   "result": "found",
    "checked_url": "https://code.briarproject.org/briar/briar/-/wikis/FAQ"
   },
   {
