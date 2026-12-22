@@ -23,6 +23,9 @@ on:
       tag:
         description: "Probe tag: if set, results go to data/lab/probe-<tag>.json and the daily series is untouched"
         default: ""
+      target:
+        description: "Emulator image target (google_apis, default, google_apis_playstore)"
+        default: "google_apis"
 
 permissions:
   contents: write
@@ -90,7 +93,7 @@ jobs:
         uses: reactivecircus/android-emulator-runner@v2
         with:
           api-level: ${{ github.event.inputs.api_level || 34 }}
-          target: google_apis
+          target: ${{ github.event.inputs.target || 'google_apis' }}
           arch: x86_64
           disable-animations: true
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot-save
