@@ -173,7 +173,7 @@ def main():
                 else:
                     cls = "app_gap" if sv["pq"] else "classical"
                 conns.append({"day": day, "app": app, "version": s.get("version"), "host": c.get("sni"), "ip": c.get("ip"),
-                              "proto": c.get("proto"), "offered": c.get("offered"), "selected": c.get("selected"),
+                              "proto": c.get("proto"), "offered": c.get("offered"), "selected": c.get("selected"), "stack": c.get("stack") or "",
                               "app_offered_pq": bool(c.get("pq_offered")), "negotiated_pq": bool(c.get("pq_selected")),
                               "server_accepts_pq": None if sv is None else sv["pq"],
                               "server_scan_day": None if sv is None else sv["scan_day"], "class": cls})
@@ -191,7 +191,7 @@ def main():
     for r in today:  # one row per (app, host, did the app offer PQ)
         pair_today[(r["app"], r["host"], r["app_offered_pq"])] = r
     matched = {
-        "unit_note": "connection-day = one connection on one day; pair = one (app, host, offered or not) on the latest day",
+        "unit_note": "connection-day = one distinct (app, protocol, host, offered groups, selected group) signature on one day, as the lab records them (repeated identical connections on a day count once); pair = one (app, host, offered or not) on the latest day",
         "all_days_connection_days": tally(conns),
         "latest_day": last,
         "latest_day_connections": tally(today),
@@ -215,6 +215,9 @@ def main():
         "rule": "every connection-day is in exactly one class; the five counts add up to the total",
     }
     assert sum(matched["all_days_connection_days"][c] for c in CLASSES) == len(conns)
+    # which TLS library sent the hello (recorded from 2026-12-23 on; earlier days are blank)
+    matched["by_stack"] = {st: tally([r for r in conns if r["stack"] == st]) for st in sorted({r["stack"] for r in conns if r["stack"]})}
+    matched["stack_note"] = "conscrypt-platform = Android's built-in TLS library; conscrypt-bundled = a newer copy shipped inside the app; fizz = Meta's own library; boringssl-app = the app's own BoringSSL (e.g. libsignal-net); chromium = WebView/Cronet"
 
     # ---- app level, latest day
     measurable = [a for a in apps if per_app_day.get((a, last), {}).get("vendor_tls")]

@@ -419,7 +419,19 @@ def analyse(pcap: Path, app: str) -> dict:
             continue
         seen.add(sig)
         fp = c.get("fp") or {}
-        tls.append({"proto": c["proto"], "sni": host, "ip": c["ip"], "port": c["port"], "offered": offered, "key_shares": shares,
+        eo = fp.get("ext_order") or []
+        pq_any = any(PQ_GROUP.search(g) for g in offered + shares)
+        if fp.get("grease"):
+            stack = "chromium"                     # WebView/Cronet: GREASE and a shuffled extension order
+        elif eo[:12] == [0, 23, 65281, 10, 11, 35, 16, 5, 13, 51, 45, 43]:
+            stack = "conscrypt-bundled" if pq_any else "conscrypt-platform"   # Android's built-in TLS, or a newer copy shipped by the app
+        elif "h2-fb" in (fp.get("alpn") or []) or "h3-alias-02" in (fp.get("alpn") or []) or eo[:6] == [0, 43, 10, 51, 13, 16]:
+            stack = "fizz"                         # Meta's own TLS/QUIC library
+        elif eo == [0, 10, 16, 13, 51, 45, 43]:
+            stack = "boringssl-app"                # for example libsignal-net
+        else:
+            stack = "other" if eo else ""
+        tls.append({"stack": stack,"proto": c["proto"], "sni": host, "ip": c["ip"], "port": c["port"], "offered": offered, "key_shares": shares,
                     "selected": sel, "tls_version": {0x304: "1.3", 0x303: "1.2"}.get(c["tls_version"], ""),
                     "stack_fp": fp.get("hash", ""), "alpn": fp.get("alpn", []), "grease": fp.get("grease", False),
                     "n_ciphers": len(fp.get("ciphers", [])), "ext_order": fp.get("ext_order", []),
