@@ -418,8 +418,11 @@ def analyse(pcap: Path, app: str) -> dict:
         if sig in seen:
             continue
         seen.add(sig)
+        fp = c.get("fp") or {}
         tls.append({"proto": c["proto"], "sni": host, "ip": c["ip"], "port": c["port"], "offered": offered, "key_shares": shares,
                     "selected": sel, "tls_version": {0x304: "1.3", 0x303: "1.2"}.get(c["tls_version"], ""),
+                    "stack_fp": fp.get("hash", ""), "alpn": fp.get("alpn", []), "grease": fp.get("grease", False),
+                    "n_ciphers": len(fp.get("ciphers", [])), "ext_order": fp.get("ext_order", []),
                     "pq_offered": any(PQ_GROUP.search(g) for g in offered + shares), "pq_selected": bool(PQ_GROUP.search(sel)),
                     "category": cat, "system": cat == "system"})
     other: dict = {}
@@ -521,6 +524,14 @@ def cmd_finish():
             hs = [f"{c['sni']}:{c['port'] or '443'}" for c in rec.get("traffic", {}).get("tls", []) if c["category"] == "vendor" and c["sni"]]
             s["p256_ca_hosts"] = sorted({h.split(":")[0] for h in hs if chains.get(h, {}).get("p256_ca")})
     OUT.mkdir(parents=True, exist_ok=True)
+    tag = os.environ.get("LAB_TAG", "").strip()
+    if tag:   # a probe run (for example another Android version): kept apart from the daily series
+        probe = {"generated": now(), "started": state.get("started"), "emulator": state.get("emulator", {}),
+                 "tag": tag, "launch_seconds": LAUNCH_SECONDS, "apps": state["apps"], "chains": chains}
+        p = OUT / f"probe-{re.sub(r'[^A-Za-z0-9_.-]', '_', tag)}.json"
+        p.write_text(json.dumps(probe, indent=1, ensure_ascii=False), encoding="utf-8")
+        log("probe run; wrote", p, "and left latest.json alone")
+        return
     prev_p = OUT / "latest.json"
     prev = json.loads(prev_p.read_text(encoding="utf-8")) if prev_p.exists() else {}
     apps_out = dict(state["apps"])

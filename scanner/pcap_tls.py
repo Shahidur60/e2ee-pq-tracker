@@ -10,6 +10,7 @@ DNS answers, so connections without a server name still get one.
 """
 from __future__ import annotations
 
+import hashlib
 import struct
 from collections import defaultdict
 
@@ -86,6 +87,48 @@ def _exts(b: bytes, i: int):
     return out
 
 
+def _grease(v: int) -> bool:
+    return 0x0A0A <= v <= 0xFAFA and (v & 0x0F0F) == 0x0A0A
+
+
+def _fingerprint(body: bytes, ex: dict) -> dict:
+    """Which TLS stack sent this ClientHello? Cipher suites, extension order, ALPN and GREASE use
+    identify the library (Android's built-in Conscrypt, Chromium/Cronet, Meta's Fizz, BoringSSL in
+    libsignal, ...) independently of the key-exchange groups. Like JA4, but kept readable."""
+    try:
+        i = 2 + 32
+        i += 1 + body[i]
+        n = struct.unpack(">H", body[i:i + 2])[0]
+        ciphers = [struct.unpack(">H", body[i + 2 + j:i + 4 + j])[0] for j in range(0, n, 2)]
+        i += 2 + n
+        i += 1 + body[i]
+        end = i + 2 + struct.unpack(">H", body[i:i + 2])[0]
+        i += 2
+        order = []
+        while i + 4 <= min(end, len(body)):
+            t, m = struct.unpack(">HH", body[i:i + 4])
+            order.append(t)
+            i += 4 + m
+    except (IndexError, struct.error):
+        return {}
+    alpn = []
+    if 16 in ex and len(ex[16]) > 2:
+        b, j = ex[16], 2
+        while j < len(b):
+            m = b[j]
+            alpn.append(b[j + 1:j + 1 + m].decode("ascii", "replace"))
+            j += 1 + m
+    sig_algs = []
+    if 13 in ex and len(ex[13]) >= 2:
+        b = ex[13]
+        sig_algs = [struct.unpack(">H", b[j:j + 2])[0] for j in range(2, 2 + struct.unpack(">H", b[:2])[0], 2)]
+    c = [x for x in ciphers if not _grease(x)]
+    o = [x for x in order if not _grease(x)]
+    raw = ",".join(f"{x:04x}" for x in c) + "|" + ",".join(f"{x:04x}" for x in o) + "|" + ",".join(f"{x:04x}" for x in sig_algs)
+    return {"ciphers": c, "ext_order": o, "sig_algs": sig_algs, "alpn": alpn,
+            "grease": any(_grease(x) for x in ciphers + order), "hash": hashlib.sha256(raw.encode()).hexdigest()[:12]}
+
+
 def parse_client_hello(body: bytes) -> dict:
     try:
         i = 2 + 32
@@ -95,7 +138,7 @@ def parse_client_hello(body: bytes) -> dict:
         ex = _exts(body, i)
     except (IndexError, struct.error):
         return {}
-    r = {"sni": "", "groups": [], "key_shares": [], "versions": []}
+    r = {"sni": "", "groups": [], "key_shares": [], "versions": [], "fp": _fingerprint(body, ex)}
     if 0 in ex and len(ex[0]) > 5:
         n = struct.unpack(">H", ex[0][3:5])[0]
         r["sni"] = ex[0][5:5 + n].decode("ascii", "replace")
@@ -385,7 +428,7 @@ def analyse(path) -> dict:
                 elif t == 12 and len(b) >= 3 and b[0] == 3:      # TLS 1.2 ServerKeyExchange: named curve
                     kx = struct.unpack(">H", b[1:3])[0]
         conns.append({"proto": "TLS", "ip": dst, "port": str(dp), "sni": ch["sni"] or names.get(dst, ""),
-                      "groups": ch["groups"], "key_shares": ch["key_shares"], "versions": ch["versions"],
+                      "groups": ch["groups"], "key_shares": ch["key_shares"], "versions": ch["versions"], "fp": ch.get("fp", {}),
                       "selected": sh.get("selected") if sh.get("selected") is not None else kx,
                       "tls_version": sh.get("version"), "hrr": sh.get("hrr", False)})
     for flow, pieces in quic_c.items():
@@ -394,7 +437,7 @@ def analyse(path) -> dict:
             continue
         sh = next((parse_server_hello(b) for t, b in handshakes(_assemble(quic_s.get(flow, {})), records=False) if t == 2), {})
         conns.append({"proto": "QUIC", "ip": flow[2], "port": str(flow[3]), "sni": ch["sni"] or names.get(flow[2], ""),
-                      "groups": ch["groups"], "key_shares": ch["key_shares"], "versions": ch["versions"],
+                      "groups": ch["groups"], "key_shares": ch["key_shares"], "versions": ch["versions"], "fp": ch.get("fp", {}),
                       "selected": sh.get("selected"), "tls_version": sh.get("version"), "hrr": sh.get("hrr", False)})
     other = []
     for key, (dst, dp) in syns.items():
