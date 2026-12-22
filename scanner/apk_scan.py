@@ -280,6 +280,16 @@ def scan_apk(url: str, ua: str, keep: Path | None = None, local: Path | None = N
         dex = [n for n in names if re.match(r"classes\d*\.dex$", n)]
         so = [n for n in names if n.startswith("lib/") and n.endswith(".so")]
         res["files"] = {"dex": len(dex), "native_libs": len(so), "abis": sorted({n.split("/")[1] for n in so if n.count("/") >= 2})}
+        # Which TLS implementation does the app carry? An app with no TLS library of its own can only use
+        # Android's built-in one (Conscrypt). This is independent evidence for the hello fingerprints.
+        TLS_LIBS = {"conscrypt (bundled copy)": r"libconscrypt_jni", "boringssl/openssl (libssl)": r"libssl|libcrypto",
+                    "cronet (Chromium)": r"libcronet", "fizz/mvfst (Meta)": r"libfizz|libmvfst|libliger|libproxygen",
+                    "libsignal (BoringSSL inside)": r"libsignal_jni", "rustls/ring": r"libring|librustls",
+                    "core-crypto (Wire)": r"libcore_crypto"}
+        res["tls_libs"] = {k: sorted({n.split("/")[-1] for n in so if re.search(p, n.split("/")[-1], re.I)}) for k, p in TLS_LIBS.items()}
+        res["tls_libs"] = {k: v for k, v in res["tls_libs"].items() if v}
+        res["native_lib_names"] = sorted({n.split("/")[-1] for n in so})[:200]
+        res["mlkem_group_name_in_native"] = []   # files that contain the TLS group name string, i.e. a TLS stack that knows the hybrid
         pq = {k: {"dex": 0, "native": 0, "examples": []} for k in PQ_TERMS}
         cl = {k: {"dex": 0, "native": 0} for k in CLASSICAL_TERMS}
         libs: dict = {}
@@ -311,6 +321,8 @@ def scan_apk(url: str, ua: str, keep: Path | None = None, local: Path | None = N
                 c = len(re.findall(pat, low))
                 if c:
                     cl[k][kind] += c
+            if kind == "native" and (b"x25519mlkem768" in low or b"x25519_mlkem768" in low or b"secp256r1mlkem768" in low):
+                res["mlkem_group_name_in_native"].append(n.split("/")[-1])
             for hm in HOST_IN_CODE.finditer(low):
                 h = hm.group(1).decode()
                 if not HOST_NOISE.search(h):
