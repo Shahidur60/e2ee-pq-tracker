@@ -33,6 +33,7 @@ import argparse
 import collections
 import datetime as dt
 import json
+import re
 import math
 import subprocess
 import sys
@@ -201,8 +202,19 @@ def main():
     scanned = [r for r in conns if r["server_accepts_pq"] is not None]
     k = sum(1 for r in scanned if r["server_accepts_pq"])
     k2 = sum(1 for r in conns if r["app_offered_pq"])
-    matched["server_accepts_pq_share"] = {"k": k, "n": len(scanned), "ci95": wilson(k, len(scanned)), "unit": "connection-days with a scan"}
-    matched["app_offers_pq_share"] = {"k": k2, "n": len(conns), "ci95": wilson(k2, len(conns)), "unit": "connection-days"}
+    # Counts only. Connection-days are repeated measurements of a few apps and operators, so they are
+    # not independent samples and we report no confidence intervals on them (see "sensitivity" below).
+    matched["server_accepts_pq_share"] = {"k": k, "n": len(scanned), "unit": "connection-days with a scan"}
+    matched["app_offers_pq_share"] = {"k": k2, "n": len(conns), "unit": "connection-days"}
+    matched["classes"] = {
+        "negotiated": "the app offered a post-quantum group and the server selected it",
+        "app_gap": "the app offered none; our own handshake to the same host on the nearest scan day was accepted with a post-quantum group",
+        "server_gap": "the app offered a post-quantum group; the server selected a classical one",
+        "classical": "the app offered none and the same host did not accept one from us either",
+        "unmatched": "the app offered none and we have no scan of that host",
+        "rule": "every connection-day is in exactly one class; the five counts add up to the total",
+    }
+    assert sum(matched["all_days_connection_days"][c] for c in CLASSES) == len(conns)
 
     # ---- app level, latest day
     measurable = [a for a in apps if per_app_day.get((a, last), {}).get("vendor_tls")]
@@ -217,7 +229,7 @@ def main():
     n = len(measurable)
     for cls in ("all", "some", "none"):
         kk = sum(1 for a in measurable if per_app_day[(a, last)]["class"] == cls)
-        app_level[f"n_{cls}"] = {"k": kk, "n": n, "ci95": wilson(kk, n)}
+        app_level[f"n_{cls}"] = {"k": kk, "n": n}
 
     # ---- 2. transitions
     transitions = []
@@ -288,6 +300,33 @@ def main():
     for h, v in infra.items():
         ops[v.get("operator") or "unknown"].add(h)
 
+    # ---- 5b. sensitivity: does the headline hold when one app, or one operator, is left out?
+    def op_name(ip):
+        if args.no_asn or not ip or ":" in ip:
+            return "unknown"
+        o = (asn_of(ip, cache).get("operator") or "unknown")
+        return re.split(r"[ ,]", o)[0] or "unknown"
+    for r in conns:
+        r["operator"] = op_name(r.get("ip"))
+
+    def headline(rows):
+        t = tally(rows)
+        gap = t["app_gap"] + t["server_gap"] + t["classical"]  # matched, not post-quantum
+        return {**t, "app_offered": sum(1 for r in rows if r["app_offered_pq"]),
+                "non_pq_matched": gap, "app_gap_share_of_non_pq": round(t["app_gap"] / gap, 3) if gap else None}
+    op_list = sorted({r["operator"] for r in conns})
+    sensitivity = {
+        "note": "Descriptive only. Independent units are apps and operators, not connection-days.",
+        "all": headline(conns),
+        "by_operator": {o: headline([r for r in conns if r["operator"] == o]) for o in op_list},
+        "leave_one_app_out": {a: headline([r for r in conns if r["app"] != a]) for a in apps if any(r["app"] == a for r in conns)},
+        "leave_one_operator_out": {o: headline([r for r in conns if r["operator"] != o]) for o in op_list},
+        # one vote per app: is the app's most common non-post-quantum class "app_gap"?
+        "apps_where_app_gap_dominates": sorted(a for a in apps if (lambda t: t["app_gap"] > 0 and t["app_gap"] >= t["classical"] + t["server_gap"])(tally([r for r in conns if r["app"] == a]))),
+        "apps_with_any_server_gap": sorted({r["app"] for r in conns if r["class"] == "server_gap"}),
+        "apps_with_any_non_pq": sorted({r["app"] for r in conns if r["class"] in ("app_gap", "server_gap", "classical")}),
+    }
+
     # ---- 6. web clients: on which days did the downloaded scripts contain post-quantum names?
     web = collections.defaultdict(list)
     for day in scan_days:
@@ -305,7 +344,7 @@ def main():
         "missing_lab_days": [str(dt.date.fromisoformat(days[0]) + dt.timedelta(days=i))
                              for i in range((dt.date.fromisoformat(days[-1]) - dt.date.fromisoformat(days[0])).days + 1)
                              if str(dt.date.fromisoformat(days[0]) + dt.timedelta(days=i)) not in labs],
-        "matched": matched, "app_level": app_level, "transitions": transitions,
+        "matched": matched, "sensitivity": sensitivity, "app_level": app_level, "transitions": transitions,
         "stability": {"overall_class_agreement": stability_overall, "by_app": stability},
         "web_clients": web_summary,
         "code_vs_behaviour": {"summary": code_summary, "by_app": code},

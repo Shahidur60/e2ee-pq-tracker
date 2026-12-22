@@ -128,8 +128,8 @@
       if (!ids.length) return null;
       const c = (v) => ids.filter((id) => la[id].server === v).length;
       return { tone: "warn", stat: `${c("can")} of ${ids.length}`, unit: "apps where a recording of adding a device could be opened later by the service",
-        title: "Adding a device: the QR code protects more than the cryptography does.",
-        text: `Adding a phone or laptop often sends secret keys or old chats to it. In ${c("can")} apps the service could open a recording of that later with a quantum computer. In ${c("cannot")} apps it stays closed, because a secret travels only in the QR code. ${cnt("L7", "pq")} of ${apps.length} apps check the new device in a quantum-safe way.`,
+        title: "Adding a device: what is kept off the network matters more than the encryption used.",
+        text: `Adding a phone or laptop often sends secret keys or old chats to it. In ${c("can")} apps the service could open a recording of that later with a quantum computer. In ${c("cannot")} apps it stays closed, because a needed value travels only in the QR code, never over the network. ${cnt("L7", "pq")} of ${apps.length} apps check the new device in a quantum-safe way.`,
         detail: `${c("nothing")} apps send nothing secret, and ${c("unknown")} do not document enough to tell. Signal's linking uses classical X25519, yet a recording cannot be opened by the network or the server, because the new device's public key is only in the QR code. ` +
           `Authentication of the new device is post-quantum in ${cnt("L7", "pq")} of ${apps.length} apps (a strong secret key in the QR code counts) and classical in ${cnt("L7", "classical")}; that matters only against an attacker who has a quantum computer at the time.`,
         href: "#link-chart", link: "See each app" };
@@ -141,9 +141,9 @@
       const day = (d) => new Date(d + "T00:00:00Z").toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "UTC" });
       const wa = mig.find((t) => t.app === "whatsapp");
       return { tone: "warn", stat: String(mig.length), unit: `app${mig.length === 1 ? "" : "s"} changed while we were watching`,
-        title: wa ? "We saw WhatsApp switch on, before it was announced." : "We saw apps switch on.",
-        text: (wa ? `On ${day(wa.to_day)} the WhatsApp Android app started using quantum-safe connections to its servers. Meta announced its WhatsApp rollout on Dec 21. ` : "") +
-          `The change arrived with a new app version, not a server change: the servers were already ready.`,
+        title: wa ? "We first saw WhatsApp use it three days before the announcement." : "We saw apps change while we watched.",
+        text: (wa ? `On ${day(wa.to_day)}, in our test lab, the WhatsApp Android app first used quantum-safe connections to its servers. Meta announced this on Dec 21. This is what we saw in one lab, not a claim about every user. ` : "") +
+          `The servers already accepted it. The change came together with a new app version, so we cannot tell whether the new version or a remote switch turned it on.`,
         detail: mig.map((t) => `${esc(nm(t.app))}: ${esc(t.from)} connections post-quantum (v${esc(t.from_version)}, ${esc(t.from_day)}) → ${esc(t.to)} (v${esc(t.to_version)}, ${esc(t.to_day)})`).join("; ") +
           `. The lab measures connections made before sign-in only. Meta's announcement also covers end-to-end encryption for one-to-one chats, which we have not yet verified.`,
         href: "#time-chart", link: "See the timeline" };
@@ -281,9 +281,9 @@
     body += `</div>${PICK0}`;
     const no = analysis.app_level && analysis.app_level.not_measurable ? Object.keys(analysis.app_level.not_measurable).map((id) => short(apps.find((a) => a.id === id) || { name: id })) : [];
     const lg = ["negotiated", "app_gap", "server_gap", "classical"].map((k) => `<span><i style="background:var(--st-${{ pq: "good", classical: "crit", partial: "warn", none: "off" }[MAP[k]]})"></i>${MN[k]}</span>`).join("");
-    frame($("tls-chart"), "When a connection is not quantum-safe, it is the app that did not ask.",
+    frame($("tls-chart"), "When a connection was not quantum-safe, the app had not asked for it.",
       `Each bar is one app's connections to its own servers on ${esc(M.latest_day)}. For every connection we also connect to the same server ourselves and ask for post-quantum. ` +
-      `Over ${nd} days and ${all.total} connections: ${all.negotiated} were post-quantum, ${all.app_gap} went to a server that accepts it but the app did not ask, and ${all.server_gap} times a server refused an app that asked.` +
+      `Over ${nd} days and ${all.total} connections: ${all.negotiated} were post-quantum, ${all.app_gap} went to a server that accepts it but the app did not ask, and ${all.server_gap} times a server refused an app that asked. We see that the app did not ask, not why (old library, a rollout setting, or a choice). ` + (analysis.sensitivity ? (() => { const v = Object.values(analysis.sensitivity.leave_one_app_out).concat(Object.values(analysis.sensitivity.leave_one_operator_out)).map((h) => h.app_gap_share_of_non_pq).filter((x) => x != null); return `These are repeated measurements of ${Object.keys(analysis.sensitivity.leave_one_app_out).length} apps, not independent samples. Leaving out any one app or server operator, the share stays between ${Math.round(Math.min(...v) * 100)}% and ${Math.round(Math.max(...v) * 100)}%.`; })() : "") +
       (no.length ? ` Not shown: ${esc(no.join(", "))} (no readable connection before sign-in).` : ""),
       lg, body,
       `<table class="plain"><thead><tr><th>App (${esc(M.latest_day)})</th><th>${MN.negotiated}</th><th>${MN.app_gap}</th><th>${MN.server_gap}</th><th>${MN.classical}</th><th>${MN.unmatched}</th></tr></thead><tbody>${trs}` +

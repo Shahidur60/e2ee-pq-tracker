@@ -164,7 +164,7 @@
         <li><strong>Android app lab.</strong> Each official app is downloaded (vendor site, F-Droid, GitHub release or Google Play), its signing key is checked, and it is run on an emulator while its traffic is recorded.</li>
         <li><strong>Daily scans.</strong> A TLS handshake per server with OpenSSL 3.5 or later, a scan of each security document, a code scan of public repositories, and a scan of web-client bundles.</li>
         <li><strong>Matched measurement.</strong> Every connection an app makes in the lab is paired with our own handshake to the same server, so we can say which side, app or server, kept a connection classical. Results from all days are compared to find when an app changed.</li>
-        <li><strong>Review.</strong> Cells measured by the lab or the scan update on their own. All other cells were assessed with AI-assisted research; every quote is checked by a program against its source, and the authors review changes. A blind second assessment (AI-assisted, 2026-12-22) agreed with the tracker on 92 of 105 cells (Cohen's kappa 0.75); the 13 disagreements were adjudicated and 7 cells were changed. A second assessment by human experts has not been done yet.</li>
+        <li><strong>Review.</strong> Cells measured by the lab or the scan update on their own. All other cells were assessed with AI-assisted research; every quote is checked by a program against its source, and the authors review changes. An automated consistency check (a blind AI re-assessment, 2026-12-22) matched the tracker on 92 of 105 cells; 7 cells were changed after review. This is not a human reliability study: the quote check proves a quote exists, not that we read it correctly, and a second assessment by human experts has not been done yet.</li>
         <li><strong>What counts as post-quantum.</strong> A layer is post-quantum when breaking elliptic-curve or RSA cryptography does not break it. That includes hybrid schemes and designs that rely only on strong symmetric keys or hashes, not only ML-KEM.</li>
       </ol>
     </details>
@@ -194,7 +194,7 @@
 </footer>
 
 <script src="assets/config.js?v=5"></script>
-<script src="assets/app.js?v=18"></script>
+<script src="assets/app.js?v=19"></script>
 <script src="assets/lab.js?v=4"></script>
 <script src="assets/live.js?v=4"></script>
 </body>

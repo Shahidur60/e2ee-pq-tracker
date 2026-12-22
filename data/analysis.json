@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-22T17:46:51+00:00",
+ "generated": "2026-12-22T20:02:42+00:00",
  "lab_days": [
   "2026-12-07",
   "2026-12-08",
@@ -168,21 +168,234 @@
   "server_accepts_pq_share": {
    "k": 254,
    "n": 267,
-   "ci95": [
-    0.918,
-    0.971
-   ],
    "unit": "connection-days with a scan"
   },
   "app_offers_pq_share": {
    "k": 56,
    "n": 270,
-   "ci95": [
-    0.163,
-    0.26
-   ],
    "unit": "connection-days"
+  },
+  "classes": {
+   "negotiated": "the app offered a post-quantum group and the server selected it",
+   "app_gap": "the app offered none; our own handshake to the same host on the nearest scan day was accepted with a post-quantum group",
+   "server_gap": "the app offered a post-quantum group; the server selected a classical one",
+   "classical": "the app offered none and the same host did not accept one from us either",
+   "unmatched": "the app offered none and we have no scan of that host",
+   "rule": "every connection-day is in exactly one class; the five counts add up to the total"
   }
+ },
+ "sensitivity": {
+  "note": "Descriptive only. Independent units are apps and operators, not connection-days.",
+  "all": {
+   "negotiated": 56,
+   "app_gap": 198,
+   "server_gap": 0,
+   "classical": 13,
+   "unmatched": 3,
+   "total": 270,
+   "app_offered": 56,
+   "non_pq_matched": 211,
+   "app_gap_share_of_non_pq": 0.938
+  },
+  "by_operator": {
+   "AMAZON-02": {
+    "negotiated": 27,
+    "app_gap": 71,
+    "server_gap": 0,
+    "classical": 10,
+    "unmatched": 0,
+    "total": 108,
+    "app_offered": 27,
+    "non_pq_matched": 81,
+    "app_gap_share_of_non_pq": 0.877
+   },
+   "AMAZON-AES": {
+    "negotiated": 0,
+    "app_gap": 0,
+    "server_gap": 0,
+    "classical": 3,
+    "unmatched": 0,
+    "total": 3,
+    "app_offered": 0,
+    "non_pq_matched": 3,
+    "app_gap_share_of_non_pq": 0.0
+   },
+   "CLOUDFLARENET": {
+    "negotiated": 13,
+    "app_gap": 10,
+    "server_gap": 0,
+    "classical": 0,
+    "unmatched": 0,
+    "total": 23,
+    "app_offered": 13,
+    "non_pq_matched": 10,
+    "app_gap_share_of_non_pq": 1.0
+   },
+   "FACEBOOK": {
+    "negotiated": 16,
+    "app_gap": 116,
+    "server_gap": 0,
+    "classical": 0,
+    "unmatched": 3,
+    "total": 135,
+    "app_offered": 16,
+    "non_pq_matched": 116,
+    "app_gap_share_of_non_pq": 1.0
+   },
+   "unknown": {
+    "negotiated": 0,
+    "app_gap": 1,
+    "server_gap": 0,
+    "classical": 0,
+    "unmatched": 0,
+    "total": 1,
+    "app_offered": 0,
+    "non_pq_matched": 1,
+    "app_gap_share_of_non_pq": 1.0
+   }
+  },
+  "leave_one_app_out": {
+   "discord": {
+    "negotiated": 56,
+    "app_gap": 188,
+    "server_gap": 0,
+    "classical": 13,
+    "unmatched": 3,
+    "total": 260,
+    "app_offered": 56,
+    "non_pq_matched": 201,
+    "app_gap_share_of_non_pq": 0.935
+   },
+   "messenger": {
+    "negotiated": 56,
+    "app_gap": 115,
+    "server_gap": 0,
+    "classical": 13,
+    "unmatched": 0,
+    "total": 184,
+    "app_offered": 56,
+    "non_pq_matched": 128,
+    "app_gap_share_of_non_pq": 0.898
+   },
+   "signal": {
+    "negotiated": 25,
+    "app_gap": 190,
+    "server_gap": 0,
+    "classical": 13,
+    "unmatched": 3,
+    "total": 231,
+    "app_offered": 25,
+    "non_pq_matched": 203,
+    "app_gap_share_of_non_pq": 0.936
+   },
+   "viber": {
+    "negotiated": 47,
+    "app_gap": 146,
+    "server_gap": 0,
+    "classical": 0,
+    "unmatched": 3,
+    "total": 196,
+    "app_offered": 47,
+    "non_pq_matched": 146,
+    "app_gap_share_of_non_pq": 1.0
+   },
+   "whatsapp": {
+    "negotiated": 40,
+    "app_gap": 165,
+    "server_gap": 0,
+    "classical": 13,
+    "unmatched": 3,
+    "total": 221,
+    "app_offered": 40,
+    "non_pq_matched": 178,
+    "app_gap_share_of_non_pq": 0.927
+   },
+   "wire": {
+    "negotiated": 56,
+    "app_gap": 186,
+    "server_gap": 0,
+    "classical": 13,
+    "unmatched": 3,
+    "total": 258,
+    "app_offered": 56,
+    "non_pq_matched": 199,
+    "app_gap_share_of_non_pq": 0.935
+   }
+  },
+  "leave_one_operator_out": {
+   "AMAZON-02": {
+    "negotiated": 29,
+    "app_gap": 127,
+    "server_gap": 0,
+    "classical": 3,
+    "unmatched": 3,
+    "total": 162,
+    "app_offered": 29,
+    "non_pq_matched": 130,
+    "app_gap_share_of_non_pq": 0.977
+   },
+   "AMAZON-AES": {
+    "negotiated": 56,
+    "app_gap": 198,
+    "server_gap": 0,
+    "classical": 10,
+    "unmatched": 3,
+    "total": 267,
+    "app_offered": 56,
+    "non_pq_matched": 208,
+    "app_gap_share_of_non_pq": 0.952
+   },
+   "CLOUDFLARENET": {
+    "negotiated": 43,
+    "app_gap": 188,
+    "server_gap": 0,
+    "classical": 13,
+    "unmatched": 3,
+    "total": 247,
+    "app_offered": 43,
+    "non_pq_matched": 201,
+    "app_gap_share_of_non_pq": 0.935
+   },
+   "FACEBOOK": {
+    "negotiated": 40,
+    "app_gap": 82,
+    "server_gap": 0,
+    "classical": 13,
+    "unmatched": 0,
+    "total": 135,
+    "app_offered": 40,
+    "non_pq_matched": 95,
+    "app_gap_share_of_non_pq": 0.863
+   },
+   "unknown": {
+    "negotiated": 56,
+    "app_gap": 197,
+    "server_gap": 0,
+    "classical": 13,
+    "unmatched": 3,
+    "total": 269,
+    "app_offered": 56,
+    "non_pq_matched": 210,
+    "app_gap_share_of_non_pq": 0.938
+   }
+  },
+  "apps_where_app_gap_dominates": [
+   "discord",
+   "messenger",
+   "signal",
+   "viber",
+   "whatsapp",
+   "wire"
+  ],
+  "apps_with_any_server_gap": [],
+  "apps_with_any_non_pq": [
+   "discord",
+   "messenger",
+   "signal",
+   "viber",
+   "whatsapp",
+   "wire"
+  ]
  },
  "app_level": {
   "latest_day": "2026-12-22",
@@ -226,27 +439,15 @@
   },
   "n_all": {
    "k": 1,
-   "n": 6,
-   "ci95": [
-    0.03,
-    0.564
-   ]
+   "n": 6
   },
   "n_some": {
    "k": 2,
-   "n": 6,
-   "ci95": [
-    0.097,
-    0.7
-   ]
+   "n": 6
   },
   "n_none": {
    "k": 3,
-   "n": 6,
-   "ci95": [
-    0.188,
-    0.812
-   ]
+   "n": 6
   }
  },
  "transitions": [
@@ -1984,7 +2185,8 @@
    "negotiated_pq": false,
    "server_accepts_pq": true,
    "server_scan_day": "2026-12-22",
-   "class": "app_gap"
+   "class": "app_gap",
+   "operator": "FACEBOOK"
   },
   {
    "day": "2026-12-22",
@@ -2002,7 +2204,8 @@
    "negotiated_pq": false,
    "server_accepts_pq": true,
    "server_scan_day": "2026-12-22",
-   "class": "app_gap"
+   "class": "app_gap",
+   "operator": "FACEBOOK"
   },
   {
    "day": "2026-12-22",
@@ -2020,7 +2223,8 @@
    "negotiated_pq": false,
    "server_accepts_pq": true,
    "server_scan_day": "2026-12-16",
-   "class": "app_gap"
+   "class": "app_gap",
+   "operator": "FACEBOOK"
   },
   {
    "day": "2026-12-22",
@@ -2038,7 +2242,8 @@
    "negotiated_pq": false,
    "server_accepts_pq": true,
    "server_scan_day": "2026-12-21",
-   "class": "app_gap"
+   "class": "app_gap",
+   "operator": "FACEBOOK"
   },
   {
    "day": "2026-12-22",
@@ -2056,7 +2261,8 @@
    "negotiated_pq": false,
    "server_accepts_pq": null,
    "server_scan_day": null,
-   "class": "unmatched"
+   "class": "unmatched",
+   "operator": "FACEBOOK"
   },
   {
    "day": "2026-12-22",
@@ -2074,7 +2280,8 @@
    "negotiated_pq": false,
    "server_accepts_pq": true,
    "server_scan_day": "2026-12-22",
-   "class": "app_gap"
+   "class": "app_gap",
+   "operator": "FACEBOOK"
   },
   {
    "day": "2026-12-22",
@@ -2093,7 +2300,8 @@
    "negotiated_pq": false,
    "server_accepts_pq": true,
    "server_scan_day": "2026-12-22",
-   "class": "app_gap"
+   "class": "app_gap",
+   "operator": "CLOUDFLARENET"
   },
   {
    "day": "2026-12-22",
@@ -2112,7 +2320,8 @@
    "negotiated_pq": false,
    "server_accepts_pq": true,
    "server_scan_day": "2026-12-22",
-   "class": "app_gap"
+   "class": "app_gap",
+   "operator": "AMAZON-02"
   },
   {
    "day": "2026-12-22",
@@ -2131,7 +2340,8 @@
    "negotiated_pq": false,
    "server_accepts_pq": false,
    "server_scan_day": "2026-12-22",
-   "class": "classical"
+   "class": "classical",
+   "operator": "AMAZON-02"
   },
   {
    "day": "2026-12-22",
@@ -2150,7 +2360,8 @@
    "negotiated_pq": false,
    "server_accepts_pq": true,
    "server_scan_day": "2026-12-22",
-   "class": "app_gap"
+   "class": "app_gap",
+   "operator": "AMAZON-02"
   },
   {
    "day": "2026-12-22",
@@ -2170,7 +2381,8 @@
    "negotiated_pq": true,
    "server_accepts_pq": true,
    "server_scan_day": "2026-12-22",
-   "class": "negotiated"
+   "class": "negotiated",
+   "operator": "AMAZON-02"
   },
   {
    "day": "2026-12-22",
@@ -2189,7 +2401,8 @@
    "negotiated_pq": false,
    "server_accepts_pq": true,
    "server_scan_day": "2026-12-22",
-   "class": "app_gap"
+   "class": "app_gap",
+   "operator": "AMAZON-02"
   },
   {
    "day": "2026-12-22",
@@ -2208,7 +2421,8 @@
    "negotiated_pq": false,
    "server_accepts_pq": true,
    "server_scan_day": "2026-12-22",
-   "class": "app_gap"
+   "class": "app_gap",
+   "operator": "AMAZON-02"
   },
   {
    "day": "2026-12-22",
@@ -2228,7 +2442,8 @@
    "negotiated_pq": true,
    "server_accepts_pq": true,
    "server_scan_day": "2026-12-22",
-   "class": "negotiated"
+   "class": "negotiated",
+   "operator": "AMAZON-02"
   },
   {
    "day": "2026-12-22",
@@ -2248,7 +2463,8 @@
    "negotiated_pq": true,
    "server_accepts_pq": true,
    "server_scan_day": "2026-12-22",
-   "class": "negotiated"
+   "class": "negotiated",
+   "operator": "AMAZON-02"
   },
   {
    "day": "2026-12-22",
@@ -2268,7 +2484,8 @@
    "negotiated_pq": true,
    "server_accepts_pq": true,
    "server_scan_day": "2026-12-22",
-   "class": "negotiated"
+   "class": "negotiated",
+   "operator": "CLOUDFLARENET"
   },
   {
    "day": "2026-12-22",
@@ -2287,7 +2504,8 @@
    "negotiated_pq": true,
    "server_accepts_pq": true,
    "server_scan_day": "2026-12-22",
-   "class": "negotiated"
+   "class": "negotiated",
+   "operator": "FACEBOOK"
   },
   {
    "day": "2026-12-22",
@@ -2306,7 +2524,8 @@
    "negotiated_pq": true,
    "server_accepts_pq": true,
    "server_scan_day": "2026-12-22",
-   "class": "negotiated"
+   "class": "negotiated",
+   "operator": "FACEBOOK"
   },
   {
    "day": "2026-12-22",
@@ -2325,7 +2544,8 @@
    "negotiated_pq": true,
    "server_accepts_pq": true,
    "server_scan_day": "2026-12-22",
-   "class": "negotiated"
+   "class": "negotiated",
+   "operator": "FACEBOOK"
   },
   {
    "day": "2026-12-22",
@@ -2343,7 +2563,8 @@
    "negotiated_pq": false,
    "server_accepts_pq": true,
    "server_scan_day": "2026-12-22",
-   "class": "app_gap"
+   "class": "app_gap",
+   "operator": "FACEBOOK"
   },
   {
    "day": "2026-12-22",
@@ -2362,7 +2583,8 @@
    "negotiated_pq": false,
    "server_accepts_pq": true,
    "server_scan_day": "2026-12-22",
-   "class": "app_gap"
+   "class": "app_gap",
+   "operator": "AMAZON-02"
   }
  ],
  "asn_cache": {
@@ -2429,6 +2651,402 @@
   "54.195.237.247": {
    "asn": 16509,
    "operator": "AMAZON-02 - Amazon.com, Inc., US"
+  },
+  "57.144.78.1": {
+   "asn": 32934,
+   "operator": "FACEBOOK - Meta Platforms, Inc., US"
+  },
+  "57.144.78.128": {
+   "asn": 32934,
+   "operator": "FACEBOOK - Meta Platforms, Inc., US"
+  },
+  "57.144.74.128": {
+   "asn": 32934,
+   "operator": "FACEBOOK - Meta Platforms, Inc., US"
+  },
+  "57.144.78.3": {
+   "asn": 32934,
+   "operator": "FACEBOOK - Meta Platforms, Inc., US"
+  },
+  "162.159.135.232": {
+   "asn": 13335,
+   "operator": "CLOUDFLARENET - Cloudflare, Inc., US"
+  },
+  "13.226.38.77": {
+   "asn": 16509,
+   "operator": "AMAZON-02 - Amazon.com, Inc., US"
+  },
+  "54.236.72.82": {
+   "asn": 14618,
+   "operator": "AMAZON-AES - Amazon.com, Inc., US"
+  },
+  "18.155.202.33": {
+   "asn": 16509,
+   "operator": "AMAZON-02 - Amazon.com, Inc., US"
+  },
+  "13.249.74.121": {
+   "asn": 16509,
+   "operator": "AMAZON-02 - Amazon.com, Inc., US"
+  },
+  "13.249.74.94": {
+   "asn": 16509,
+   "operator": "AMAZON-02 - Amazon.com, Inc., US"
+  },
+  "108.139.10.23": {
+   "asn": 16509,
+   "operator": "AMAZON-02 - Amazon.com, Inc., US"
+  },
+  "57.144.79.32": {
+   "asn": 32934,
+   "operator": "FACEBOOK - Meta Platforms, Inc., US"
+  },
+  "57.144.253.32": {
+   "asn": 32934,
+   "operator": "FACEBOOK - Meta Platforms, Inc., US"
+  },
+  "57.145.2.1": {
+   "asn": 32934,
+   "operator": "FACEBOOK - Meta Platforms, Inc., US"
+  },
+  "57.144.26.128": {
+   "asn": 32934,
+   "operator": "FACEBOOK - Meta Platforms, Inc., US"
+  },
+  "18.161.6.111": {
+   "asn": 16509,
+   "operator": "AMAZON-02 - Amazon.com, Inc., US"
+  },
+  "3.215.38.236": {
+   "asn": 16509,
+   "operator": "AMAZON-02 - Amazon.com, Inc., US"
+  },
+  "143.204.1.24": {
+   "asn": 16509,
+   "operator": "AMAZON-02 - Amazon.com, Inc., US"
+  },
+  "3.169.173.78": {
+   "asn": 16509,
+   "operator": "AMAZON-02 - Amazon.com, Inc., US"
+  },
+  "143.204.1.101": {
+   "asn": 16509,
+   "operator": "AMAZON-02 - Amazon.com, Inc., US"
+  },
+  "143.204.1.98": {
+   "asn": 16509,
+   "operator": "AMAZON-02 - Amazon.com, Inc., US"
+  },
+  "76.223.66.180": {
+   "asn": 16509,
+   "operator": "AMAZON-02 - Amazon.com, Inc., US"
+  },
+  "104.18.26.44": {
+   "asn": 13335,
+   "operator": "CLOUDFLARENET - Cloudflare, Inc., US"
+  },
+  "57.144.75.32": {
+   "asn": 32934,
+   "operator": "FACEBOOK - Meta Platforms, Inc., US"
+  },
+  "57.145.3.32": {
+   "asn": 32934,
+   "operator": "FACEBOOK - Meta Platforms, Inc., US"
+  },
+  "108.133.2.238": {
+   "asn": 16509,
+   "operator": "AMAZON-02 - Amazon.com, Inc., US"
+  },
+  "57.144.20.1": {
+   "asn": 32934,
+   "operator": "FACEBOOK - Meta Platforms, Inc., US"
+  },
+  "157.240.254.7": {
+   "asn": 32934,
+   "operator": "FACEBOOK - Meta Platforms, Inc., US"
+  },
+  "57.145.20.128": {
+   "asn": 32934,
+   "operator": "FACEBOOK - Meta Platforms, Inc., US"
+  },
+  "157.240.254.33": {
+   "asn": 32934,
+   "operator": "FACEBOOK - Meta Platforms, Inc., US"
+  },
+  "18.160.249.112": {
+   "asn": 16509,
+   "operator": "AMAZON-02 - Amazon.com, Inc., US"
+  },
+  "99.86.77.6": {
+   "asn": 16509,
+   "operator": "AMAZON-02 - Amazon.com, Inc., US"
+  },
+  "3.162.163.119": {
+   "asn": 16509,
+   "operator": "AMAZON-02 - Amazon.com, Inc., US"
+  },
+  "3.167.152.89": {
+   "asn": 16509,
+   "operator": "AMAZON-02 - Amazon.com, Inc., US"
+  },
+  "3.171.22.125": {
+   "asn": 16509,
+   "operator": "AMAZON-02 - Amazon.com, Inc., US"
+  },
+  "157.240.254.60": {
+   "asn": 32934,
+   "operator": "FACEBOOK - Meta Platforms, Inc., US"
+  },
+  "157.240.241.1": {
+   "asn": 32934,
+   "operator": "FACEBOOK - Meta Platforms, Inc., US"
+  },
+  "57.144.74.3": {
+   "asn": 32934,
+   "operator": "FACEBOOK - Meta Platforms, Inc., US"
+  },
+  "13.227.65.11": {
+   "asn": 16509,
+   "operator": "AMAZON-02 - Amazon.com, Inc., US"
+  },
+  "52.201.52.49": {
+   "asn": 16509,
+   "operator": "AMAZON-02 - Amazon.com, Inc., US"
+  },
+  "3.171.38.93": {
+   "asn": 16509,
+   "operator": "AMAZON-02 - Amazon.com, Inc., US"
+  },
+  "13.249.30.48": {
+   "asn": 16509,
+   "operator": "AMAZON-02 - Amazon.com, Inc., US"
+  },
+  "3.162.103.17": {
+   "asn": 16509,
+   "operator": "AMAZON-02 - Amazon.com, Inc., US"
+  },
+  "18.160.18.45": {
+   "asn": 16509,
+   "operator": "AMAZON-02 - Amazon.com, Inc., US"
+  },
+  "108.133.163.73": {
+   "asn": 16509,
+   "operator": "AMAZON-02 - Amazon.com, Inc., US"
+  },
+  "57.144.216.1": {
+   "asn": 32934,
+   "operator": "FACEBOOK - Meta Platforms, Inc., US"
+  },
+  "57.144.216.128": {
+   "asn": 32934,
+   "operator": "FACEBOOK - Meta Platforms, Inc., US"
+  },
+  "57.144.216.3": {
+   "asn": 32934,
+   "operator": "FACEBOOK - Meta Platforms, Inc., US"
+  },
+  "18.161.6.9": {
+   "asn": 16509,
+   "operator": "AMAZON-02 - Amazon.com, Inc., US"
+  },
+  "143.204.1.116": {
+   "asn": 16509,
+   "operator": "AMAZON-02 - Amazon.com, Inc., US"
+  },
+  "18.161.6.128": {
+   "asn": 16509,
+   "operator": "AMAZON-02 - Amazon.com, Inc., US"
+  },
+  "143.204.1.7": {
+   "asn": 16509,
+   "operator": "AMAZON-02 - Amazon.com, Inc., US"
+  },
+  "57.144.217.32": {
+   "asn": 32934,
+   "operator": "FACEBOOK - Meta Platforms, Inc., US"
+  },
+  "13.227.65.104": {
+   "asn": 16509,
+   "operator": "AMAZON-02 - Amazon.com, Inc., US"
+  },
+  "3.171.38.45": {
+   "asn": 16509,
+   "operator": "AMAZON-02 - Amazon.com, Inc., US"
+  },
+  "3.171.61.51": {
+   "asn": 16509,
+   "operator": "AMAZON-02 - Amazon.com, Inc., US"
+  },
+  "3.162.103.66": {
+   "asn": 16509,
+   "operator": "AMAZON-02 - Amazon.com, Inc., US"
+  },
+  "57.145.20.1": {
+   "asn": 32934,
+   "operator": "FACEBOOK - Meta Platforms, Inc., US"
+  },
+  "57.144.220.128": {
+   "asn": 32934,
+   "operator": "FACEBOOK - Meta Platforms, Inc., US"
+  },
+  "57.144.218.3": {
+   "asn": 32934,
+   "operator": "FACEBOOK - Meta Platforms, Inc., US"
+  },
+  "52.85.132.66": {
+   "asn": 16509,
+   "operator": "AMAZON-02 - Amazon.com, Inc., US"
+  },
+  "18.155.173.94": {
+   "asn": null,
+   "operator": null
+  },
+  "18.238.96.124": {
+   "asn": 16509,
+   "operator": "AMAZON-02 - Amazon.com, Inc., US"
+  },
+  "18.238.96.38": {
+   "asn": 16509,
+   "operator": "AMAZON-02 - Amazon.com, Inc., US"
+  },
+  "52.85.132.113": {
+   "asn": 16509,
+   "operator": "AMAZON-02 - Amazon.com, Inc., US"
+  },
+  "57.144.201.32": {
+   "asn": 32934,
+   "operator": "FACEBOOK - Meta Platforms, Inc., US"
+  },
+  "57.144.252.1": {
+   "asn": 32934,
+   "operator": "FACEBOOK - Meta Platforms, Inc., US"
+  },
+  "57.144.196.128": {
+   "asn": 32934,
+   "operator": "FACEBOOK - Meta Platforms, Inc., US"
+  },
+  "57.145.36.128": {
+   "asn": 32934,
+   "operator": "FACEBOOK - Meta Platforms, Inc., US"
+  },
+  "157.240.25.13": {
+   "asn": 32934,
+   "operator": "FACEBOOK - Meta Platforms, Inc., US"
+  },
+  "57.144.196.3": {
+   "asn": 32934,
+   "operator": "FACEBOOK - Meta Platforms, Inc., US"
+  },
+  "162.159.138.232": {
+   "asn": 13335,
+   "operator": "CLOUDFLARENET - Cloudflare, Inc., US"
+  },
+  "3.171.61.107": {
+   "asn": 16509,
+   "operator": "AMAZON-02 - Amazon.com, Inc., US"
+  },
+  "18.160.18.106": {
+   "asn": 16509,
+   "operator": "AMAZON-02 - Amazon.com, Inc., US"
+  },
+  "57.144.197.32": {
+   "asn": 32934,
+   "operator": "FACEBOOK - Meta Platforms, Inc., US"
+  },
+  "57.145.36.1": {
+   "asn": 32934,
+   "operator": "FACEBOOK - Meta Platforms, Inc., US"
+  },
+  "57.144.230.128": {
+   "asn": 32934,
+   "operator": "FACEBOOK - Meta Platforms, Inc., US"
+  },
+  "57.144.180.128": {
+   "asn": 32934,
+   "operator": "FACEBOOK - Meta Platforms, Inc., US"
+  },
+  "162.159.137.232": {
+   "asn": 13335,
+   "operator": "CLOUDFLARENET - Cloudflare, Inc., US"
+  },
+  "13.227.65.27": {
+   "asn": 16509,
+   "operator": "AMAZON-02 - Amazon.com, Inc., US"
+  },
+  "54.175.42.185": {
+   "asn": 14618,
+   "operator": "AMAZON-AES - Amazon.com, Inc., US"
+  },
+  "18.160.18.42": {
+   "asn": 16509,
+   "operator": "AMAZON-02 - Amazon.com, Inc., US"
+  },
+  "157.240.14.52": {
+   "asn": 32934,
+   "operator": "FACEBOOK - Meta Platforms, Inc., US"
+  },
+  "157.240.14.35": {
+   "asn": 32934,
+   "operator": "FACEBOOK - Meta Platforms, Inc., US"
+  },
+  "157.240.14.19": {
+   "asn": 32934,
+   "operator": "FACEBOOK - Meta Platforms, Inc., US"
+  },
+  "57.144.252.128": {
+   "asn": 32934,
+   "operator": "FACEBOOK - Meta Platforms, Inc., US"
+  },
+  "57.144.204.128": {
+   "asn": 32934,
+   "operator": "FACEBOOK - Meta Platforms, Inc., US"
+  },
+  "157.240.14.40": {
+   "asn": 32934,
+   "operator": "FACEBOOK - Meta Platforms, Inc., US"
+  },
+  "162.159.128.233": {
+   "asn": 13335,
+   "operator": "CLOUDFLARENET - Cloudflare, Inc., US"
+  },
+  "54.80.100.255": {
+   "asn": 16509,
+   "operator": "AMAZON-02 - Amazon.com, Inc., US"
+  },
+  "3.171.38.107": {
+   "asn": 16509,
+   "operator": "AMAZON-02 - Amazon.com, Inc., US"
+  },
+  "3.171.61.76": {
+   "asn": 16509,
+   "operator": "AMAZON-02 - Amazon.com, Inc., US"
+  },
+  "18.160.18.114": {
+   "asn": 16509,
+   "operator": "AMAZON-02 - Amazon.com, Inc., US"
+  },
+  "52.84.158.28": {
+   "asn": 16509,
+   "operator": "AMAZON-02 - Amazon.com, Inc., US"
+  },
+  "3.163.175.96": {
+   "asn": 16509,
+   "operator": "AMAZON-02 - Amazon.com, Inc., US"
+  },
+  "18.238.217.59": {
+   "asn": 16509,
+   "operator": "AMAZON-02 - Amazon.com, Inc., US"
+  },
+  "108.139.10.15": {
+   "asn": 16509,
+   "operator": "AMAZON-02 - Amazon.com, Inc., US"
+  },
+  "3.162.103.70": {
+   "asn": 16509,
+   "operator": "AMAZON-02 - Amazon.com, Inc., US"
+  },
+  "57.144.181.32": {
+   "asn": 32934,
+   "operator": "FACEBOOK - Meta Platforms, Inc., US"
   }
  }
 }
