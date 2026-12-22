@@ -184,7 +184,7 @@ def cmd_fetch(apps: list[str]):
                 rec["source"]["device_profile"] = PLAY_PROFILE.get(app)
                 res = scan_apk(f"play:{s['pkg']}", UA, local=base)
                 rec["apk"] = {k: res.get(k) for k in ("ok", "error", "download", "manifest", "signing", "files", "libraries",
-                                                      "pq_terms", "classical_terms", "hosts_in_code")}
+                                                      "pq_terms", "classical_terms", "hosts_in_code", "tls_libs", "mlkem_group_name_in_native", "native_lib_names")}
                 rec["signer_check"] = check_signer(app, s, res)
                 if not rec["signer_check"]["ok"]:
                     rec["apk"]["ok"] = False
@@ -204,7 +204,7 @@ def cmd_fetch(apps: list[str]):
             log(app, "download", url[:100])
             res = scan_apk(url, UA, keep=WORK / f"{app}.apk")
             rec["apk"] = {k: res.get(k) for k in ("ok", "error", "download", "manifest", "signing", "files", "libraries",
-                                                  "pq_terms", "classical_terms", "hosts_in_code")}
+                                                  "pq_terms", "classical_terms", "hosts_in_code", "tls_libs", "mlkem_group_name_in_native", "native_lib_names")}
             if res.get("download"):
                 rec["apk"]["download"].pop("final_url", None)        # signed CDN links expire; keep the stable one
             pkg = (res.get("manifest") or {}).get("package")
