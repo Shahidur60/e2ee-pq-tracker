@@ -9,7 +9,7 @@
   "no_extra": "Adds nothing",
   "code_is_key": "The code is the key"
  },
- "note": "Passive recording only. Authentication of the new device is a separate question: it relies on classical keys in every app, so an attacker who has a quantum computer at the time of the attack could add or impersonate a device.",
+ "note": "Passive recording only. Authentication of the new device is a separate question, shown in the report cards (L7): it is classical in most apps, so an attacker who has a quantum computer at the time of the attack could add or impersonate a device.",
  "apps": {
   "signal": {
    "moves": "Identity private keys, the backup root key (account entropy pool) and history-transfer key",

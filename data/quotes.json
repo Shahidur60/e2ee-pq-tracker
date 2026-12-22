@@ -1,30 +1,14 @@
 {
- "generated": "2026-12-22T17:48:44+00:00",
+ "generated": "2026-12-22T18:21:03+00:00",
  "cells": 155,
  "summary": {
   "measured": 4,
-  "found": 122,
-  "no_quote": 21,
-  "unreachable": 7,
+  "found": 129,
+  "no_quote": 20,
+  "unreachable": 1,
   "not_found": 1
  },
  "problems": [
-  {
-   "app": "viber",
-   "layer": "L2",
-   "status": "classical",
-   "evidence": "documented",
-   "result": "unreachable",
-   "checked_url": "https://www.viber.com/app/uploads/viber-encryption-overview.pdf"
-  },
-  {
-   "app": "viber",
-   "layer": "L3",
-   "status": "classical",
-   "evidence": "documented",
-   "result": "unreachable",
-   "checked_url": "https://www.viber.com/app/uploads/viber-encryption-overview.pdf"
-  },
   {
    "app": "viber",
    "layer": "L4",
@@ -32,38 +16,6 @@
    "evidence": "documented",
    "result": "unreachable",
    "checked_url": "https://www.viber.com/en/terms/viber-privacy-policy/"
-  },
-  {
-   "app": "viber",
-   "layer": "L5",
-   "status": "classical",
-   "evidence": "documented",
-   "result": "unreachable",
-   "checked_url": "https://www.viber.com/app/uploads/viber-encryption-overview.pdf"
-  },
-  {
-   "app": "viber",
-   "layer": "L6",
-   "status": "classical",
-   "evidence": "documented",
-   "result": "unreachable",
-   "checked_url": "https://www.viber.com/app/uploads/viber-encryption-overview.pdf"
-  },
-  {
-   "app": "viber",
-   "layer": "L7",
-   "status": "classical",
-   "evidence": "documented",
-   "result": "unreachable",
-   "checked_url": "https://www.viber.com/app/uploads/viber-encryption-overview.pdf"
-  },
-  {
-   "app": "viber",
-   "layer": "L8",
-   "status": "none",
-   "evidence": "inferred",
-   "result": "unreachable",
-   "checked_url": "https://www.viber.com/app/uploads/viber-encryption-overview.pdf"
   },
   {
    "app": "briar",
@@ -100,9 +52,10 @@
   {
    "app": "whatsapp",
    "layer": "L4",
-   "status": "classical",
-   "evidence": "documented",
-   "result": "no_quote"
+   "status": "partial",
+   "evidence": "inferred",
+   "result": "found",
+   "checked_url": "https://www.whatsapp.com/security/WhatsApp_Security_Encrypted_Backups_Whitepaper.pdf"
   },
   {
    "app": "whatsapp",
@@ -158,10 +111,10 @@
   {
    "app": "signal",
    "layer": "L4",
-   "status": "classical",
+   "status": "partial",
    "evidence": "code",
    "result": "found",
-   "checked_url": "https://github.com/signalapp/Signal-Desktop/blob/v8.37.0/protos/DeviceMessages.proto#L42-L43"
+   "checked_url": "https://github.com/signalapp/Signal-Desktop/blob/v8.39.3/protos/DeviceMessages.proto"
   },
   {
    "app": "signal",
@@ -414,10 +367,10 @@
   {
    "app": "telegram",
    "layer": "L5",
-   "status": "classical",
+   "status": "none",
    "evidence": "inferred",
    "result": "found",
-   "checked_url": "https://core.telegram.org/api/end-to-end"
+   "checked_url": "https://core.telegram.org/techfaq"
   },
   {
    "app": "telegram",
@@ -492,10 +445,10 @@
   {
    "app": "threema",
    "layer": "L7",
-   "status": "classical",
-   "evidence": "documented",
+   "status": "pq",
+   "evidence": "inferred",
    "result": "found",
-   "checked_url": "https://threema.com/press-files/2_documentation/cryptography_whitepaper.pdf"
+   "checked_url": "https://threema.com/assets/documents/threema-cryptography-whitepaper.pdf"
   },
   {
    "app": "threema",
@@ -598,10 +551,10 @@
   {
    "app": "simplex",
    "layer": "L5",
-   "status": "classical",
-   "evidence": "documented",
+   "status": "none",
+   "evidence": "inferred",
    "result": "found",
-   "checked_url": "https://github.com/simplex-chat/simplexmq/blob/85d0202d8c38edc8540ef7e612d78b4c8d82ab6f/protocol/pqdr.md#L67"
+   "checked_url": "https://github.com/simplex-chat/simplexmq/blob/85d0202d8c38edc8540ef7e612d78b4c8d82ab6f/protocol/overview-tjr.md"
   },
   {
    "app": "simplex",
@@ -614,10 +567,10 @@
   {
    "app": "simplex",
    "layer": "L7",
-   "status": "partial",
-   "evidence": "code",
+   "status": "classical",
+   "evidence": "documented",
    "result": "found",
-   "checked_url": "https://github.com/simplex-chat/simplexmq/blob/85d0202d8c38edc8540ef7e612d78b4c8d82ab6f/protocol/xrcp.md#L269"
+   "checked_url": "https://github.com/simplex-chat/simplexmq/blob/85d0202d8c38edc8540ef7e612d78b4c8d82ab6f/protocol/xrcp.md"
   },
   {
    "app": "simplex",
@@ -767,16 +720,18 @@
    "layer": "L2",
    "status": "classical",
    "evidence": "documented",
-   "result": "unreachable",
-   "checked_url": "https://www.viber.com/app/uploads/viber-encryption-overview.pdf"
+   "via_archive": true,
+   "result": "found",
+   "checked_url": "https://web.archive.org/web/20261207214929/https://www.viber.com/app/uploads/viber-encryption-overview.pdf"
   },
   {
    "app": "viber",
    "layer": "L3",
    "status": "classical",
    "evidence": "documented",
-   "result": "unreachable",
-   "checked_url": "https://www.viber.com/app/uploads/viber-encryption-overview.pdf"
+   "via_archive": true,
+   "result": "found",
+   "checked_url": "https://web.archive.org/web/20261207214929/https://www.viber.com/app/uploads/viber-encryption-overview.pdf"
   },
   {
    "app": "viber",
@@ -791,32 +746,36 @@
    "layer": "L5",
    "status": "classical",
    "evidence": "documented",
-   "result": "unreachable",
-   "checked_url": "https://www.viber.com/app/uploads/viber-encryption-overview.pdf"
+   "via_archive": true,
+   "result": "found",
+   "checked_url": "https://web.archive.org/web/20261207214929/https://www.viber.com/app/uploads/viber-encryption-overview.pdf"
   },
   {
    "app": "viber",
    "layer": "L6",
    "status": "classical",
    "evidence": "documented",
-   "result": "unreachable",
-   "checked_url": "https://www.viber.com/app/uploads/viber-encryption-overview.pdf"
+   "via_archive": true,
+   "result": "found",
+   "checked_url": "https://web.archive.org/web/20261207214929/https://www.viber.com/app/uploads/viber-encryption-overview.pdf"
   },
   {
    "app": "viber",
    "layer": "L7",
    "status": "classical",
    "evidence": "documented",
-   "result": "unreachable",
-   "checked_url": "https://www.viber.com/app/uploads/viber-encryption-overview.pdf"
+   "via_archive": true,
+   "result": "found",
+   "checked_url": "https://web.archive.org/web/20261207214929/https://www.viber.com/app/uploads/viber-encryption-overview.pdf"
   },
   {
    "app": "viber",
    "layer": "L8",
    "status": "none",
    "evidence": "inferred",
-   "result": "unreachable",
-   "checked_url": "https://www.viber.com/app/uploads/viber-encryption-overview.pdf"
+   "via_archive": true,
+   "result": "found",
+   "checked_url": "https://web.archive.org/web/20261207214929/https://www.viber.com/app/uploads/viber-encryption-overview.pdf"
   },
   {
    "app": "discord",
@@ -869,7 +828,7 @@
   {
    "app": "discord",
    "layer": "L7",
-   "status": "classical",
+   "status": "none",
    "evidence": "documented",
    "result": "found",
    "checked_url": "https://discord.com/blog/meet-dave-e2ee-for-audio-video"

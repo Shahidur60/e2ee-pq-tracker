@@ -129,9 +129,9 @@
       const c = (v) => ids.filter((id) => la[id].server === v).length;
       return { tone: "warn", stat: `${c("can")} of ${ids.length}`, unit: "apps where a recording of adding a device could be opened later by the service",
         title: "Adding a device: the QR code protects more than the cryptography does.",
-        text: `Adding a phone or laptop often sends secret keys or old chats to it. In ${c("can")} apps the service could open a recording of that later with a quantum computer. In ${c("cannot")} apps it stays closed, because a secret travels only in the QR code. No app checks the new device in a quantum-safe way.`,
+        text: `Adding a phone or laptop often sends secret keys or old chats to it. In ${c("can")} apps the service could open a recording of that later with a quantum computer. In ${c("cannot")} apps it stays closed, because a secret travels only in the QR code. ${cnt("L7", "pq")} of ${apps.length} apps check the new device in a quantum-safe way.`,
         detail: `${c("nothing")} apps send nothing secret, and ${c("unknown")} do not document enough to tell. Signal's linking uses classical X25519, yet a recording cannot be opened by the network or the server, because the new device's public key is only in the QR code. ` +
-          `Authentication of the new device is classical in every app (${cnt("L7", "pq")} of ${apps.length} post-quantum), which matters only against an attacker who has a quantum computer at the time.`,
+          `Authentication of the new device is post-quantum in ${cnt("L7", "pq")} of ${apps.length} apps (a strong secret key in the QR code counts) and classical in ${cnt("L7", "classical")}; that matters only against an attacker who has a quantum computer at the time.`,
         href: "#link-chart", link: "See each app" };
     })(),
     (() => {

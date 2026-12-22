@@ -76,8 +76,14 @@ def main():
                 cell["result"] = "measured" if L.get("status") == "auto" else "no_quote"
                 cells.append(cell)
                 continue
-            urls = [src[k]["url"] for k in L.get("sources", []) if k in src and k not in LOCAL]
+            keys = [k for k in L.get("sources", []) if k in src and k not in LOCAL]
+            urls = [src[k]["url"] for k in keys]
             texts = [(u, source_text(u, cache)) for u in urls]
+            # when the vendor's site refuses automated download, fall back to an archived copy of the same URL
+            for k in keys:
+                if src[k].get("archive") and source_text(src[k]["url"], cache) is None:
+                    texts.append((src[k]["archive"], source_text(src[k]["archive"], cache)))
+                    cell["via_archive"] = True
             # a quote may join two passages with "..." or a line break; every part must be present
             parts = [norm(p) for p in re.split(r"\.\.\.|…|\n", q) if len(norm(p)) >= 8] or [norm(q)]
             found = next((u for u, t in texts if t and all(p in t for p in parts)), None)

@@ -209,7 +209,8 @@
     },
     "viber-viber-encryption-overview": {
       "title": "Viber Encryption Overview",
-      "url": "https://www.viber.com/app/uploads/viber-encryption-overview.pdf"
+      "url": "https://www.viber.com/app/uploads/viber-encryption-overview.pdf",
+      "archive": "https://web.archive.org/web/20261207214929/https://www.viber.com/app/uploads/viber-encryption-overview.pdf"
     },
     "viber-viber-privacy-policy": {
       "title": "Viber Privacy Policy",
@@ -314,6 +315,34 @@
     "linking": {
       "title": "This tracker's device-linking analysis, by attacker (data/linking.json)",
       "url": "https://shahidur60.github.io/e2ee-pq-tracker/data/linking.json"
+    },
+    "simplex-l5-second-rating": {
+      "title": "github.com/simplex-chat/simplexmq/blob/85d0202d8c38edc8540ef7e612d78b4",
+      "url": "https://github.com/simplex-chat/simplexmq/blob/85d0202d8c38edc8540ef7e612d78b4c8d82ab6f/protocol/overview-tjr.md"
+    },
+    "telegram-l5-second-rating": {
+      "title": "core.telegram.org/techfaq",
+      "url": "https://core.telegram.org/techfaq"
+    },
+    "threema-l7-second-rating": {
+      "title": "threema.com/assets/documents/threema-cryptography-whitepaper.pdf",
+      "url": "https://threema.com/assets/documents/threema-cryptography-whitepaper.pdf"
+    },
+    "simplex-l7-second-rating": {
+      "title": "github.com/simplex-chat/simplexmq/blob/85d0202d8c38edc8540ef7e612d78b4",
+      "url": "https://github.com/simplex-chat/simplexmq/blob/85d0202d8c38edc8540ef7e612d78b4c8d82ab6f/protocol/xrcp.md"
+    },
+    "discord-l7-second-rating": {
+      "title": "discord.com/blog/meet-dave-e2ee-for-audio-video",
+      "url": "https://discord.com/blog/meet-dave-e2ee-for-audio-video"
+    },
+    "signal-l4-second-rating": {
+      "title": "github.com/signalapp/Signal-Desktop/blob/v8.39.3/protos/DeviceMessages",
+      "url": "https://github.com/signalapp/Signal-Desktop/blob/v8.39.3/protos/DeviceMessages.proto"
+    },
+    "whatsapp-l4-second-rating": {
+      "title": "whatsapp.com/security/WhatsApp_Security_Encrypted_Backups_Whitepaper.p",
+      "url": "https://www.whatsapp.com/security/WhatsApp_Security_Encrypted_Backups_Whitepaper.pdf"
     }
   },
   "apps": [
@@ -359,12 +388,14 @@
           ]
         },
         "L4": {
-          "status": "classical",
-          "evidence": "documented",
-          "note": "History sync to a new device reuses the same Signal-session encryption (p.20). Encrypted backups have a separate whitepaper, not yet assessed.",
+          "status": "partial",
+          "evidence": "inferred",
+          "note": "Backups under the 64-digit key option rest on a symmetric 256-bit key only, but the password option uses elliptic-curve OPAQUE with the HSM vault and history sync keys travel over the classical pairwise sessions.",
           "sources": [
-            "wa-wp"
-          ]
+            "whatsapp-l4-second-rating"
+          ],
+          "quote": "Additionally, the users have a choice to use a 64-digit encryption key instead of a",
+          "adjudicated": "Changed from classical to partial on 2026-12-22 after an independent second assessment disagreed."
         },
         "L5": {
           "status": "classical",
@@ -446,13 +477,14 @@
           ]
         },
         "L4": {
-          "status": "classical",
+          "status": "partial",
           "evidence": "code",
-          "note": "Signal's cloud and on-device backups are encrypted with symmetric keys that come from the user's recovery key. But Signal carries both the recovery key (accountEntropyPool) and the one-time key for link-and-sync history transfer (ephemeralBackupKey) to a new linked device inside the ProvisionMessage. That message is encrypted with an X25519 exchange (see Signal L7), so device-to-device history transfer is classical.",
-          "quote": "optional bytes ephemeralBackupKey = 14; // 32 bytes\n  optional string accountEntropyPool = 15;",
+          "note": "Backups are protected by a symmetric recovery key (post-quantum safe), but link-and-sync history transfer sends its 32-byte ephemeral backup key inside the provisioning message, which shipped clients still encrypt with X25519 only.",
+          "quote": "optional bytes ephemeralBackupKey = 14; // 32 bytes",
           "sources": [
-            "signal-signal-desktop-devicemessages-proto-prov"
-          ]
+            "signal-l4-second-rating"
+          ],
+          "adjudicated": "Changed from classical to partial on 2026-12-22 after an independent second assessment disagreed."
         },
         "L5": {
           "status": "classical",
@@ -802,13 +834,14 @@
           ]
         },
         "L5": {
-          "status": "classical",
+          "status": "none",
           "evidence": "inferred",
-          "note": "Secret chats have no separate long-term identity key: they are tied to the device's authorization key, which is created with RSA and 2048-bit Diffie-Hellman (see L1).",
-          "quote": "Secret chats are associated with specific devices (or rather with authorization keys), not users.",
+          "note": "Secret chats have no long-term user identity keys; each chat key comes from a fresh Diffie-Hellman exchange and is checked only by key visualization.",
+          "quote": "Keys for end-to-end encrypted secret chats are generated by a new instance of DH key exchange",
           "sources": [
-            "telegram-e2e"
-          ]
+            "telegram-l5-second-rating"
+          ],
+          "adjudicated": "Changed from classical to none on 2026-12-22 after an independent second assessment disagreed."
         },
         "L6": {
           "status": "classical",
@@ -903,14 +936,15 @@
           ]
         },
         "L7": {
-          "status": "classical",
-          "evidence": "documented",
-          "note": "Linking a device uses a QR-shared key plus an ephemeral X25519 exchange to deliver the device group key (p.13-15). X25519 is classical. If recorded today: A recording stays closed: the QR code carries a strong secret key that never crosses the network.",
-          "quote": "Both devices additionally sample an ephemeral transport X25519 public/private key pair ETK.",
+          "status": "pq",
+          "evidence": "inferred",
+          "note": "Device linking is authenticated by a random 32-byte symmetric key passed in a QR code (handshake encrypted with keys derived from it), which the codebook counts as pq; X25519 is only mixed in additionally. If recorded today: A recording stays closed: the QR code carries a strong secret key that never crosses the network.",
+          "quote": "The initiator device first randomly samples the 32 bytes long Authentication Key AK, and shares it with the responder device via QR code that must be scanned.",
           "sources": [
-            "threema-threema-cryptography-whitepaper-june-202",
+            "threema-l7-second-rating",
             "linking"
-          ]
+          ],
+          "adjudicated": "Changed from classical to pq on 2026-12-22 after an independent second assessment disagreed."
         },
         "L8": {
           "status": "none",
@@ -1049,13 +1083,14 @@
           ]
         },
         "L5": {
-          "status": "classical",
-          "evidence": "documented",
-          "note": "There is no long-term user identity key. Each connection uses its own ephemeral X448 DH keys, plus Ed25519/X25519 queue authorization keys. All of these are classical. The optional sntrup761 key is a KEM key for the ratchet, not an identity key.",
-          "quote": "The initiating party generates two X448 key pairs and, optionally, a sntrup761 KEM key pair for each connection, sends the public keys in the invitation, and deletes the stored private keys once the ratchet is initialized",
+          "status": "none",
+          "evidence": "inferred",
+          "note": "SimpleX has no user identity and no long-term identity key; each connection uses fresh per-connection keys exchanged out of band, so there is nothing for this layer to rate.",
+          "quote": "**No shared identifiers** across connections — contacts cannot prove they communicate with the same user.",
           "sources": [
-            "simplex-simplexmq-pq-double-ratchet-spec-pqdr-md"
-          ]
+            "simplex-l5-second-rating"
+          ],
+          "adjudicated": "Changed from classical to none on 2026-12-22 after an independent second assessment disagreed."
         },
         "L6": {
           "status": "classical",
@@ -1067,14 +1102,15 @@
           ]
         },
         "L7": {
-          "status": "partial",
-          "evidence": "code",
-          "note": "The 'Use from desktop' remote-control protocol (XRCP) derives each session secret from both X25519 DH and an sntrup761 KEM (code: RemoteControl/Client.hs uses sntrup761Enc/Dec), and encrypts commands with it inside TLS. Long-term identities (Ed25519, TLS CA certs) and the TLS layer are classical. There is no true multi-device: one database must not run on two devices. If recorded today: A recording stays closed because of real post-quantum cryptography. This is the only app where that is the reason.",
-          "quote": "sessionSecret(n) = sha3-256(dhSecret(n) || kemSecret(n)) // to encrypt session n data, incl. controller hello",
+          "status": "classical",
+          "evidence": "documented",
+          "note": "Linking a desktop to a mobile (XRCP) encrypts the session with a hybrid X25519 + sntrup761 secret, but the controller is authenticated by Ed25519 certificates and signatures, which are classical. If recorded today: A recording stays closed because of real post-quantum cryptography. This is the only app where that is the reason.",
+          "quote": "Commands of the controller must be signed after the encryption using the controller's session and long term Ed25519 keys.",
           "sources": [
-            "simplex-simplexmq-xrcp-remote-control-protocol",
+            "simplex-l7-second-rating",
             "linking"
-          ]
+          ],
+          "adjudicated": "Changed from partial to classical on 2026-12-22 after an independent second assessment disagreed."
         },
         "L8": {
           "status": "none",
@@ -1411,14 +1447,15 @@
           ]
         },
         "L7": {
-          "status": "classical",
+          "status": "none",
           "evidence": "documented",
-          "note": "DAVE does not link devices: each device has its own ECDSA P-256 key pair and joins calls as its own MLS member. If recorded today: Nothing secret is sent, so there is nothing to record.",
+          "note": "DAVE has no device-linking step: each device/session generates its own key pair independently and nothing cryptographically ties a new device to an existing one. If recorded today: Nothing secret is sent, so there is nothing to record.",
           "quote": "Each device generates its own key pair, and there is no synchronization of private keys between a user’s devices.",
           "sources": [
-            "discord-discord-blog-meet-dave",
+            "discord-l7-second-rating",
             "linking"
-          ]
+          ],
+          "adjudicated": "Changed from classical to none on 2026-12-22 after an independent second assessment disagreed."
         },
         "L8": {
           "status": "none",

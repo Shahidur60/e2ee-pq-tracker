@@ -7,6 +7,8 @@ name: App lab
 on:
   schedule:
     - cron: "41 7 * * *"   # every day at 07:41 UTC, after the daily scan
+    - cron: "41 15 * * *"  # backups: GitHub often starts scheduled runs hours late or drops them.
+    - cron: "41 21 * * *"  # A backup run stops at once if today already has a result.
   workflow_dispatch:
     inputs:
       apps:
@@ -24,7 +26,26 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  guard:
+    runs-on: ubuntu-latest
+    outputs:
+      run: ${{ steps.check.outputs.run }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: check
+        run: |
+          # one measured result per UTC day; manual runs always go ahead
+          last=$(python3 -c "import json;print((json.load(open('data/lab/latest.json')).get('started') or '')[:10])" 2>/dev/null || true)
+          today=$(date -u +%F)
+          if [ "${{ github.event_name }}" = "schedule" ] && [ "$last" = "$today" ]; then
+            echo "run=false" >> "$GITHUB_OUTPUT"; echo "Already measured today ($today)."
+          else
+            echo "run=true" >> "$GITHUB_OUTPUT"
+          fi
+
   lab:
+    needs: guard
+    if: needs.guard.outputs.run == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 100
     steps:
@@ -44,9 +65,13 @@ jobs:
 
       - name: Install tcpdump and the QUIC decoder's crypto library
         run: |
-          sudo apt-get update -q
-          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -q tcpdump
-          pip install --no-cache-dir cryptography==46.0.3
+          # a package mirror hiccup failed this step on 2026-12-17 and cost a day: retry
+          for i in 1 2 3 4; do
+            sudo apt-get update -q && sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -q tcpdump && break
+            echo "apt failed (try $i), waiting"; sleep 30
+          done
+          command -v tcpdump
+          pip install --no-cache-dir cryptography==46.0.3 || { sleep 20; pip install --no-cache-dir cryptography==46.0.3; }
 
       - name: Download and read the APKs
         env:
