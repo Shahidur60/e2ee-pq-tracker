@@ -1,0 +1,59 @@
+name: TLS library substitution
+
+# Controlled experiment for the paper: the same tiny app built twice, once using Android's built-in
+# TLS library and once with Conscrypt 2.6.2 bundled inside the APK. If only the bundled build offers
+# X25519MLKEM768 to the same servers, bundling the library is what changes the offer.
+
+on:
+  workflow_dispatch:
+    inputs:
+      api_level:
+        description: "Android API level of the emulator image"
+        default: "34"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: tls-substitution
+  cancel-in-progress: false
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: "17" }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - name: Install tcpdump and the QUIC decoder's crypto library
+        run: |
+          sudo apt-get update -q && sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -q tcpdump
+          pip install --no-cache-dir cryptography==46.0.3
+      - name: Build both flavours
+        working-directory: experiments/tls-substitution
+        run: gradle --no-daemon -q assembleDebug && ls app/build/outputs/apk/*/debug/
+      - name: Run both in the emulator and record the hellos
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: ${{ github.event.inputs.api_level || 34 }}
+          target: google_apis
+          arch: x86_64
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot-save
+          script: python experiments/tls-substitution/run_probe.py
+      - name: Commit the result
+        run: |
+          git config user.name "pq-tracker-bot" && git config user.email "bot@users.noreply.github.com"
+          git add experiments/tls-substitution/result.json
+          git commit -m "TLS substitution experiment $(date -u +%F)" || exit 0
+          git pull --rebase origin main && git push
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: tls-substitution-pcaps, path: experiments/tls-substitution/*.pcap, retention-days: 90 }

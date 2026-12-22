@@ -1,0 +1,18 @@
+// Controlled experiment: the same app, built twice. "platform" uses Android's built-in TLS
+// (Conscrypt from the OS); "bundled" ships Conscrypt 2.6.2 inside the APK and installs it as
+// the first security provider at start. Everything else is identical.
+plugins { id "com.android.application" }
+android {
+  namespace "org.pqtracker.tlsprobe"
+  compileSdk 34
+  defaultConfig { applicationId "org.pqtracker.tlsprobe"; minSdk 26; targetSdk 34; versionCode 1; versionName "1.0" }
+  flavorDimensions "tls"
+  productFlavors {
+    platform { dimension "tls"; applicationIdSuffix ".platform" }
+    bundled { dimension "tls"; applicationIdSuffix ".bundled" }
+  }
+  compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+}
+dependencies {
+  bundledImplementation "org.conscrypt:conscrypt-android:2.6.2"
+}
