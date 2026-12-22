@@ -86,32 +86,72 @@
     `<strong>${pqSecrecy}</strong> have post-quantum secrecy; <strong>${pqAuth}</strong> have post-quantum authentication. ` +
     `<span class="muted">Last scan: ${esc(scanned)}.</span>`;
 
+  // Findings: one card each, plain words first, technical detail folded underneath.
+  const cnt = (layer, st) => apps.filter((a) => layerStatus(a, layer).status === st).length;
+  const short = (a) => a.name.replace(/ \(.*\)$/, "");
+  const lname = (id) => (LAYERS.find((l) => l.id === id) || {}).name || id;
   const findings = [
+    (() => {
+      const names = graded.filter((x) => ["A", "B"].includes(x.g)).map((x) => short(x.a));
+      return { tone: "good", stat: `${pqSecrecy} of ${apps.length}`, unit: "apps keep new chats secret from a future quantum computer",
+        title: "Some apps already protect your messages.",
+        text: names.length ? `${esc(names.join(", "))} start chats with a quantum-safe key exchange. A recording of those chats made today should stay unreadable later.` : "No tracked app does this yet.",
+        detail: `These apps use a post-quantum key agreement for session setup (for example Signal's PQXDH or Apple's PQ3). This card is about secrecy only, not about proving who you are talking to.`,
+        href: "#apps", link: "See every app" };
+    })(),
     (() => {
       const la = Object.entries((lab && lab.apps) || []).map(([id, r]) => [id, r.summary]).filter(([, x]) => x && x.app_tls);
       const full = la.filter(([, x]) => x.app_tls_pq_selected === x.app_tls).map(([id]) => (apps.find((a) => a.id === id) || {}).name || id);
       const none = la.filter(([, x]) => !x.app_tls_pq_selected).length;
-      return `<strong>Servers are ready for post-quantum; most apps do not ask for it.</strong> ${tlsOk.filter((r) => r.pq).length} of ${tlsOk.length} app servers we scanned accept X25519MLKEM768. ` +
-        (la.length ? `But in our lab, ${none} of ${la.length} real Android apps used no post-quantum key exchange to their own servers${full.length ? `; only ${esc(full.join(", "))} used it on every connection` : ""}. ` : "") +
-        `This outer connection protects only the link to the server, not the end-to-end encrypted message inside it.`;
+      const srv = `${tlsOk.filter((r) => r.pq).length} of ${tlsOk.length}`;
+      return { tone: "warn", stat: la.length ? `${none} of ${la.length}` : srv, unit: la.length ? "apps we tested never used a quantum-safe connection" : "servers accept a quantum-safe connection",
+        title: "Servers are ready. Many apps are not.",
+        text: `Almost every server (${srv}) can make a quantum-safe connection, but the app has to ask for it.` + (la.length ? ` In our lab, ${none} of ${la.length} real Android apps never asked.` : ""),
+        detail: `Servers were offered X25519MLKEM768 in a TLS handshake. The lab records the handshake each real Android app sends to its own servers` +
+          (full.length ? `; only ${esc(full.join(", "))} used post-quantum key exchange on every connection` : "") +
+          `. This outer connection protects only the link to the server, not the end-to-end encrypted message inside it.`,
+        href: "#lab", link: "See the lab results" };
     })(),
-    `<strong>Secrecy is moving, authentication is not.</strong> Apps with post-quantum session setup (Signal's PQXDH, Apple's PQ3) still authenticate users with classical keys. Signal's own spec says PQXDH "still relies on the hardness of the discrete log problem for mutual authentication".`,
-    `<strong>Safety numbers would not catch a quantum attacker.</strong> The hash is not the weak point: a quantum computer does not break SHA-512. The weak point is what gets hashed, the classical identity public key. An attacker who derives the matching private key (Shor's algorithm) can act as that user with the same public key, so the code is unchanged and still matches.`,
+    { tone: "bad", stat: `${pqAuth} of ${apps.length}`, unit: "apps can prove who you are in a quantum-safe way",
+      title: "Keeping secrets is improving. Proving identity is not.",
+      text: `The keys that prove "this is really your friend" are still the old kind. A future quantum computer could use them to pretend to be someone else.`,
+      detail: `Apps with post-quantum session setup still authenticate users with classical identity keys. Signal's own spec says PQXDH "still relies on the hardness of the discrete log problem for mutual authentication".`,
+      href: "#apps", link: `See the “${esc(lname("L5"))}” column` },
+    { tone: "bad", stat: `${cnt("L6", "pq")} of ${apps.length}`, unit: "apps have a quantum-safe safety-number check",
+      title: "Safety numbers would not catch a quantum attacker.",
+      text: `A safety number is a fingerprint of the old-style key. An attacker who breaks that key gets the same fingerprint, so the check still passes.`,
+      detail: `The hash is not the weak point: a quantum computer does not break SHA-512. The weak point is what gets hashed, the classical identity public key. An attacker who derives the matching private key (Shor's algorithm) can act as that user with the same public key, so the code is unchanged and still matches.`,
+      href: "#apps", link: `See the “${esc(lname("L6"))}” column` },
     (() => {
-      const l7 = apps.map((a) => ({ a, s: layerStatus(a, "L7").status }));
-      const n = (s) => l7.filter((x) => x.s === s).length;
       const sigWatch = ((scan && scan.watch) || []).filter((w) => w.app === "signal" && w.ok);
       const shipped = sigWatch.length && sigWatch.every((w) => w.has_fix);
-      return `<strong>No app links a new device in a fully post-quantum way.</strong> Linking a device often sends long-term secret keys to it. ` +
-        `Of ${apps.length} apps, ${n("pq")} do this post-quantum, ${n("partial")} partly, ${n("classical")} with classical keys only, and ${n("none")} do not offer linking. ` +
-        `Even Signal, whose messages are post-quantum, protects linking with classical X25519. Its fix (libsignal 0.110.0, Dec 18, 2026) ` +
-        (shipped ? `is now in the library version its apps pin; we are checking whether the apps use it.` : `is written but not yet in its apps` +
-          (sigWatch.length ? ` (${sigWatch.map((w) => `${esc(w.client)} pins ${esc(w.version)}`).join(", ")}).` : `.`));
+      return { tone: "bad", stat: `${cnt("L7", "pq")} of ${apps.length}`, unit: "apps add a new device in a fully quantum-safe way",
+        title: "Adding a new phone or laptop is a weak spot.",
+        text: `When you add a device, the app often sends your secret keys to it. No app fully protects that step yet, not even Signal. ` +
+          (shipped ? `Signal's fix has now reached its apps; we are checking that it is switched on.` : `Signal has written a fix, but it is not in the app yet.`),
+        detail: `${cnt("L7", "partial")} apps are partly post-quantum, ${cnt("L7", "classical")} use classical keys only, and ${cnt("L7", "none")} do not offer linking. ` +
+          `Signal protects linking with classical X25519; the fix is libsignal 0.110.0 (Dec 18, 2026)` +
+          (sigWatch.length ? `, while ${sigWatch.map((w) => `${esc(w.client)} pins ${esc(w.version)}`).join(" and ")}.` : `.`),
+        href: "#apps", link: `See the “${esc(lname("L7"))}” column` };
     })(),
-    `<strong>WhatsApp is classical end to end.</strong> Its v10 whitepaper (Oct 30, 2026) uses Curve25519 for session setup, ratchet, identity, verification and device linking, and in our lab the Android app used classical X25519 to its own servers.`,
-  ];
+    (() => {
+      const wa = apps.find((a) => a.id === "whatsapp");
+      if (!wa) return null;
+      const ids = ["L1", "L2", "L3", "L4", "L5", "L6", "L7", "L8"];
+      const cl = ids.filter((l) => layerStatus(wa, l).status === "classical").length;
+      return { tone: "bad", stat: `${cl} of ${ids.length}`, unit: "parts of WhatsApp use old-style keys only",
+        title: "WhatsApp is not quantum-safe yet.",
+        text: `The most used encrypted messenger still relies on old-style keys in ${cl === ids.length ? "every part" : "most parts"} we check.`,
+        detail: `Its v10 whitepaper (Oct 30, 2026) uses Curve25519 for session setup, ratchet, identity, verification and device linking, and in our lab the Android app used classical X25519 to its own servers.`,
+        href: "#apps", link: "Open WhatsApp's report card", app: "whatsapp" };
+    })(),
+  ].filter(Boolean);
+  const TONE = { good: "Quantum-safe", warn: "Partly", bad: "Not safe yet" };
   $("quick").innerHTML += apps.map((a) => `<button type="button" class="pill-btn" data-app="${esc(a.id)}">${esc(a.name.replace(/ \(.*\)$/, ""))}</button>`).join("");
-  $("findings").innerHTML = findings.map((f) => `<li>${f}</li>`).join("");
+  $("findings").innerHTML = findings.map((f) => `<article class="finding f-${f.tone}"><span class="f-badge">${TONE[f.tone]}</span>` +
+    `<p class="f-stat">${esc(f.stat)} <span>${esc(f.unit)}</span></p><h3>${f.title}</h3><p class="f-text">${f.text}</p>` +
+    `<details><summary>Technical detail</summary><p>${f.detail}</p></details>` +
+    `<a class="f-link" href="${f.href}"${f.app ? ` data-app="${esc(f.app)}"` : ""}>${f.link} →</a></article>`).join("");
 
 
   // ---------------------------------------------------------------- at a glance: tiles and charts

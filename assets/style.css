@@ -258,3 +258,25 @@ svg.hs { width: 100%; min-width: 640px; height: auto; display: block; }
 .quick { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 10px; }
 .toc { margin-top: 16px; }
 main > section { scroll-margin-top: 12px; }
+
+/* ---- findings: one colour-coded card each ---- */
+.findings { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; margin: 12px 0 22px; }
+.finding { --tone: var(--classical); --tone-bg: var(--classical-bg); position: relative; background: var(--panel); border: 1px solid var(--rule);
+  border-top: 5px solid var(--tone); border-radius: 10px; padding: 14px 16px 12px; display: flex; flex-direction: column; }
+.finding.f-good { --tone: var(--pq); --tone-bg: var(--pq-bg); }
+.finding.f-warn { --tone: var(--partial); --tone-bg: var(--partial-bg); }
+.f-badge { align-self: flex-start; background: var(--tone-bg); color: var(--tone); font-size: .76rem; font-weight: 700; letter-spacing: .04em;
+  text-transform: uppercase; padding: 2px 9px; border-radius: 999px; }
+.f-stat { margin: 10px 0 2px; font-size: 2.1rem; font-weight: 700; line-height: 1.1; color: var(--tone); }
+.f-stat span { display: block; font-size: .86rem; font-weight: 500; line-height: 1.35; color: var(--muted); margin-top: 3px; }
+.finding h3 { font-family: inherit; font-size: 1.08rem; font-weight: 700; margin: 10px 0 4px; }
+.f-text { margin: 0 0 8px; font-size: .95rem; }
+.finding details { font-size: .86rem; color: var(--muted); margin-bottom: 8px; }
+.finding summary { cursor: pointer; color: var(--accent); }
+.finding details p { margin: 6px 0 0; }
+.f-link { margin-top: auto; font-size: .9rem; font-weight: 600; text-decoration: none; }
+.f-link:hover { text-decoration: underline; }
+.f-key { font-size: .88rem; margin: 0 0 4px; }
+.f-dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin: 0 5px 0 12px; }
+.f-dot:first-child { margin-left: 0; }
+.f-dot.f-good { background: var(--pq); } .f-dot.f-warn { background: var(--partial); } .f-dot.f-bad { background: var(--classical); }
