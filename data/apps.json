@@ -270,6 +270,10 @@
     "lab": {
       "title": "This tracker's Android app lab (official app, fresh install, first 90 seconds before sign-in)",
       "url": "https://shahidur60.github.io/e2ee-pq-tracker/#lab"
+    },
+    "signal-libsignal-pq-provisioning": {
+      "title": "libsignal commit 8e12b15: Implement PQ device provisioning (Dec 18, 2026)",
+      "url": "https://github.com/signalapp/libsignal/commit/8e12b1526f34313ca1d5a59dcea355e47caecde8"
     }
   },
   "apps": [
@@ -337,7 +341,8 @@
           "note": "Account and Device Signatures are Curve25519 signatures; the 8-character code option uses Curve25519 ECDH (pp.4-10).",
           "sources": [
             "wa-wp"
-          ]
+          ],
+          "quote": "The primary generates an Account Signature for the companion"
         },
         "L8": {
           "status": "classical",
@@ -417,10 +422,11 @@
         "L7": {
           "status": "classical",
           "evidence": "code",
-          "note": "libsignal's shared device-provisioning code encrypts the provisioning message with a key from an X25519 shared secret (HKDF, then AES-256-CBC and HMAC-SHA256). There is no KEM or ML-KEM step.",
+          "note": "The Signal apps link a device by encrypting the provisioning message with a key from an X25519 shared secret (HKDF, then AES-256-CBC and HMAC-SHA256), with no KEM step. That message carries the account's identity private key and backup keys. A fix is written but not yet in the apps: libsignal v0.110.0 (Dec 18, 2026) adds provisioning v2, HPKE with the hybrid MLKEM1024-P384 KEM. On Dec 22, 2026 Signal-Android pinned libsignal 0.109.2 and Signal-Desktop 0.109.3, both older than the fix. The daily scan watches those version pins.",
           "quote": "/// Computes the X25519 shared secret between `sk` and `pk`. Also returns whether the exchange was contributory, i.e.,\n/// whether the shared secret is nonzero.\nfn diffie_hellman(sk: &curve::PrivateKey, pk: &curve::PublicKey) -> ([u8; 32], bool) {",
           "sources": [
-            "signal-libsignal-rust-provisioning-src-lib-rs"
+            "signal-libsignal-rust-provisioning-src-lib-rs",
+            "signal-libsignal-pq-provisioning"
           ]
         },
         "L8": {

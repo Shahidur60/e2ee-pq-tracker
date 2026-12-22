@@ -97,6 +97,17 @@
     })(),
     `<strong>Secrecy is moving, authentication is not.</strong> Apps with post-quantum session setup (Signal's PQXDH, Apple's PQ3) still authenticate users with classical keys. Signal's own spec says PQXDH "still relies on the hardness of the discrete log problem for mutual authentication".`,
     `<strong>Safety numbers would not catch a quantum attacker.</strong> The hash is not the weak point: a quantum computer does not break SHA-512. The weak point is what gets hashed, the classical identity public key. An attacker who derives the matching private key (Shor's algorithm) can act as that user with the same public key, so the code is unchanged and still matches.`,
+    (() => {
+      const l7 = apps.map((a) => ({ a, s: layerStatus(a, "L7").status }));
+      const n = (s) => l7.filter((x) => x.s === s).length;
+      const sigWatch = ((scan && scan.watch) || []).filter((w) => w.app === "signal" && w.ok);
+      const shipped = sigWatch.length && sigWatch.every((w) => w.has_fix);
+      return `<strong>No app links a new device in a fully post-quantum way.</strong> Linking a device often sends long-term secret keys to it. ` +
+        `Of ${apps.length} apps, ${n("pq")} do this post-quantum, ${n("partial")} partly, ${n("classical")} with classical keys only, and ${n("none")} do not offer linking. ` +
+        `Even Signal, whose messages are post-quantum, protects linking with classical X25519. Its fix (libsignal 0.110.0, Dec 18, 2026) ` +
+        (shipped ? `is now in the library version its apps pin; we are checking whether the apps use it.` : `is written but not yet in its apps` +
+          (sigWatch.length ? ` (${sigWatch.map((w) => `${esc(w.client)} pins ${esc(w.version)}`).join(", ")}).` : `.`));
+    })(),
     `<strong>WhatsApp is classical end to end.</strong> Its v10 whitepaper (Oct 30, 2026) uses Curve25519 for session setup, ratchet, identity, verification and device linking, and in our lab the Android app used classical X25519 to its own servers.`,
   ];
   $("quick").innerHTML += apps.map((a) => `<button type="button" class="pill-btn" data-app="${esc(a.id)}">${esc(a.name.replace(/ \(.*\)$/, ""))}</button>`).join("");
@@ -323,6 +334,8 @@
       (scan.code || []).map((r) => { const ex = ((r.pq_kem || {}).examples || [])[0] || ((r.pq_sig || {}).examples || [])[0]; return `<tr><td><a href="https://github.com/${esc(r.repo)}">${esc(r.repo)}</a></td><td>${esc(r.app || r.library || "")}</td><td>${refs(r, "pq_kem")}</td><td>${refs(r, "pq_sig")}</td><td>${ex ? `<a href="${esc(ex.url)}"><code>${esc(ex.path)}</code></a>` : r.error ? `<span class="muted">${esc(r.error)}</span>` : "—"}</td><td>${esc((r.commit_date || "").slice(0, 10))}</td></tr>`; }).join("") + "</tbody>";
     $("web-table").innerHTML = `<thead><tr><th>Web client</th><th>App</th><th>Scripts scanned</th><th>Post-quantum names found</th><th>Checked</th></tr></thead><tbody>` +
       (scan.web || []).map((w) => { const hits = w.ok ? Object.entries(w.hits).filter(([, n]) => n).map(([k, n]) => `${esc(k)} ×${n}`).join(", ") : ""; return `<tr><td><a href="${esc(w.url)}">${esc(w.url)}</a></td><td>${esc(w.app)}</td><td>${w.ok ? `${w.scripts_scanned} (${(w.bytes / 1e6).toFixed(1)} MB)` : `<span class="muted">${esc(w.error)}</span>`}</td><td>${w.ok ? (hits ? `<span class="yes">${hits}</span>` : '<span class="no">None</span>') : "—"}</td><td>${esc(w.checked || "")}</td></tr>`; }).join("") + "</tbody>";
+    if ($("watch-table")) $("watch-table").innerHTML = `<thead><tr><th>App build</th><th>Fix we are waiting for</th><th>Library version pinned</th><th>Fix arrives in</th><th>Includes the fix</th><th>Checked</th></tr></thead><tbody>` +
+      (scan.watch || []).map((w) => `<tr><td><a href="${esc(w.page)}">${esc(w.client)}</a></td><td>${esc(w.what)}</td><td>${w.ok ? `<code>${esc(w.version)}</code>` : `<span class="muted">${esc(w.error || "")}</span>`}</td><td><code>${esc(w.fixed_from)}</code></td><td>${w.ok ? (w.has_fix ? '<span class="yes">Yes</span>' : '<span class="no">Not yet</span>') : "—"}</td><td>${esc(w.checked || "")}</td></tr>`).join("") + "</tbody>";
   }
 
   // ---------------------------------------------------------------- changes

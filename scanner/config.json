@@ -54,6 +54,18 @@
     {"id": "matrix-cs-spec", "app": "element", "title": "Matrix Client-Server API specification", "url": "https://spec.matrix.org/latest/client-server-api/"},
     {"id": "simplex-pqdr", "app": "simplex", "title": "SimpleX post-quantum double ratchet (pqdr.md)", "url": "https://raw.githubusercontent.com/simplex-chat/simplexmq/stable/protocol/pqdr.md"}
   ],
+  "watch_targets": [
+    {"id": "signal-android-libsignal", "app": "signal", "layer": "L7", "client": "Signal-Android",
+     "what": "Post-quantum device linking (libsignal provisioning v2)",
+     "url": "https://raw.githubusercontent.com/signalapp/Signal-Android/main/gradle/libs.versions.toml",
+     "page": "https://github.com/signalapp/Signal-Android/blob/main/gradle/libs.versions.toml",
+     "pattern": "libsignal-client\\s*=\\s*\"([0-9.]+)\"", "fixed_from": "0.110.0"},
+    {"id": "signal-desktop-libsignal", "app": "signal", "layer": "L7", "client": "Signal-Desktop",
+     "what": "Post-quantum device linking (libsignal provisioning v2)",
+     "url": "https://raw.githubusercontent.com/signalapp/Signal-Desktop/main/package.json",
+     "page": "https://github.com/signalapp/Signal-Desktop/blob/main/package.json",
+     "pattern": "\"@signalapp/libsignal-client\":\\s*\"[^0-9\"]*([0-9.]+)\"", "fixed_from": "0.110.0"}
+  ],
   "doc_keywords": {
     "post-quantum": "post[- ]?quantum",
     "quantum": "quantum",

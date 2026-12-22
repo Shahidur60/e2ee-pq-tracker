@@ -6,8 +6,8 @@ on:
   workflow_dispatch:
     inputs:
       only:
-        description: "Scans to run (comma separated: tls,code,web,docs)"
-        default: "tls,code,web,docs"
+        description: "Scans to run (comma separated: tls,code,web,docs,watch)"
+        default: "tls,code,web,docs,watch"
 
 permissions:
   contents: write
@@ -35,7 +35,7 @@ jobs:
         run: openssl version
 
       - name: Run scans
-        run: python scanner/scan.py --only "${{ github.event.inputs.only || 'tls,code,web,docs' }}"
+        run: python scanner/scan.py --only "${{ github.event.inputs.only || 'tls,code,web,docs,watch' }}"
 
       - name: Commit results
         run: |

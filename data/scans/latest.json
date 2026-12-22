@@ -1142,5 +1142,33 @@
    },
    "checked": "2026-12-22"
   }
+ ],
+ "watch": [
+  {
+   "id": "signal-android-libsignal",
+   "app": "signal",
+   "layer": "L7",
+   "client": "Signal-Android",
+   "what": "Post-quantum device linking (libsignal provisioning v2)",
+   "page": "https://github.com/signalapp/Signal-Android/blob/main/gradle/libs.versions.toml",
+   "fixed_from": "0.110.0",
+   "ok": true,
+   "version": "0.109.2",
+   "has_fix": false,
+   "checked": "2026-12-22"
+  },
+  {
+   "id": "signal-desktop-libsignal",
+   "app": "signal",
+   "layer": "L7",
+   "client": "Signal-Desktop",
+   "what": "Post-quantum device linking (libsignal provisioning v2)",
+   "page": "https://github.com/signalapp/Signal-Desktop/blob/main/package.json",
+   "fixed_from": "0.110.0",
+   "ok": true,
+   "version": "0.109.3",
+   "has_fix": false,
+   "checked": "2026-12-22"
+  }
  ]
 }

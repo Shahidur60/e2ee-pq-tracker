@@ -247,6 +247,27 @@ def doc_scan(target: dict) -> dict:
 
 
 # ------------------------------------------------------------------ diffing
+# ------------------------------------------------------------------- watch
+def _ver(s: str) -> tuple:
+    return tuple(int(x) for x in re.findall(r"\d+", s))
+
+
+def watch_scan(target: dict) -> dict:
+    """Read the version of a library that an app's source pins, and compare it
+    with the first version that contains a known fix. A pin at or past that
+    version shows the app ships the library with the fix, not that it uses it."""
+    res = {k: target[k] for k in ("id", "app", "layer", "client", "what", "page", "fixed_from")}
+    try:
+        _, _, body, _ = fetch(target["url"], limit=2_000_000)
+        m = re.search(target["pattern"], body.decode("utf-8", "replace"))
+        if not m:
+            raise ValueError("version pin not found")
+        res.update(ok=True, version=m.group(1), has_fix=_ver(m.group(1)) >= _ver(target["fixed_from"]))
+    except Exception as e:  # noqa: BLE001
+        res.update(ok=False, error=f"{type(e).__name__}: {e}"[:160])
+    return res
+
+
 PQ_DOC_KEYS = ("post-quantum", "ML-KEM/Kyber", "ML-DSA/Dilithium", "PQXDH", "PQ3", "SPQR", "sntrup")
 
 
@@ -297,6 +318,16 @@ def diff(prev: dict, cur: dict) -> list[dict]:
             add("docs", r["title"], r.get("app"), f"Post-quantum wording changed: {parts}", lvl)
         elif o.get("content_sha256") and r.get("content_sha256") and o["content_sha256"] != r["content_sha256"]:
             add("docs", r["title"], r.get("app"), "Document text changed (no change in post-quantum wording)")
+    old = {r["id"]: r for r in prev.get("watch", [])}
+    for r in cur.get("watch", []):
+        o = old.get(r["id"])
+        if not (o and o.get("ok") and r.get("ok")) or o.get("version") == r.get("version"):
+            continue
+        flip = bool(o.get("has_fix")) != bool(r.get("has_fix"))
+        add("watch", r["client"], r.get("app"),
+            f"Pinned library version changed: {o.get('version')} -> {r.get('version')}"
+            + (f". It now includes: {r['what']}. Needs review." if flip and r.get("has_fix") else ""),
+            "important" if flip else "info")
     return out
 
 
@@ -323,7 +354,7 @@ def write_feed(changes: list[dict]):
 # --------------------------------------------------------------------- main
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--only", default="tls,code,web,docs")
+    ap.add_argument("--only", default="tls,code,web,docs,watch")
     args = ap.parse_args()
     only = set(args.only.split(","))
 
@@ -382,6 +413,18 @@ def main():
             r["checked"] = TODAY
             log("doc ", t["id"], r.get("keywords") or r.get("error"))
             cur["docs"].append(r)
+
+    if "watch" in only:
+        cur["watch"] = []
+        old_watch = {r["id"]: r for r in prev.get("watch", [])}
+        for t in CONFIG.get("watch_targets", []):
+            r = watch_scan(t)
+            if not r.get("ok") and t["id"] in old_watch and old_watch[t["id"]].get("ok"):
+                r = {**old_watch[t["id"]], "stale": True, "last_error": r.get("error")}
+            else:
+                r["checked"] = TODAY
+            log("watch", t["id"], r.get("version") or r.get("error"))
+            cur["watch"].append(r)
 
     changes = json.loads(CHANGES.read_text(encoding="utf-8")) if CHANGES.exists() else []
     new = diff(prev, cur) if prev else [{
