@@ -59,7 +59,7 @@
       "id": "L7",
       "name": "Device linking",
       "group": "auth",
-      "question": "Is adding a new device (QR or code linking) authenticated with post-quantum crypto?",
+      "question": "Is adding a new device authenticated with post-quantum crypto? (Whether a recording of it can be opened later is shown separately.)",
       "attacker": "Two different attackers: one who records a linking session today, and an active one who links a rogue device later.",
       "when": "Harvest now, decrypt later if secret keys are sent to the new device; otherwise future only.",
       "gain": "Long-term keys or history sent to the new device, or a rogue device on the account."
@@ -306,6 +306,14 @@
     "analysis": {
       "title": "This tracker's matched client-server analysis (data/analysis.json)",
       "url": "https://shahidur60.github.io/e2ee-pq-tracker/data/analysis.json"
+    },
+    "apple-pq3-blog": {
+      "title": "iMessage with PQ3 (Apple Security Research, Feb 2024)",
+      "url": "https://security.apple.com/blog/imessage-pq3/"
+    },
+    "linking": {
+      "title": "This tracker's device-linking analysis, by attacker (data/linking.json)",
+      "url": "https://shahidur60.github.io/e2ee-pq-tracker/data/linking.json"
     }
   },
   "apps": [
@@ -333,12 +341,13 @@
         "L2": {
           "status": "claimed",
           "evidence": "claimed",
-          "note": "Meta announced on Dec 21, 2026 that hybrid post-quantum protection has begun rolling out in WhatsApp's end-to-end encryption, starting with one-to-one messages on mobile and web. It does not say which users, versions or regions have it. The v10 whitepaper (Oct 30, 2026) still describes session setup as Curve25519 only (p.14). In our lab the Android APK gained the code names X-Wing and Triple Ratchet in version 2.27.1.70, first seen Dec 18. We have not yet verified it between two real accounts.",
+          "note": "Meta announced on Dec 21, 2026 that hybrid post-quantum protection has begun rolling out in WhatsApp's end-to-end encryption, starting with one-to-one messages on mobile and web. It does not say which users, versions or regions have it. The v10 whitepaper (Oct 30, 2026) still describes session setup as Curve25519 only (p.14). In our lab the Android APK gained the code names X-Wing and Triple Ratchet in version 2.27.1.70, first seen Dec 18. We have not yet verified it between two real accounts. On Dec 22, 2026 the scripts of the web client (web.whatsapp.com, 9 scripts) contained the names PQXDH (19 times) and ML-KEM or Kyber (164 times): the code is shipped, which does not prove it is switched on for every user. Before that date our web scan read only the landing page, which carried those names on 2 of 16 days (Dec 12 and Dec 20).",
           "quote": "begun rolling out hybrid post-quantum protection in WhatsApp",
           "sources": [
             "meta-pq-2026-12",
             "wa-wp",
-            "lab"
+            "lab",
+            "analysis"
           ]
         },
         "L3": {
@@ -376,9 +385,10 @@
         "L7": {
           "status": "classical",
           "evidence": "documented",
-          "note": "Account and Device Signatures are Curve25519 signatures; the 8-character code option uses Curve25519 ECDH (pp.4-10).",
+          "note": "Account and Device Signatures are Curve25519 signatures; the 8-character code option uses Curve25519 ECDH (pp.4-10). If recorded today: Linking itself moves no secret. But the chat history copied to the new device right after is protected only by old-style keys, so the service could open a recording of it later. This follows the v10 whitepaper; it may change with the post-quantum rollout Meta announced on Dec 21, 2026.",
           "sources": [
-            "wa-wp"
+            "wa-wp",
+            "linking"
           ],
           "quote": "The primary generates an Account Signature for the companion"
         },
@@ -464,11 +474,12 @@
         "L7": {
           "status": "classical",
           "evidence": "code",
-          "note": "The Signal apps link a device by encrypting the provisioning message with a key from an X25519 shared secret (HKDF, then AES-256-CBC and HMAC-SHA256), with no KEM step. That message carries the account's identity private key and backup keys. A fix is written but not yet in the apps: libsignal v0.110.0 (Dec 18, 2026) adds provisioning v2, HPKE with the hybrid MLKEM1024-P384 KEM. On Dec 22, 2026 Signal-Android pinned libsignal 0.109.2 and Signal-Desktop 0.109.3, both older than the fix. The daily scan watches those version pins.",
+          "note": "The Signal apps link a device with provisioning version 1: an X25519 exchange, then HKDF, AES-256-CBC and HMAC-SHA256. Authentication of the new device rests on classical keys. Version 2 (libsignal 0.110.0, Dec 18, 2026) uses HPKE with the hybrid MLKEM1024-P384 KEM and a secret in the QR code; on Dec 22, 2026 Signal-Android pinned libsignal 0.109.2 and Signal-Desktop 0.109.3, both older. The daily scan watches those pins. If recorded today: A recording of today's linking stays closed to the network and to Signal's server, even with a quantum computer. Only someone who also photographed the QR code could open it. The protection comes from the QR code, not from post-quantum cryptography; Signal's new version 2 (libsignal 0.110.0, not yet in the apps) adds ML-KEM-1024 and a secret in the QR code.",
           "quote": "/// Computes the X25519 shared secret between `sk` and `pk`. Also returns whether the exchange was contributory, i.e.,\n/// whether the shared secret is nonzero.\nfn diffie_hellman(sk: &curve::PrivateKey, pk: &curve::PublicKey) -> ([u8; 32], bool) {",
           "sources": [
+            "signal-libsignal-pq-provisioning",
             "signal-libsignal-rust-provisioning-src-lib-rs",
-            "signal-libsignal-pq-provisioning"
+            "linking"
           ]
         },
         "L8": {
@@ -516,11 +527,12 @@
           ]
         },
         "L3": {
-          "status": "claimed",
-          "evidence": "claimed",
-          "note": "PQ3 is described by Apple as including periodic post-quantum rekeying (Apple Security Blog); not yet verified by us.",
+          "status": "pq",
+          "evidence": "documented",
+          "note": "Apple's PQ3 design adds a periodic Kyber-768 rekeying step to the ratchet: about every 50 messages at launch, and at least once every 7 days. This is Apple's published design, not something we measured; the lab has no Apple device.",
+          "quote": "PQ3 employs a hybrid design that combines Elliptic Curve cryptography with post-quantum encryption both during the initial key establishment and during rekeying",
           "sources": [
-            "apple-psg"
+            "apple-pq3-blog"
           ]
         },
         "L4": {
@@ -553,10 +565,11 @@
         "L7": {
           "status": "classical",
           "evidence": "documented",
-          "note": "A new device makes its own keys and signs them with the account-level ECDSA key, which reaches it through iCloud Keychain (itself recovered through classical HSM escrow).",
+          "note": "A new device makes its own keys and signs them with the account-level ECDSA key, which reaches it through iCloud Keychain (itself recovered through classical HSM escrow). If recorded today: Each device makes its own message keys, so those are never sent. Whether synced keychain items could be opened later is not documented by Apple.",
           "quote": "Each device uses the synchronized account key to sign its iMessage public keys.",
           "sources": [
-            "imessage-apple-security-research-imessage-contact"
+            "imessage-apple-security-research-imessage-contact",
+            "linking"
           ]
         },
         "L8": {
@@ -639,10 +652,11 @@
         "L7": {
           "status": "classical",
           "evidence": "documented",
-          "note": "Messenger has no QR linking. Each new device registers its own Curve25519 identity key and then enrolls in Labyrinth. Labyrinth device keys sign with XEdDSA (classical), and Meta states some enrollment flows use non-PQ cryptography.",
+          "note": "Each device registers its own Curve25519 identity key. To read stored history, a new device also enrolls in Labyrinth, which sends it an epoch root key. Labyrinth device keys sign with XEdDSA (classical), and Meta states some enrollment flows are not post-quantum safe. If recorded today: By Meta's own statement, a recording of some ways of adding a device could later reveal a key to stored message history.",
           "quote": "Messenger supports several enrollment flows, and some of them currently use cryptography that is not post-quantum safe.",
           "sources": [
-            "messenger-the-labyrinth-encrypted-message-storage-"
+            "messenger-the-labyrinth-encrypted-message-storage-",
+            "linking"
           ]
         },
         "L8": {
@@ -723,10 +737,11 @@
         "L7": {
           "status": "partial",
           "evidence": "documented",
-          "note": "QR pairing for Messages for web carries only a symmetric key in the QR code, then AES256-CTR with HMAC-SHA256 (paper p.9), which is quantum-safe. The newer Google-account pairing with emoji confirmation has no published crypto.",
+          "note": "QR pairing for Messages for web carries only a symmetric key in the QR code, then AES256-CTR with HMAC-SHA256 (paper p.9), which is quantum-safe. The newer Google-account pairing with emoji confirmation has no published crypto. If recorded today: For the documented QR pairing, a recording stays closed because the keys are only in the QR code. The newer sign-in pairing is undocumented.",
           "quote": "The QR code contains a 256-bit symmetric encryption key and a 256-bit authentication key.",
           "sources": [
-            "gmsg-wp"
+            "gmsg-wp",
+            "linking"
           ]
         },
         "L8": {
@@ -890,10 +905,11 @@
         "L7": {
           "status": "classical",
           "evidence": "documented",
-          "note": "Linking a device uses a QR-shared key plus an ephemeral X25519 exchange to deliver the device group key (p.13-15). X25519 is classical.",
+          "note": "Linking a device uses a QR-shared key plus an ephemeral X25519 exchange to deliver the device group key (p.13-15). X25519 is classical. If recorded today: A recording stays closed: the QR code carries a strong secret key that never crosses the network.",
           "quote": "Both devices additionally sample an ephemeral transport X25519 public/private key pair ETK.",
           "sources": [
-            "threema-threema-cryptography-whitepaper-june-202"
+            "threema-threema-cryptography-whitepaper-june-202",
+            "linking"
           ]
         },
         "L8": {
@@ -969,10 +985,11 @@
         "L7": {
           "status": "classical",
           "evidence": "documented",
-          "note": "A new device is trusted when the user's Ed25519 self-signing key signs it after classical QR or emoji verification.",
+          "note": "A new device is trusted when the user's Ed25519 self-signing key signs it after classical QR or emoji verification. If recorded today: With the usual verification flow, a homeserver that records the exchange could later open it and reach the backed-up message history. Typing the recovery key instead is safe, because that path uses only symmetric keys.",
           "quote": "a self-signing key (SSK) that signs the user’s own device keys.",
           "sources": [
-            "element-matrix-client-server-api-v1-16-key-backu"
+            "element-matrix-client-server-api-v1-16-key-backu",
+            "linking"
           ]
         },
         "L8": {
@@ -1052,10 +1069,11 @@
         "L7": {
           "status": "partial",
           "evidence": "code",
-          "note": "The 'Use from desktop' remote-control protocol (XRCP) derives each session secret from both X25519 DH and an sntrup761 KEM (code: RemoteControl/Client.hs uses sntrup761Enc/Dec), and encrypts commands with it inside TLS. Long-term identities (Ed25519, TLS CA certs) and the TLS layer are classical. There is no true multi-device: one database must not run on two devices.",
+          "note": "The 'Use from desktop' remote-control protocol (XRCP) derives each session secret from both X25519 DH and an sntrup761 KEM (code: RemoteControl/Client.hs uses sntrup761Enc/Dec), and encrypts commands with it inside TLS. Long-term identities (Ed25519, TLS CA certs) and the TLS layer are classical. There is no true multi-device: one database must not run on two devices. If recorded today: A recording stays closed because of real post-quantum cryptography. This is the only app where that is the reason.",
           "quote": "sessionSecret(n) = sha3-256(dhSecret(n) || kemSecret(n)) // to encrypt session n data, incl. controller hello",
           "sources": [
-            "simplex-simplexmq-xrcp-remote-control-protocol"
+            "simplex-simplexmq-xrcp-remote-control-protocol",
+            "linking"
           ]
         },
         "L8": {
@@ -1134,10 +1152,11 @@
         "L7": {
           "status": "classical",
           "evidence": "documented",
-          "note": "A new device registers as a new client with fresh classical identity keys, authorised by account login; existing devices are notified (p.9, p.17).",
+          "note": "A new device registers as a new client with fresh classical identity keys, authorised by account login; existing devices are notified (p.9, p.17). If recorded today: Nothing secret is sent, so there is nothing to record.",
           "quote": "When a new client is registered with an account, all existing clients of the same account are notified of that event.",
           "sources": [
-            "wire-wire-security-whitepaper-may-2025-p-14"
+            "wire-wire-security-whitepaper-may-2025-p-14",
+            "linking"
           ]
         },
         "L8": {
@@ -1216,10 +1235,11 @@
         "L7": {
           "status": "classical",
           "evidence": "documented",
-          "note": "In the released app, adding a device means entering the same recovery password (the long-term private key). All devices then share one classical account key. A V2 device-group design with ML-KEM-768 device keys and both-device confirmation is in development and not released.",
+          "note": "In the released app, adding a device means entering the same recovery password (the long-term private key). All devices then share one classical account key. A V2 device-group design with ML-KEM-768 device keys and both-device confirmation is in development and not released. If recorded today: Nothing is sent, so there is nothing to record. The recovery password itself is the whole account.",
           "quote": "Using your recovery password, you can restore your Session Account ID on any device with Session installed.",
           "sources": [
-            "session-session-faq"
+            "session-session-faq",
+            "linking"
           ]
         },
         "L8": {
@@ -1304,10 +1324,11 @@
         "L7": {
           "status": "classical",
           "evidence": "documented",
-          "note": "Linking a secondary device: a QR code carries an ephemeral Curve25519 public key, and the primary sends the private ID key encrypted under a Curve25519 DH secret (p.6).",
+          "note": "Linking a secondary device: a QR code carries an ephemeral Curve25519 public key, and the primary sends the private ID key encrypted under a Curve25519 DH secret (p.6). If recorded today: Probably closed to the network and the server, but it cannot be confirmed from public documents.",
           "quote": "The primary device also generates a 256-bit Curve-25519 key-pair and performs DH calculation with the public key from the QR.",
           "sources": [
-            "viber-viber-encryption-overview"
+            "viber-viber-encryption-overview",
+            "linking"
           ]
         },
         "L8": {
@@ -1392,10 +1413,11 @@
         "L7": {
           "status": "classical",
           "evidence": "documented",
-          "note": "DAVE does not link devices: each device has its own ECDSA P-256 key pair and joins calls as its own MLS member.",
+          "note": "DAVE does not link devices: each device has its own ECDSA P-256 key pair and joins calls as its own MLS member. If recorded today: Nothing secret is sent, so there is nothing to record.",
           "quote": "Each device generates its own key pair, and there is no synchronization of private keys between a user’s devices.",
           "sources": [
-            "discord-discord-blog-meet-dave"
+            "discord-discord-blog-meet-dave",
+            "linking"
           ]
         },
         "L8": {

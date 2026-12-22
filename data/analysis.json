@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-22T17:40:21+00:00",
+ "generated": "2026-12-22T17:46:51+00:00",
  "lab_days": [
   "2026-12-07",
   "2026-12-08",
@@ -394,6 +394,49 @@
     "class_agreement_within_version": 1.0,
     "host_set_jaccard_mean": 1.0
    }
+  }
+ },
+ "web_clients": {
+  "whatsapp": {
+   "days": 16,
+   "days_with_pq_names": 2,
+   "first_day_with_pq_names": "2026-12-12",
+   "pq_days": [
+    {
+     "day": "2026-12-12",
+     "hits": {
+      "ML-KEM/Kyber": 21,
+      "PQXDH": 22
+     },
+     "scripts": 0
+    },
+    {
+     "day": "2026-12-20",
+     "hits": {
+      "ML-KEM/Kyber": 34,
+      "PQXDH": 35
+     },
+     "scripts": 0
+    }
+   ]
+  },
+  "element": {
+   "days": 16,
+   "days_with_pq_names": 0,
+   "first_day_with_pq_names": null,
+   "pq_days": []
+  },
+  "telegram": {
+   "days": 16,
+   "days_with_pq_names": 0,
+   "first_day_with_pq_names": null,
+   "pq_days": []
+  },
+  "wire": {
+   "days": 16,
+   "days_with_pq_names": 0,
+   "first_day_with_pq_names": null,
+   "pq_days": []
   }
  },
  "code_vs_behaviour": {

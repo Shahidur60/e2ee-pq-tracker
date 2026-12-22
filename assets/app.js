@@ -13,9 +13,9 @@
   });
   syncTheme();
 
-  const [appsData, libsData, scan, changes, history, lab, analysis] = await Promise.all([
+  const [appsData, libsData, scan, changes, history, lab, analysis, linking] = await Promise.all([
     load("data/apps.json"), load("data/libraries.json"), load("data/scans/latest.json"), load("data/changes.json"), load("data/history.json"),
-    load("data/lab/latest.json"), load("data/analysis.json"),
+    load("data/lab/latest.json"), load("data/analysis.json"), load("data/linking.json"),
   ]);
   if (!appsData) { document.getElementById("lead").textContent = "Could not load tracker data."; return; }
 
@@ -124,16 +124,15 @@
       detail: `The hash is not the weak point: a quantum computer does not break SHA-512. The weak point is what gets hashed, the classical identity public key. An attacker who derives the matching private key (Shor's algorithm) can act as that user with the same public key, so the code is unchanged and still matches.`,
       href: "#apps", link: `See the “${esc(lname("L6"))}” column` },
     (() => {
-      const sigWatch = ((scan && scan.watch) || []).filter((w) => w.app === "signal" && w.ok);
-      const shipped = sigWatch.length && sigWatch.every((w) => w.has_fix);
-      return { tone: "bad", stat: `${cnt("L7", "pq")} of ${apps.length}`, unit: "apps add a new device in a fully quantum-safe way",
-        title: "Adding a new phone or laptop is a weak spot.",
-        text: `When you add a device, the app often sends your secret keys to it. No app fully protects that step yet, not even Signal. ` +
-          (shipped ? `Signal's fix has now reached its apps; we are checking that it is switched on.` : `Signal has written a fix, but it is not in the app yet.`),
-        detail: `${cnt("L7", "partial")} apps are partly post-quantum, ${cnt("L7", "classical")} use classical keys only, and ${cnt("L7", "none")} do not offer linking. ` +
-          `Signal protects linking with classical X25519; the fix is libsignal 0.110.0 (Dec 18, 2026)` +
-          (sigWatch.length ? `, while ${sigWatch.map((w) => `${esc(w.client)} pins ${esc(w.version)}`).join(" and ")}.` : `.`),
-        href: "#apps", link: `See the “${esc(lname("L7"))}” column` };
+      const la = (linking && linking.apps) || {}, ids = Object.keys(la);
+      if (!ids.length) return null;
+      const c = (v) => ids.filter((id) => la[id].server === v).length;
+      return { tone: "warn", stat: `${c("can")} of ${ids.length}`, unit: "apps where a recording of adding a device could be opened later by the service",
+        title: "Adding a device: the QR code protects more than the cryptography does.",
+        text: `Adding a phone or laptop often sends secret keys or old chats to it. In ${c("can")} apps the service could open a recording of that later with a quantum computer. In ${c("cannot")} apps it stays closed, because a secret travels only in the QR code. No app checks the new device in a quantum-safe way.`,
+        detail: `${c("nothing")} apps send nothing secret, and ${c("unknown")} do not document enough to tell. Signal's linking uses classical X25519, yet a recording cannot be opened by the network or the server, because the new device's public key is only in the QR code. ` +
+          `Authentication of the new device is classical in every app (${cnt("L7", "pq")} of ${apps.length} post-quantum), which matters only against an attacker who has a quantum computer at the time.`,
+        href: "#link-chart", link: "See each app" };
     })(),
     (() => {
       const mig = ((analysis && analysis.transitions) || []).filter((t) => t.kind === "migration");
@@ -289,6 +288,19 @@
       lg, body,
       `<table class="plain"><thead><tr><th>App (${esc(M.latest_day)})</th><th>${MN.negotiated}</th><th>${MN.app_gap}</th><th>${MN.server_gap}</th><th>${MN.classical}</th><th>${MN.unmatched}</th></tr></thead><tbody>${trs}` +
       `<tr><td><strong>All ${nd} days</strong></td><td>${all.negotiated}</td><td>${all.app_gap}</td><td>${all.server_gap}</td><td>${all.classical}</td><td>${all.unmatched}</td></tr></tbody></table>`);
+  }
+
+  // Device linking, by attacker.
+  if (linking && linking.apps && $("link-chart")) {
+    const LG = linking.legend, K = { cannot: "pq", can: "classical", nothing: "none", unknown: "unknown", no_extra: "none", code_is_key: "partial" };
+    const chipL = (v) => `<span class="chip s-${{ pq: "pq", classical: "classical", none: "none", unknown: "unknown", partial: "partial" }[K[v]]}">${esc(LG[v] || v)}</span>`;
+    const rows = apps.filter((a) => linking.apps[a.id]).map((a) => { const v = linking.apps[a.id];
+      return `<tr><td><button class="pill-btn" data-app="${esc(a.id)}" data-layer="L7">${esc(short(a))}</button></td><td>${esc(v.moves)}</td><td>${chipL(v.network)}</td><td>${chipL(v.server)}</td><td>${chipL(v.with_code)}</td>` +
+        `<td>${esc(v.basis)}${v.sources && v.sources.length ? ` <span class="muted small">${v.sources.slice(0, 3).map((x, i) => `<a href="${esc(x.url)}" title="${esc(x.quote)}">[${i + 1}]</a>`).join(" ")}</span>` : ""}</td></tr>`; }).join("");
+    $("link-chart").innerHTML = `<h3>Adding a device: what could a recording reveal later?</h3>` +
+      `<p class="subtitle">${esc(linking.question)} Three attackers: someone on the network, the service that relays the messages, and someone who also saw the QR code or link code.</p>` +
+      `<div class="table-scroll"><table class="plain linkt"><thead><tr><th>App</th><th>What is sent to the new device</th><th>Network</th><th>Service</th><th>Also saw the code</th><th>Why</th></tr></thead><tbody>${rows}</tbody></table></div>` +
+      `<p class="muted small">${esc(linking.note)} Assessed on ${esc(linking.generated)} from each vendor's published documents and source code; hover a source number for the quoted text.</p>`;
   }
 
   // Chart 4: one row per app, one square per day. Shows when an app changed.

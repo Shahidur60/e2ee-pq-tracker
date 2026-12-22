@@ -289,3 +289,5 @@ main > section { scroll-margin-top: 12px; }
 .tl-c.k-pq { background: var(--st-good); } .tl-c.k-partial { background: var(--st-warn); color: #0b0b0b; } .tl-c.k-classical { background: var(--st-crit); }
 .tl-c.k-unknown { background: var(--st-none); } .tl-x { background: none; border: 1px dashed var(--viz-axis); }
 .tl-m { outline: 3px solid var(--viz-ink); outline-offset: 1px; }
+
+.linkt td { vertical-align: top; font-size: .88rem; } .linkt .chip { white-space: nowrap; }

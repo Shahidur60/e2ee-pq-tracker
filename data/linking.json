@@ -1,0 +1,350 @@
+{
+ "generated": "2026-12-22",
+ "question": "If someone records a device being added today and later has a quantum computer that breaks elliptic-curve cryptography, what can they open?",
+ "legend": {
+  "cannot": "Stays closed",
+  "can": "Can be opened later",
+  "nothing": "Nothing secret is sent",
+  "unknown": "Not documented",
+  "no_extra": "Adds nothing",
+  "code_is_key": "The code is the key"
+ },
+ "note": "Passive recording only. Authentication of the new device is a separate question: it relies on classical keys in every app, so an attacker who has a quantum computer at the time of the attack could add or impersonate a device.",
+ "apps": {
+  "signal": {
+   "moves": "Identity private keys, the backup root key (account entropy pool) and history-transfer key",
+   "network": "cannot",
+   "server": "cannot",
+   "with_code": "can",
+   "basis": "The new device's public key appears only in the QR code and is never sent to the server, so a recording is missing one input of the key exchange.",
+   "plain": "A recording of today's linking stays closed to the network and to Signal's server, even with a quantum computer. Only someone who also photographed the QR code could open it. The protection comes from the QR code, not from post-quantum cryptography; Signal's new version 2 (libsignal 0.110.0, not yet in the apps) adds ML-KEM-1024 and a secret in the QR code.",
+   "sources": [
+    {
+     "claim": "v1 secondary keeps one X25519 keypair; its public key is what goes in the QR code",
+     "url": "https://github.com/signalapp/libsignal/blob/v0.109.1/rust/provisioning/src/lib.rs#L100",
+     "quote": "This is what the secondary puts in its provisioning QR code."
+    },
+    {
+     "claim": "v1 envelope (what the server relays) carries the PRIMARY's ephemeral public key plus the body; it does not carry the secondary's key",
+     "url": "https://github.com/signalapp/libsignal/blob/v0.109.1/rust/provisioning/src/lib.rs#L238",
+     "quote": "public_key: Some(serialize_public_key(&eph_keys.public_key).to_vec()),"
+    },
+    {
+     "claim": "ProvisionMessage contains the account entropy pool",
+     "url": "https://github.com/signalapp/Signal-Desktop/blob/2ad75a9dd52da7ff64b042232400183c406ed4a3/protos/DeviceMessages.proto#L38",
+     "quote": "optional string accountEntropyPool = 15;"
+    },
+    {
+     "claim": "Server (v1 WebSocket flow): server only assigns a provisioning address; the public key is shown in the QR, not given to the server",
+     "url": "https://github.com/signalapp/Signal-Server/blob/6bfe101c7d9548995cde436e4c689a349d477f7b/service/src/main/java/org/whispersystems/textsecuregcm/websocket/ProvisioningConnectListener.java#L39",
+     "quote": "device generally displays the provisioning address (and a public key) as a QR code. After that, the primary device"
+    },
+    {
+     "claim": "v2: the secondary's public key is UPLOADED to the server (unlike v1)",
+     "url": "https://github.com/signalapp/libsignal/blob/8e12b1526f34313ca1d5a59dcea355e47caecde8/rust/provisioning/src/v2.rs#L158",
+     "quote": "/// `RegistrationProvisionMessage` to. This is what the secondary uploads to the server."
+    },
+    {
+     "claim": "v2: QR carries a 32-byte pre-shared key that is mixed into HPKE (PSK mode)",
+     "url": "https://github.com/signalapp/libsignal/blob/8e12b1526f34313ca1d5a59dcea355e47caecde8/rust/provisioning/src/v2.rs#L171",
+     "quote": "/// The preshared key that the primary should use when encrypting its payload. The secondary puts this in its"
+    }
+   ]
+  },
+  "whatsapp": {
+   "moves": "No keys during linking. Recent chat history and app-state keys are copied to the new device afterwards",
+   "network": "can",
+   "server": "can",
+   "with_code": "no_extra",
+   "basis": "Nothing secret is in the linking step. The history copy uses ordinary Curve25519-only sessions whose public keys the server holds.",
+   "plain": "Linking itself moves no secret. But the chat history copied to the new device right after is protected only by old-style keys, so the service could open a recording of it later. This follows the v10 whitepaper; it may change with the post-quantum rollout Meta announced on Dec 21, 2026.",
+   "sources": [
+    {
+     "claim": "QR flow: QR shows companion public identity key plus a Linking Secret Key that never reaches the server",
+     "url": "https://www.whatsapp.com/security/WhatsApp-Security-Whitepaper.pdf",
+     "quote": "generated ephemeral Linking Secret Key (Lcompanion) in a linking QR code. Lcompanion is never sent to WhatsApp server."
+    },
+    {
+     "claim": "Linking Secret Key is an HMAC (authentication) key, not an encryption key",
+     "url": "https://www.whatsapp.com/security/WhatsApp-Security-Whitepaper.pdf",
+     "quote": "primary device, used to verify an HMAC of the linking payload received from a primary device."
+    },
+    {
+     "claim": "What the primary sends at linking: metadata, PUBLIC identity key, a signature (no private key)",
+     "url": "https://www.whatsapp.com/security/WhatsApp-Security-Whitepaper.pdf",
+     "quote": "The primary serializes the Linking Data (Ldata) containing Lmetadata, Iprimary and Asignature."
+    },
+    {
+     "claim": "History bundles use the attachment mechanism: bundle key travels in a normal pairwise-encrypted message",
+     "url": "https://www.whatsapp.com/security/WhatsApp-Security-Whitepaper.pdf",
+     "quote": "The sender transmits a normal encrypted message to the recipient that contains the encryption key, the HMAC key, a SHA256 hash of the encrypted blob, and a pointer to the blob in the blob store."
+    },
+    {
+     "claim": "Pairwise session setup is Curve25519-only (four ECDH values, no post-quantum KEM in the document)",
+     "url": "https://www.whatsapp.com/security/WhatsApp-Security-Whitepaper.pdf",
+     "quote": "ECDH(Einitiator, Srecipient) || ECDH(Einitiator, Orecipient). If there is no One Time Pre Key, the final ECDH is omitted."
+    }
+   ]
+  },
+  "viber": {
+   "moves": "The account's private identity key",
+   "network": "unknown",
+   "server": "unknown",
+   "with_code": "can",
+   "basis": "As described, the new device's public key is only in the QR code, like Signal. The only public document dates from 2018 and the app is closed source, so this cannot be confirmed.",
+   "plain": "Probably closed to the network and the server, but it cannot be confirmed from public documents.",
+   "sources": [
+    {
+     "claim": "Private ID key is shared with secondary devices",
+     "url": "https://web.archive.org/web/20261207214929/https://www.viber.com/app/uploads/viber-encryption-overview.pdf",
+     "quote": "The authentication is accomplished by sharing the private ID Key between all devices of the same account."
+    },
+    {
+     "claim": "QR contains UDID and the secondary's ephemeral public key (no symmetric secret is mentioned)",
+     "url": "https://web.archive.org/web/20261207214929/https://www.viber.com/app/uploads/viber-encryption-overview.pdf",
+     "quote": "plus the public part of the ephemeral key pair."
+    },
+    {
+     "claim": "Primary sends ciphertext and ITS ephemeral public key through Viber servers",
+     "url": "https://web.archive.org/web/20261207214929/https://www.viber.com/app/uploads/viber-encryption-overview.pdf",
+     "quote": "The primary then encrypts its own private ID key with this secret and sends it and the public part of the ephemeral key through the Viber servers to the target device, identified by its UDID as read from the QR code."
+    }
+   ]
+  },
+  "threema": {
+   "moves": "The private key of the Threema ID, the device group key, and optionally history",
+   "network": "cannot",
+   "server": "cannot",
+   "with_code": "can",
+   "basis": "A 256-bit secret key in the QR code encrypts the handshake and is mixed into the session key.",
+   "plain": "A recording stays closed: the QR code carries a strong secret key that never crosses the network.",
+   "sources": [
+    {
+     "claim": "AK is shared only via QR code",
+     "url": "https://threema.com/press-files/2_documentation/cryptography_whitepaper.pdf",
+     "quote": "shares it with the responder device via QR code that must be scanned."
+    },
+    {
+     "claim": "Spec: transport key input is AK concatenated with the X25519 result (AK is mixed in)",
+     "url": "https://github.com/threema-ch/threema-android/blob/991a8e16e6355eb5f11f4eb64df224337b1871a4/domain/libthreema/threema-protocols/src/md-d2d-rendezvous.proto#L49",
+     "quote": "//        || X25519HSalsa20(<local.ETK>.secret, <remote.ETK>.public)"
+    },
+    {
+     "claim": "Spec: the Hello carrying the ephemeral public key is itself encrypted under the AK-derived key",
+     "url": "https://github.com/threema-ch/threema-android/blob/991a8e16e6355eb5f11f4eb64df224337b1871a4/domain/libthreema/threema-protocols/src/md-d2d-rendezvous.proto#L300",
+     "quote": "// encrypted by RRD's encryption scheme with RRDAK."
+    }
+   ]
+  },
+  "imessage": {
+   "moves": "A contact-verification signing key and the Messages in iCloud key, through iCloud Keychain",
+   "network": "unknown",
+   "server": "unknown",
+   "with_code": "nothing",
+   "basis": "Apple documents P-384 syncing identities but not the algorithm that wraps each synced item.",
+   "plain": "Each device makes its own message keys, so those are never sent. Whether synced keychain items could be opened later is not documented by Apple.",
+   "sources": [
+    {
+     "claim": "iMessage keys are never synced to other devices",
+     "url": "https://support.apple.com/guide/security/secure-keychain-syncing-sec0a319b35f/web",
+     "quote": "Some keychain items are device specific, such as iMessage keys, and so they need to stay on the device."
+    },
+    {
+     "claim": "Keychain syncing identity is elliptic-curve P-384",
+     "url": "https://support.apple.com/guide/security/secure-keychain-syncing-sec0a319b35f/web",
+     "quote": "The syncing identity consists of asymmetric elliptical keys (using P-384), which are stored in the device’s keychain."
+    },
+    {
+     "claim": "Items are encrypted per circle device (algorithm not named)",
+     "url": "https://support.apple.com/guide/security/secure-keychain-syncing-sec0a319b35f/web",
+     "quote": "Each item that’s synced is encrypted so that it can be decrypted only by a device within the user’s circle of trust; it can’t be decrypted by any other devices or by Apple."
+    },
+    {
+     "claim": "Apple: authentication stays classical, not a harvest-now problem",
+     "url": "https://security.apple.com/blog/imessage-pq3/",
+     "quote": "In other words, these attacks cannot be performed in a Harvest Now, Decrypt Later scenario — they require the existence of a quantum computer capable of performing the attacks contemporaneously with the communication being attacked."
+    }
+   ]
+  },
+  "messenger": {
+   "moves": "Keys that unlock stored message history (Labyrinth epoch root key)",
+   "network": "unknown",
+   "server": "can",
+   "with_code": "can",
+   "basis": "Meta's own whitepaper says some enrollment flows are not post-quantum safe and that a recorded exchange may reveal an epoch root key.",
+   "plain": "By Meta's own statement, a recording of some ways of adding a device could later reveal a key to stored message history.",
+   "sources": [
+    {
+     "claim": "New devices enrol with a recovery code that decrypts a key bundle",
+     "url": "https://engineering.fb.com/wp-content/uploads/2026/05/Minos-Updates-2026-Encrypted-Backups-White-Paper.pdf",
+     "quote": "but rather to decrypt a bundle of keys that can be used for enrolling a new device."
+    },
+    {
+     "claim": "One-time code flow uses CPace",
+     "url": "https://engineering.fb.com/wp-content/uploads/2026/05/Minos-Updates-2026-Encrypted-Backups-White-Paper.pdf",
+     "quote": "Messenger uses the CPace PAKE to generate a shared secret otc_secret between the two"
+    },
+    {
+     "claim": "Meta: some enrollment flows not PQ safe",
+     "url": "https://engineering.fb.com/wp-content/uploads/2026/05/Minos-Updates-2026-Encrypted-Backups-White-Paper.pdf",
+     "quote": "enrollment flows, and some of them currently use cryptography that is not post-quantum safe."
+    },
+    {
+     "claim": "Meta: harvest-now consequence",
+     "url": "https://engineering.fb.com/wp-content/uploads/2026/05/Minos-Updates-2026-Encrypted-Backups-White-Paper.pdf",
+     "quote": "An adversary who can capture and store one such enrollment traffic exchange may be able to"
+    }
+   ]
+  },
+  "google-messages": {
+   "moves": "No keys. Messages for web works through the phone",
+   "network": "cannot",
+   "server": "cannot",
+   "with_code": "can",
+   "basis": "In the documented QR design, two 256-bit secret keys exist only in the QR code. The newer Google-account pairing has no published cryptography.",
+   "plain": "For the documented QR pairing, a recording stays closed because the keys are only in the QR code. The newer sign-in pairing is undocumented.",
+   "sources": [
+    {
+     "claim": "QR carries the symmetric keys",
+     "url": "https://www.gstatic.com/messages/papers/messages_e2ee.pdf",
+     "quote": "encoded in a QR code. The QR code contains a 256-bit symmetric encryption key and a 256-bit"
+    },
+    {
+     "claim": "Link cipher",
+     "url": "https://www.gstatic.com/messages/papers/messages_e2ee.pdf",
+     "quote": "Messages between the web client and phone are encrypted using AES256-CTR with a random 128-bit"
+    },
+    {
+     "claim": "Current help page: Google Account pairing",
+     "url": "https://support.google.com/messages/answer/7611075?hl=en",
+     "quote": "Sign in to Google Messages for web with the same Google Account that you chose on your phone."
+    }
+   ]
+  },
+  "wire": {
+   "moves": "Nothing. The new device makes its own keys",
+   "network": "nothing",
+   "server": "nothing",
+   "with_code": "nothing",
+   "basis": "Only public keys are uploaded when a device registers.",
+   "plain": "Nothing secret is sent, so there is nothing to record.",
+   "sources": [
+    {
+     "claim": "Each client generates its own identity key locally",
+     "url": "https://wire-docs.wire.com/download/Wire+Security+Whitepaper.pdf",
+     "quote": "Every client initially generates some key material which is stored locally:"
+    },
+    {
+     "claim": "Only prekeys and public identity key are uploaded at client registration",
+     "url": "https://wire-docs.wire.com/download/Wire+Security+Whitepaper.pdf",
+     "quote": "bundled with its public identity key ga. These are eventually used by other"
+    },
+    {
+     "claim": "New client authorised by password",
+     "url": "https://wire-docs.wire.com/download/Wire+Security+Whitepaper.pdf",
+     "quote": "authentication with this password, with the exception of the first reg-"
+    }
+   ]
+  },
+  "element": {
+   "moves": "The three cross-signing private keys and the key that unlocks the message backup",
+   "network": "unknown",
+   "server": "can",
+   "with_code": "can",
+   "basis": "Secrets are sent with Olm (Curve25519 only), and the homeserver holds every public key involved. The newer QR login keeps one public key in the QR code only.",
+   "plain": "With the usual verification flow, a homeserver that records the exchange could later open it and reach the backed-up message history. Typing the recovery key instead is safe, because that path uses only symmetric keys.",
+   "sources": [
+    {
+     "claim": "Secret sharing uses Olm",
+     "url": "https://spec.matrix.org/v1.20/client-server-api/",
+     "quote": "share the secret will reply with an m.secret.send event, encrypted using olm."
+    },
+    {
+     "claim": "Olm is Curve25519",
+     "url": "https://spec.matrix.org/v1.20/client-server-api/",
+     "quote": "Curve25519 for the initial key agreement."
+    },
+    {
+     "claim": "Secrets pass through the server and must be encrypted",
+     "url": "https://spec.matrix.org/v1.20/client-server-api/",
+     "quote": "to other authorised clients, but that the server should not be able to see, so the information must be encrypted as it passes through the server."
+    },
+    {
+     "claim": "QR contains the public key Gp",
+     "url": "https://github.com/matrix-org/matrix-spec-proposals/blob/e0a9359671ada422a37fd73515dd3c76800e80cf/proposals/4388-secure-qr-channel.md#L706",
+     "quote": "- Its public key **Gp**"
+    },
+    {
+     "claim": "Session created with empty payload, so Gp is not on the network",
+     "url": "https://github.com/matrix-org/matrix-spec-proposals/blob/e0a9359671ada422a37fd73515dd3c76800e80cf/proposals/4388-secure-qr-channel.md#L722",
+     "quote": "Device G created the session with an empty payload in step 2, the `data` returned is expected to be empty. If it is"
+    }
+   ]
+  },
+  "session": {
+   "moves": "Nothing on the network. The user types the recovery password on the new device",
+   "network": "nothing",
+   "server": "nothing",
+   "with_code": "code_is_key",
+   "basis": "There is no linking exchange. Every device shares the one account key.",
+   "plain": "Nothing is sent, so there is nothing to record. The recovery password itself is the whole account.",
+   "sources": [
+    {
+     "claim": "Recovery password is the mnemonic seed",
+     "url": "https://getsession.org/faq",
+     "quote": "which can be used to restore your existing Account ID to a new device."
+    },
+    {
+     "claim": "Linking = typing the recovery password",
+     "url": "https://getsession.org/faq",
+     "quote": "Enter your recovery password and choose your display name if one had not been previously set."
+    }
+   ]
+  },
+  "simplex": {
+   "moves": "Nothing long-term. The desktop remote-controls the phone over the local network",
+   "network": "cannot",
+   "server": "nothing",
+   "with_code": "cannot",
+   "basis": "The session key mixes X25519 with the post-quantum sntrup761 KEM.",
+   "plain": "A recording stays closed because of real post-quantum cryptography. This is the only app where that is the reason.",
+   "sources": [
+    {
+     "claim": "Remote control, not replication",
+     "url": "https://github.com/simplex-chat/simplexmq/blob/30d3edf0e272c2da0af64f83dce9b7d53a5f1eb2/protocol/xrcp.md#L19",
+     "quote": "The SimpleX Remote Control Protocol is a client-server protocol designed to transform application UIs into thin clients, enabling remote control from another device."
+    },
+    {
+     "claim": "Hybrid secret construction",
+     "url": "https://github.com/simplex-chat/simplexmq/blob/30d3edf0e272c2da0af64f83dce9b7d53a5f1eb2/protocol/xrcp.md#L257",
+     "quote": "sessionSecret(1) = sha3-256(dhSecret(1) || kemSecret(1)) // to encrypt session 1 data, incl. controller hello"
+    },
+    {
+     "claim": "KEM is sntrup761 (source code)",
+     "url": "https://github.com/simplex-chat/simplexmq/blob/30d3edf0e272c2da0af64f83dce9b7d53a5f1eb2/src/Simplex/RemoteControl/Client.hs#L226",
+     "quote": "(kemCiphertext, kemSharedKey) <- liftIO $ sntrup761Enc drg kemPubKey"
+    }
+   ]
+  },
+  "discord": {
+   "moves": "Nothing. Each device has its own key, and only calls are end-to-end encrypted",
+   "network": "nothing",
+   "server": "nothing",
+   "with_code": "nothing",
+   "basis": "Only a public key is uploaded.",
+   "plain": "Nothing secret is sent, so there is nothing to record.",
+   "sources": [
+    {
+     "claim": "Ciphersuite is P-256 based",
+     "url": "https://github.com/discord/dave-protocol/blob/1b2b706ad4a562ede5c2ef901f9d77f6dbe79446/protocol.md#L142",
+     "quote": "- MLS ciphersuite is DHKEMP256_AES128GCM_SHA256_P256 (MLS ciphersuite 2)"
+    },
+    {
+     "claim": "Signature algorithm",
+     "url": "https://github.com/discord/dave-protocol/blob/1b2b706ad4a562ede5c2ef901f9d77f6dbe79446/protocol.md#L671",
+     "quote": "The signature key algorithm for our chosen MLS ciphersuite is ECDSA P256."
+    }
+   ]
+  }
+ }
+}

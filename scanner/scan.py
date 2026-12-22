@@ -175,10 +175,11 @@ def web_scan(target: dict) -> dict:
         base_host = urllib.parse.urlparse(final).hostname or ""
         root = ".".join(base_host.split(".")[-2:])
         srcs = []
-        for s in re.findall(r"<script[^>]+src=[\"']([^\"']+)", html, re.I):
+        for s in re.findall(r"<script[^>]+src=[\"']([^\"']+)", html, re.I) + re.findall(r"<link[^>]+rel=[\"'](?:modulepreload|preload)[\"'][^>]+href=[\"']([^\"']+\.js[^\"']*)", html, re.I):
             full = urllib.parse.urljoin(final, s)
             h = urllib.parse.urlparse(full).hostname or ""
-            if h.endswith(root) and full not in srcs:
+            # same site, or a script host the vendor serves this client from (listed in config)
+            if (h.endswith(root) or h in target.get("script_hosts", [])) and full not in srcs:
                 srcs.append(full)
         hits = {k: 0 for k in WEB_PATTERNS}
         total = len(body)

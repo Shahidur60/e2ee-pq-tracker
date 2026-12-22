@@ -288,6 +288,17 @@ def main():
     for h, v in infra.items():
         ops[v.get("operator") or "unknown"].add(h)
 
+    # ---- 6. web clients: on which days did the downloaded scripts contain post-quantum names?
+    web = collections.defaultdict(list)
+    for day in scan_days:
+        for w in scans[day].get("web", []):
+            if w.get("ok"):
+                hits = {k: v for k, v in (w.get("hits") or {}).items() if v}
+                web[w.get("app")].append({"day": day, "hits": hits, "scripts": w.get("scripts_scanned")})
+    web_summary = {a: {"days": len(v), "days_with_pq_names": sum(1 for x in v if x["hits"]),
+                       "first_day_with_pq_names": next((x["day"] for x in v if x["hits"]), None),
+                       "pq_days": [x for x in v if x["hits"]]} for a, v in web.items()}
+
     out = {
         "generated": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
         "lab_days": days, "scan_days": scan_days,
@@ -296,6 +307,7 @@ def main():
                              if str(dt.date.fromisoformat(days[0]) + dt.timedelta(days=i)) not in labs],
         "matched": matched, "app_level": app_level, "transitions": transitions,
         "stability": {"overall_class_agreement": stability_overall, "by_app": stability},
+        "web_clients": web_summary,
         "code_vs_behaviour": {"summary": code_summary, "by_app": code},
         "infrastructure": {"hosts": infra, "operators": {k: sorted(v) for k, v in sorted(ops.items())}},
         "timeline": {a: [{"day": d, **{k: per_app_day[(a, d)][k] for k in ("version", "vendor_tls", "pq_offered", "pq_selected", "class")}}

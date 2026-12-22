@@ -36,9 +36,8 @@
     "pq_sig": "dilithium|ml[-_]?dsa|sphincs|slh[-_]?dsa"
   },
   "web_targets": [
-    {"url": "https://web.whatsapp.com/", "app": "whatsapp"},
+    {"url": "https://web.whatsapp.com/", "app": "whatsapp", "script_hosts": ["static.whatsapp.net"]},
     {"url": "https://app.element.io/", "app": "element"},
-    {"url": "https://web.telegram.org/a/", "app": "telegram"},
     {"url": "https://app.wire.com/", "app": "wire"}
   ],
   "doc_targets": [

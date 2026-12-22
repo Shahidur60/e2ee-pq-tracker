@@ -25,19 +25,24 @@ from scan import fetch, html_text, pdf_text  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "data" / "quotes.json"
-LOCAL = {"lab", "analysis"}  # sources that are this tracker's own data
+LOCAL = {"lab", "analysis", "linking"}  # sources that are this tracker's own data
 
 
 def norm(s: str) -> str:
     s = unicodedata.normalize("NFKC", s).lower()
-    s = s.translate(str.maketrans({"‘": "'", "’": "'", "“": '"', "”": '"', "–": "-", "—": "-", "‐": "-", "‑": "-", "\u00ad": ""}))
-    return re.sub(r"\s+", "", s)
+    s = re.sub(r"(?m)^\s*(///?!?|#+|\*+|--+|>+)\s?", "", s)  # comment and quote markers at line starts
+    s = s.translate(str.maketrans({"–": "-", "—": "-", "‐": "-", "‑": "-", "\u00ad": ""}))
+    return re.sub(r"[\s'\"`‘’“”*_]+", "", s)  # spacing, quote marks and markdown emphasis differ between renderings
 
 
 def raw_url(url: str) -> str:
     """GitHub 'blob' pages are rendered by script; read the raw file instead."""
     m = re.match(r"https://github\.com/([^/]+/[^/]+)/blob/([^#?]+)", url)
-    return f"https://raw.githubusercontent.com/{m.group(1)}/{m.group(2)}" if m else url.split("#")[0]
+    if m:
+        return f"https://raw.githubusercontent.com/{m.group(1)}/{m.group(2)}"
+    if "/-/blob/" in url:  # GitLab
+        return url.split("#")[0].replace("/-/blob/", "/-/raw/")
+    return url.split("#")[0]
 
 
 def source_text(url: str, cache: dict) -> str:
@@ -51,6 +56,8 @@ def source_text(url: str, cache: dict) -> str:
                 text = body.decode("utf-8", "replace")
             else:
                 text = html_text(body) + " " + body.decode("utf-8", "replace")  # visible text, then raw markup as a fallback
+            if len(body) < 200:  # an empty answer (for example a bot check) is not a source we read
+                raise ValueError(f"empty response ({len(body)} bytes)")
             cache[u] = norm(text)
         except Exception as e:  # noqa: BLE001
             cache[u] = None
@@ -72,12 +79,22 @@ def main():
             urls = [src[k]["url"] for k in L.get("sources", []) if k in src and k not in LOCAL]
             texts = [(u, source_text(u, cache)) for u in urls]
             # a quote may join two passages with "..." or a line break; every part must be present
-            parts = [norm(p) for p in re.split(r"\.\.\.|…|\n", q) if len(norm(p)) >= 12] or [norm(q)]
+            parts = [norm(p) for p in re.split(r"\.\.\.|…|\n", q) if len(norm(p)) >= 8] or [norm(q)]
             found = next((u for u, t in texts if t and all(p in t for p in parts)), None)
             cell["result"] = "found" if found else ("unreachable" if texts and all(t is None for _, t in texts) else "not_found")
             cell["checked_url"] = found or (urls[0] if urls else None)
             cells.append(cell)
             print(f"{cell['result']:<11} {app['id']} {lid}", file=sys.stderr)
+    # the device-linking table carries its own quoted sources
+    lp = ROOT / "data" / "linking.json"
+    if lp.exists():
+        for app, v in json.loads(lp.read_text(encoding="utf-8"))["apps"].items():
+            for i, sref in enumerate(v.get("sources", [])):
+                t = source_text(sref["url"], cache)
+                parts = [norm(p) for p in re.split(r"\.\.\.|…|\n", sref["quote"]) if len(norm(p)) >= 8] or [norm(sref["quote"])]
+                res = "unreachable" if t is None else ("found" if all(p in t for p in parts) else "not_found")
+                cells.append({"app": app, "layer": f"L7 linking source {i + 1}", "result": res, "checked_url": sref["url"]})
+                print(f"{res:<11} {app} linking {i + 1}", file=sys.stderr)
     count = {}
     for c in cells:
         count[c["result"]] = count.get(c["result"], 0) + 1

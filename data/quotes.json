@@ -1,0 +1,1208 @@
+{
+ "generated": "2026-12-22T17:48:44+00:00",
+ "cells": 155,
+ "summary": {
+  "measured": 4,
+  "found": 122,
+  "no_quote": 21,
+  "unreachable": 7,
+  "not_found": 1
+ },
+ "problems": [
+  {
+   "app": "viber",
+   "layer": "L2",
+   "status": "classical",
+   "evidence": "documented",
+   "result": "unreachable",
+   "checked_url": "https://www.viber.com/app/uploads/viber-encryption-overview.pdf"
+  },
+  {
+   "app": "viber",
+   "layer": "L3",
+   "status": "classical",
+   "evidence": "documented",
+   "result": "unreachable",
+   "checked_url": "https://www.viber.com/app/uploads/viber-encryption-overview.pdf"
+  },
+  {
+   "app": "viber",
+   "layer": "L4",
+   "status": "classical",
+   "evidence": "documented",
+   "result": "unreachable",
+   "checked_url": "https://www.viber.com/en/terms/viber-privacy-policy/"
+  },
+  {
+   "app": "viber",
+   "layer": "L5",
+   "status": "classical",
+   "evidence": "documented",
+   "result": "unreachable",
+   "checked_url": "https://www.viber.com/app/uploads/viber-encryption-overview.pdf"
+  },
+  {
+   "app": "viber",
+   "layer": "L6",
+   "status": "classical",
+   "evidence": "documented",
+   "result": "unreachable",
+   "checked_url": "https://www.viber.com/app/uploads/viber-encryption-overview.pdf"
+  },
+  {
+   "app": "viber",
+   "layer": "L7",
+   "status": "classical",
+   "evidence": "documented",
+   "result": "unreachable",
+   "checked_url": "https://www.viber.com/app/uploads/viber-encryption-overview.pdf"
+  },
+  {
+   "app": "viber",
+   "layer": "L8",
+   "status": "none",
+   "evidence": "inferred",
+   "result": "unreachable",
+   "checked_url": "https://www.viber.com/app/uploads/viber-encryption-overview.pdf"
+  },
+  {
+   "app": "briar",
+   "layer": "L7",
+   "status": "none",
+   "evidence": "documented",
+   "result": "not_found",
+   "checked_url": "https://code.briarproject.org/briar/briar/-/wikis/FAQ"
+  }
+ ],
+ "all": [
+  {
+   "app": "whatsapp",
+   "layer": "L1",
+   "status": "auto",
+   "evidence": "observed",
+   "result": "measured"
+  },
+  {
+   "app": "whatsapp",
+   "layer": "L2",
+   "status": "claimed",
+   "evidence": "claimed",
+   "result": "found",
+   "checked_url": "https://engineering.fb.com/2026/12/21/security/accelerating-metas-migration-to-post-quantum-cryptography/"
+  },
+  {
+   "app": "whatsapp",
+   "layer": "L3",
+   "status": "classical",
+   "evidence": "documented",
+   "result": "no_quote"
+  },
+  {
+   "app": "whatsapp",
+   "layer": "L4",
+   "status": "classical",
+   "evidence": "documented",
+   "result": "no_quote"
+  },
+  {
+   "app": "whatsapp",
+   "layer": "L5",
+   "status": "classical",
+   "evidence": "documented",
+   "result": "no_quote"
+  },
+  {
+   "app": "whatsapp",
+   "layer": "L6",
+   "status": "classical",
+   "evidence": "documented",
+   "result": "no_quote"
+  },
+  {
+   "app": "whatsapp",
+   "layer": "L7",
+   "status": "classical",
+   "evidence": "documented",
+   "result": "found",
+   "checked_url": "https://www.whatsapp.com/security/WhatsApp-Security-Whitepaper.pdf"
+  },
+  {
+   "app": "whatsapp",
+   "layer": "L8",
+   "status": "classical",
+   "evidence": "code",
+   "result": "found",
+   "checked_url": "https://github.com/facebook/akd/blob/43a60ccf7dfdd8f4b628186410e871192adaf65b/akd_core/src/ecvrf/mod.rs#L19-L20"
+  },
+  {
+   "app": "signal",
+   "layer": "L1",
+   "status": "auto",
+   "evidence": "observed",
+   "result": "measured"
+  },
+  {
+   "app": "signal",
+   "layer": "L2",
+   "status": "pq",
+   "evidence": "documented",
+   "result": "no_quote"
+  },
+  {
+   "app": "signal",
+   "layer": "L3",
+   "status": "pq",
+   "evidence": "documented",
+   "result": "no_quote"
+  },
+  {
+   "app": "signal",
+   "layer": "L4",
+   "status": "classical",
+   "evidence": "code",
+   "result": "found",
+   "checked_url": "https://github.com/signalapp/Signal-Desktop/blob/v8.37.0/protos/DeviceMessages.proto#L42-L43"
+  },
+  {
+   "app": "signal",
+   "layer": "L5",
+   "status": "classical",
+   "evidence": "documented",
+   "result": "no_quote"
+  },
+  {
+   "app": "signal",
+   "layer": "L6",
+   "status": "classical",
+   "evidence": "documented",
+   "result": "no_quote"
+  },
+  {
+   "app": "signal",
+   "layer": "L7",
+   "status": "classical",
+   "evidence": "code",
+   "result": "found",
+   "checked_url": "https://github.com/signalapp/libsignal/blob/v0.109.1/rust/provisioning/src/lib.rs#L64-L66"
+  },
+  {
+   "app": "signal",
+   "layer": "L8",
+   "status": "classical",
+   "evidence": "code",
+   "result": "found",
+   "checked_url": "https://github.com/signalapp/libsignal/blob/v0.109.1/rust/keytrans/src/vrf.rs#L6"
+  },
+  {
+   "app": "imessage",
+   "layer": "L1",
+   "status": "unknown",
+   "evidence": "documented",
+   "result": "found",
+   "checked_url": "https://support.apple.com/guide/security/how-imessage-sends-and-receives-messages-sec70e68c949/web"
+  },
+  {
+   "app": "imessage",
+   "layer": "L2",
+   "status": "pq",
+   "evidence": "documented",
+   "result": "no_quote"
+  },
+  {
+   "app": "imessage",
+   "layer": "L3",
+   "status": "pq",
+   "evidence": "documented",
+   "result": "found",
+   "checked_url": "https://security.apple.com/blog/imessage-pq3/"
+  },
+  {
+   "app": "imessage",
+   "layer": "L4",
+   "status": "classical",
+   "evidence": "documented",
+   "result": "found",
+   "checked_url": "https://support.apple.com/en-us/102651"
+  },
+  {
+   "app": "imessage",
+   "layer": "L5",
+   "status": "classical",
+   "evidence": "documented",
+   "result": "found",
+   "checked_url": "https://security.apple.com/blog/imessage-pq3/"
+  },
+  {
+   "app": "imessage",
+   "layer": "L6",
+   "status": "classical",
+   "evidence": "documented",
+   "result": "found",
+   "checked_url": "https://security.apple.com/blog/imessage-contact-key-verification/"
+  },
+  {
+   "app": "imessage",
+   "layer": "L7",
+   "status": "classical",
+   "evidence": "documented",
+   "result": "found",
+   "checked_url": "https://security.apple.com/blog/imessage-contact-key-verification/"
+  },
+  {
+   "app": "imessage",
+   "layer": "L8",
+   "status": "classical",
+   "evidence": "inferred",
+   "result": "found",
+   "checked_url": "https://security.apple.com/blog/imessage-contact-key-verification/"
+  },
+  {
+   "app": "messenger",
+   "layer": "L1",
+   "status": "auto",
+   "evidence": "observed",
+   "result": "found",
+   "checked_url": "https://engineering.fb.com/wp-content/uploads/2023/12/MessengerEnd-to-EndEncryptionOverview_12-6-2023.pdf"
+  },
+  {
+   "app": "messenger",
+   "layer": "L2",
+   "status": "classical",
+   "evidence": "inferred",
+   "result": "no_quote"
+  },
+  {
+   "app": "messenger",
+   "layer": "L3",
+   "status": "classical",
+   "evidence": "documented",
+   "result": "found",
+   "checked_url": "https://engineering.fb.com/wp-content/uploads/2023/12/MessengerEnd-to-EndEncryptionOverview_12-6-2023.pdf"
+  },
+  {
+   "app": "messenger",
+   "layer": "L4",
+   "status": "partial",
+   "evidence": "documented",
+   "result": "found",
+   "checked_url": "https://engineering.fb.com/wp-content/uploads/2026/05/Minos-Updates-2026-Encrypted-Backups-White-Paper.pdf"
+  },
+  {
+   "app": "messenger",
+   "layer": "L5",
+   "status": "classical",
+   "evidence": "inferred",
+   "result": "no_quote"
+  },
+  {
+   "app": "messenger",
+   "layer": "L6",
+   "status": "classical",
+   "evidence": "documented",
+   "result": "found",
+   "checked_url": "https://engineering.fb.com/wp-content/uploads/2023/12/MessengerEnd-to-EndEncryptionOverview_12-6-2023.pdf"
+  },
+  {
+   "app": "messenger",
+   "layer": "L7",
+   "status": "classical",
+   "evidence": "documented",
+   "result": "found",
+   "checked_url": "https://engineering.fb.com/wp-content/uploads/2026/05/Minos-Updates-2026-Encrypted-Backups-White-Paper.pdf"
+  },
+  {
+   "app": "messenger",
+   "layer": "L8",
+   "status": "classical",
+   "evidence": "inferred",
+   "result": "found",
+   "checked_url": "https://engineering.fb.com/2025/11/20/security/key-transparency-comes-to-messenger/"
+  },
+  {
+   "app": "google-messages",
+   "layer": "L1",
+   "status": "unknown",
+   "evidence": "documented",
+   "result": "found",
+   "checked_url": "https://www.gstatic.com/messages/papers/messages_e2ee.pdf"
+  },
+  {
+   "app": "google-messages",
+   "layer": "L2",
+   "status": "classical",
+   "evidence": "documented",
+   "result": "no_quote"
+  },
+  {
+   "app": "google-messages",
+   "layer": "L3",
+   "status": "classical",
+   "evidence": "documented",
+   "result": "found",
+   "checked_url": "https://www.gstatic.com/messages/papers/messages_e2ee.pdf"
+  },
+  {
+   "app": "google-messages",
+   "layer": "L4",
+   "status": "classical",
+   "evidence": "documented",
+   "result": "found",
+   "checked_url": "https://developer.android.com/about/versions/pie/security/ckv-whitepaper"
+  },
+  {
+   "app": "google-messages",
+   "layer": "L5",
+   "status": "classical",
+   "evidence": "documented",
+   "result": "no_quote"
+  },
+  {
+   "app": "google-messages",
+   "layer": "L6",
+   "status": "classical",
+   "evidence": "documented",
+   "result": "found",
+   "checked_url": "https://www.gstatic.com/messages/papers/messages_e2ee.pdf"
+  },
+  {
+   "app": "google-messages",
+   "layer": "L7",
+   "status": "partial",
+   "evidence": "documented",
+   "result": "found",
+   "checked_url": "https://www.gstatic.com/messages/papers/messages_e2ee.pdf"
+  },
+  {
+   "app": "google-messages",
+   "layer": "L8",
+   "status": "none",
+   "evidence": "inferred",
+   "result": "found",
+   "checked_url": "https://www.gstatic.com/messages/papers/messages_e2ee.pdf"
+  },
+  {
+   "app": "telegram",
+   "layer": "L1",
+   "status": "classical",
+   "evidence": "documented",
+   "result": "found",
+   "checked_url": "https://core.telegram.org/mtproto/auth_key"
+  },
+  {
+   "app": "telegram",
+   "layer": "L2",
+   "status": "classical",
+   "evidence": "documented",
+   "result": "no_quote"
+  },
+  {
+   "app": "telegram",
+   "layer": "L3",
+   "status": "classical",
+   "evidence": "documented",
+   "result": "found",
+   "checked_url": "https://core.telegram.org/api/end-to-end/pfs"
+  },
+  {
+   "app": "telegram",
+   "layer": "L4",
+   "status": "none",
+   "evidence": "documented",
+   "result": "found",
+   "checked_url": "https://telegram.org/faq"
+  },
+  {
+   "app": "telegram",
+   "layer": "L5",
+   "status": "classical",
+   "evidence": "inferred",
+   "result": "found",
+   "checked_url": "https://core.telegram.org/api/end-to-end"
+  },
+  {
+   "app": "telegram",
+   "layer": "L6",
+   "status": "classical",
+   "evidence": "documented",
+   "result": "found",
+   "checked_url": "https://core.telegram.org/api/end-to-end"
+  },
+  {
+   "app": "telegram",
+   "layer": "L7",
+   "status": "none",
+   "evidence": "documented",
+   "result": "found",
+   "checked_url": "https://telegram.org/faq"
+  },
+  {
+   "app": "telegram",
+   "layer": "L8",
+   "status": "none",
+   "evidence": "inferred",
+   "result": "found",
+   "checked_url": "https://core.telegram.org/api/end-to-end"
+  },
+  {
+   "app": "threema",
+   "layer": "L1",
+   "status": "classical",
+   "evidence": "documented",
+   "result": "found",
+   "checked_url": "https://threema.com/press-files/2_documentation/cryptography_whitepaper.pdf"
+  },
+  {
+   "app": "threema",
+   "layer": "L2",
+   "status": "classical",
+   "evidence": "inferred",
+   "result": "no_quote"
+  },
+  {
+   "app": "threema",
+   "layer": "L3",
+   "status": "classical",
+   "evidence": "documented",
+   "result": "found",
+   "checked_url": "https://threema.com/press-files/2_documentation/cryptography_whitepaper.pdf"
+  },
+  {
+   "app": "threema",
+   "layer": "L4",
+   "status": "pq",
+   "evidence": "documented",
+   "result": "found",
+   "checked_url": "https://threema.com/press-files/2_documentation/cryptography_whitepaper.pdf"
+  },
+  {
+   "app": "threema",
+   "layer": "L5",
+   "status": "classical",
+   "evidence": "inferred",
+   "result": "no_quote"
+  },
+  {
+   "app": "threema",
+   "layer": "L6",
+   "status": "classical",
+   "evidence": "documented",
+   "result": "found",
+   "checked_url": "https://threema.com/press-files/2_documentation/cryptography_whitepaper.pdf"
+  },
+  {
+   "app": "threema",
+   "layer": "L7",
+   "status": "classical",
+   "evidence": "documented",
+   "result": "found",
+   "checked_url": "https://threema.com/press-files/2_documentation/cryptography_whitepaper.pdf"
+  },
+  {
+   "app": "threema",
+   "layer": "L8",
+   "status": "none",
+   "evidence": "documented",
+   "result": "found",
+   "checked_url": "https://threema.com/press-files/2_documentation/cryptography_whitepaper.pdf"
+  },
+  {
+   "app": "element",
+   "layer": "L1",
+   "status": "auto",
+   "evidence": "observed",
+   "result": "measured"
+  },
+  {
+   "app": "element",
+   "layer": "L2",
+   "status": "classical",
+   "evidence": "documented",
+   "result": "no_quote"
+  },
+  {
+   "app": "element",
+   "layer": "L3",
+   "status": "classical",
+   "evidence": "inferred",
+   "result": "no_quote"
+  },
+  {
+   "app": "element",
+   "layer": "L4",
+   "status": "classical",
+   "evidence": "documented",
+   "result": "found",
+   "checked_url": "https://spec.matrix.org/v1.16/client-server-api/"
+  },
+  {
+   "app": "element",
+   "layer": "L5",
+   "status": "classical",
+   "evidence": "documented",
+   "result": "no_quote"
+  },
+  {
+   "app": "element",
+   "layer": "L6",
+   "status": "classical",
+   "evidence": "documented",
+   "result": "found",
+   "checked_url": "https://spec.matrix.org/v1.16/client-server-api/"
+  },
+  {
+   "app": "element",
+   "layer": "L7",
+   "status": "classical",
+   "evidence": "documented",
+   "result": "found",
+   "checked_url": "https://spec.matrix.org/v1.16/client-server-api/"
+  },
+  {
+   "app": "element",
+   "layer": "L8",
+   "status": "none",
+   "evidence": "inferred",
+   "result": "found",
+   "checked_url": "https://spec.matrix.org/v1.16/client-server-api/"
+  },
+  {
+   "app": "simplex",
+   "layer": "L1",
+   "status": "classical",
+   "evidence": "code",
+   "result": "found",
+   "checked_url": "https://github.com/simplex-chat/simplexmq/blob/85d0202d8c38edc8540ef7e612d78b4c8d82ab6f/src/Simplex/Messaging/Transport.hs#L386-L396"
+  },
+  {
+   "app": "simplex",
+   "layer": "L2",
+   "status": "partial",
+   "evidence": "documented",
+   "result": "no_quote"
+  },
+  {
+   "app": "simplex",
+   "layer": "L3",
+   "status": "partial",
+   "evidence": "documented",
+   "result": "no_quote"
+  },
+  {
+   "app": "simplex",
+   "layer": "L4",
+   "status": "pq",
+   "evidence": "documented",
+   "result": "found",
+   "checked_url": "https://github.com/simplex-chat/simplex-chat/blob/5d295d6017b0e1bfae8e1604b0617c7450377d96/docs/guide/managing-data.md#migrate-to-another-device"
+  },
+  {
+   "app": "simplex",
+   "layer": "L5",
+   "status": "classical",
+   "evidence": "documented",
+   "result": "found",
+   "checked_url": "https://github.com/simplex-chat/simplexmq/blob/85d0202d8c38edc8540ef7e612d78b4c8d82ab6f/protocol/pqdr.md#L67"
+  },
+  {
+   "app": "simplex",
+   "layer": "L6",
+   "status": "classical",
+   "evidence": "code",
+   "result": "found",
+   "checked_url": "https://github.com/simplex-chat/simplex-chat/blob/c98fb47cbcd0c2236b914c57f6ba6e0c8fc4fb6b/src/Simplex/Chat/Library/Commands.hs#L3935-L3936"
+  },
+  {
+   "app": "simplex",
+   "layer": "L7",
+   "status": "partial",
+   "evidence": "code",
+   "result": "found",
+   "checked_url": "https://github.com/simplex-chat/simplexmq/blob/85d0202d8c38edc8540ef7e612d78b4c8d82ab6f/protocol/xrcp.md#L269"
+  },
+  {
+   "app": "simplex",
+   "layer": "L8",
+   "status": "none",
+   "evidence": "documented",
+   "result": "found",
+   "checked_url": "https://github.com/simplex-chat/simplexmq/blob/85d0202d8c38edc8540ef7e612d78b4c8d82ab6f/protocol/overview-tjr.md#L230"
+  },
+  {
+   "app": "wire",
+   "layer": "L1",
+   "status": "auto",
+   "evidence": "observed",
+   "result": "measured"
+  },
+  {
+   "app": "wire",
+   "layer": "L2",
+   "status": "classical",
+   "evidence": "code",
+   "result": "found",
+   "checked_url": "https://github.com/wireapp/core-crypto/blob/6a6a1666eea713818784f239951cf7b0d229f969/crypto-ffi/src/cipher_suite.rs#L18-L41"
+  },
+  {
+   "app": "wire",
+   "layer": "L3",
+   "status": "classical",
+   "evidence": "documented",
+   "result": "found",
+   "checked_url": "https://wire.com/hubfs/Whitepapers/-wire-security-whitepaper.pdf"
+  },
+  {
+   "app": "wire",
+   "layer": "L4",
+   "status": "pq",
+   "evidence": "documented",
+   "result": "found",
+   "checked_url": "https://wire.com/hubfs/Whitepapers/-wire-security-whitepaper.pdf"
+  },
+  {
+   "app": "wire",
+   "layer": "L5",
+   "status": "classical",
+   "evidence": "documented",
+   "result": "found",
+   "checked_url": "https://wire.com/hubfs/Whitepapers/-wire-security-whitepaper.pdf"
+  },
+  {
+   "app": "wire",
+   "layer": "L6",
+   "status": "classical",
+   "evidence": "documented",
+   "result": "found",
+   "checked_url": "https://wire.com/hubfs/Whitepapers/-wire-security-whitepaper.pdf"
+  },
+  {
+   "app": "wire",
+   "layer": "L7",
+   "status": "classical",
+   "evidence": "documented",
+   "result": "found",
+   "checked_url": "https://wire.com/hubfs/Whitepapers/-wire-security-whitepaper.pdf"
+  },
+  {
+   "app": "wire",
+   "layer": "L8",
+   "status": "none",
+   "evidence": "documented",
+   "result": "found",
+   "checked_url": "https://wire.com/hubfs/Whitepapers/-wire-security-whitepaper.pdf"
+  },
+  {
+   "app": "session",
+   "layer": "L1",
+   "status": "classical",
+   "evidence": "code",
+   "result": "found",
+   "checked_url": "https://github.com/session-foundation/libsession-util/blob/v1.9.5/include/session/onionreq/hop_encryption.hpp#L43-L46"
+  },
+  {
+   "app": "session",
+   "layer": "L2",
+   "status": "classical",
+   "evidence": "code",
+   "result": "found",
+   "checked_url": "https://github.com/session-foundation/libsession-util/blob/v1.9.5/include/session/session_encrypt.hpp#L26-L28"
+  },
+  {
+   "app": "session",
+   "layer": "L3",
+   "status": "none",
+   "evidence": "documented",
+   "result": "found",
+   "checked_url": "https://getsession.org/faq"
+  },
+  {
+   "app": "session",
+   "layer": "L4",
+   "status": "classical",
+   "evidence": "documented",
+   "result": "found",
+   "checked_url": "https://getsession.org/faq"
+  },
+  {
+   "app": "session",
+   "layer": "L5",
+   "status": "classical",
+   "evidence": "documented",
+   "result": "found",
+   "checked_url": "https://docs.getsession.org/session-network/session-protocol/account-ids-and-self-managed-keys"
+  },
+  {
+   "app": "session",
+   "layer": "L6",
+   "status": "classical",
+   "evidence": "inferred",
+   "result": "found",
+   "checked_url": "https://docs.getsession.org/session-network/session-protocol/account-ids-and-self-managed-keys"
+  },
+  {
+   "app": "session",
+   "layer": "L7",
+   "status": "classical",
+   "evidence": "documented",
+   "result": "found",
+   "checked_url": "https://getsession.org/faq"
+  },
+  {
+   "app": "session",
+   "layer": "L8",
+   "status": "none",
+   "evidence": "documented",
+   "result": "found",
+   "checked_url": "https://docs.getsession.org/readme/advanced-features/session-names-and-the-session-name-service-sns"
+  },
+  {
+   "app": "viber",
+   "layer": "L1",
+   "status": "auto",
+   "evidence": "observed",
+   "result": "found",
+   "checked_url": "https://help.viber.com/hc/en-us/articles/8909167863453-End-to-end-encryption-in-chats"
+  },
+  {
+   "app": "viber",
+   "layer": "L2",
+   "status": "classical",
+   "evidence": "documented",
+   "result": "unreachable",
+   "checked_url": "https://www.viber.com/app/uploads/viber-encryption-overview.pdf"
+  },
+  {
+   "app": "viber",
+   "layer": "L3",
+   "status": "classical",
+   "evidence": "documented",
+   "result": "unreachable",
+   "checked_url": "https://www.viber.com/app/uploads/viber-encryption-overview.pdf"
+  },
+  {
+   "app": "viber",
+   "layer": "L4",
+   "status": "classical",
+   "evidence": "documented",
+   "result": "unreachable",
+   "checked_url": "https://www.viber.com/en/terms/viber-privacy-policy/"
+  },
+  {
+   "app": "viber",
+   "layer": "L5",
+   "status": "classical",
+   "evidence": "documented",
+   "result": "unreachable",
+   "checked_url": "https://www.viber.com/app/uploads/viber-encryption-overview.pdf"
+  },
+  {
+   "app": "viber",
+   "layer": "L6",
+   "status": "classical",
+   "evidence": "documented",
+   "result": "unreachable",
+   "checked_url": "https://www.viber.com/app/uploads/viber-encryption-overview.pdf"
+  },
+  {
+   "app": "viber",
+   "layer": "L7",
+   "status": "classical",
+   "evidence": "documented",
+   "result": "unreachable",
+   "checked_url": "https://www.viber.com/app/uploads/viber-encryption-overview.pdf"
+  },
+  {
+   "app": "viber",
+   "layer": "L8",
+   "status": "none",
+   "evidence": "inferred",
+   "result": "unreachable",
+   "checked_url": "https://www.viber.com/app/uploads/viber-encryption-overview.pdf"
+  },
+  {
+   "app": "discord",
+   "layer": "L1",
+   "status": "auto",
+   "evidence": "observed",
+   "result": "found",
+   "checked_url": "https://docs.discord.com/developers/topics/voice-connections"
+  },
+  {
+   "app": "discord",
+   "layer": "L2",
+   "status": "classical",
+   "evidence": "documented",
+   "result": "found",
+   "checked_url": "https://daveprotocol.com/"
+  },
+  {
+   "app": "discord",
+   "layer": "L3",
+   "status": "classical",
+   "evidence": "documented",
+   "result": "found",
+   "checked_url": "https://daveprotocol.com/"
+  },
+  {
+   "app": "discord",
+   "layer": "L4",
+   "status": "none",
+   "evidence": "documented",
+   "result": "found",
+   "checked_url": "https://discord.com/blog/meet-dave-e2ee-for-audio-video"
+  },
+  {
+   "app": "discord",
+   "layer": "L5",
+   "status": "classical",
+   "evidence": "documented",
+   "result": "found",
+   "checked_url": "https://daveprotocol.com/"
+  },
+  {
+   "app": "discord",
+   "layer": "L6",
+   "status": "classical",
+   "evidence": "inferred",
+   "result": "found",
+   "checked_url": "https://discord.com/blog/meet-dave-e2ee-for-audio-video"
+  },
+  {
+   "app": "discord",
+   "layer": "L7",
+   "status": "classical",
+   "evidence": "documented",
+   "result": "found",
+   "checked_url": "https://discord.com/blog/meet-dave-e2ee-for-audio-video"
+  },
+  {
+   "app": "discord",
+   "layer": "L8",
+   "status": "none",
+   "evidence": "inferred",
+   "result": "found",
+   "checked_url": "https://daveprotocol.com/"
+  },
+  {
+   "app": "briar",
+   "layer": "L1",
+   "status": "classical",
+   "evidence": "documented",
+   "result": "found",
+   "checked_url": "https://code.briarproject.org/briar/briar-spec/-/blob/623b8b29b491cca8e7eb109c4738b68d6bd0b28d/protocols/BTP.md"
+  },
+  {
+   "app": "briar",
+   "layer": "L2",
+   "status": "classical",
+   "evidence": "documented",
+   "result": "found",
+   "checked_url": "https://code.briarproject.org/briar/briar-spec/-/blob/623b8b29b491cca8e7eb109c4738b68d6bd0b28d/protocols/BQP.md"
+  },
+  {
+   "app": "briar",
+   "layer": "L3",
+   "status": "classical",
+   "evidence": "inferred",
+   "result": "found",
+   "checked_url": "https://code.briarproject.org/briar/briar-spec/-/blob/623b8b29b491cca8e7eb109c4738b68d6bd0b28d/protocols/BTP.md"
+  },
+  {
+   "app": "briar",
+   "layer": "L4",
+   "status": "none",
+   "evidence": "documented",
+   "result": "found",
+   "checked_url": "https://code.briarproject.org/briar/briar/-/wikis/FAQ"
+  },
+  {
+   "app": "briar",
+   "layer": "L5",
+   "status": "classical",
+   "evidence": "code",
+   "result": "found",
+   "checked_url": "https://code.briarproject.org/briar/briar/-/blob/8d30232061ceed195e9e1a3cfab07fd79a600b01/bramble-core/src/main/java/org/briarproject/bramble/crypto/CryptoComponentImpl.java"
+  },
+  {
+   "app": "briar",
+   "layer": "L6",
+   "status": "classical",
+   "evidence": "documented",
+   "result": "found",
+   "checked_url": "https://code.briarproject.org/briar/briar-spec/-/blob/623b8b29b491cca8e7eb109c4738b68d6bd0b28d/protocols/BQP.md"
+  },
+  {
+   "app": "briar",
+   "layer": "L7",
+   "status": "none",
+   "evidence": "documented",
+   "result": "not_found",
+   "checked_url": "https://code.briarproject.org/briar/briar/-/wikis/FAQ"
+  },
+  {
+   "app": "briar",
+   "layer": "L8",
+   "status": "none",
+   "evidence": "documented",
+   "result": "found",
+   "checked_url": "https://briarproject.org/how-it-works/"
+  },
+  {
+   "app": "signal",
+   "layer": "L7 linking source 1",
+   "result": "found",
+   "checked_url": "https://github.com/signalapp/libsignal/blob/v0.109.1/rust/provisioning/src/lib.rs#L100"
+  },
+  {
+   "app": "signal",
+   "layer": "L7 linking source 2",
+   "result": "found",
+   "checked_url": "https://github.com/signalapp/libsignal/blob/v0.109.1/rust/provisioning/src/lib.rs#L238"
+  },
+  {
+   "app": "signal",
+   "layer": "L7 linking source 3",
+   "result": "found",
+   "checked_url": "https://github.com/signalapp/Signal-Desktop/blob/2ad75a9dd52da7ff64b042232400183c406ed4a3/protos/DeviceMessages.proto#L38"
+  },
+  {
+   "app": "signal",
+   "layer": "L7 linking source 4",
+   "result": "found",
+   "checked_url": "https://github.com/signalapp/Signal-Server/blob/6bfe101c7d9548995cde436e4c689a349d477f7b/service/src/main/java/org/whispersystems/textsecuregcm/websocket/ProvisioningConnectListener.java#L39"
+  },
+  {
+   "app": "signal",
+   "layer": "L7 linking source 5",
+   "result": "found",
+   "checked_url": "https://github.com/signalapp/libsignal/blob/8e12b1526f34313ca1d5a59dcea355e47caecde8/rust/provisioning/src/v2.rs#L158"
+  },
+  {
+   "app": "signal",
+   "layer": "L7 linking source 6",
+   "result": "found",
+   "checked_url": "https://github.com/signalapp/libsignal/blob/8e12b1526f34313ca1d5a59dcea355e47caecde8/rust/provisioning/src/v2.rs#L171"
+  },
+  {
+   "app": "whatsapp",
+   "layer": "L7 linking source 1",
+   "result": "found",
+   "checked_url": "https://www.whatsapp.com/security/WhatsApp-Security-Whitepaper.pdf"
+  },
+  {
+   "app": "whatsapp",
+   "layer": "L7 linking source 2",
+   "result": "found",
+   "checked_url": "https://www.whatsapp.com/security/WhatsApp-Security-Whitepaper.pdf"
+  },
+  {
+   "app": "whatsapp",
+   "layer": "L7 linking source 3",
+   "result": "found",
+   "checked_url": "https://www.whatsapp.com/security/WhatsApp-Security-Whitepaper.pdf"
+  },
+  {
+   "app": "whatsapp",
+   "layer": "L7 linking source 4",
+   "result": "found",
+   "checked_url": "https://www.whatsapp.com/security/WhatsApp-Security-Whitepaper.pdf"
+  },
+  {
+   "app": "whatsapp",
+   "layer": "L7 linking source 5",
+   "result": "found",
+   "checked_url": "https://www.whatsapp.com/security/WhatsApp-Security-Whitepaper.pdf"
+  },
+  {
+   "app": "viber",
+   "layer": "L7 linking source 1",
+   "result": "found",
+   "checked_url": "https://web.archive.org/web/20261207214929/https://www.viber.com/app/uploads/viber-encryption-overview.pdf"
+  },
+  {
+   "app": "viber",
+   "layer": "L7 linking source 2",
+   "result": "found",
+   "checked_url": "https://web.archive.org/web/20261207214929/https://www.viber.com/app/uploads/viber-encryption-overview.pdf"
+  },
+  {
+   "app": "viber",
+   "layer": "L7 linking source 3",
+   "result": "found",
+   "checked_url": "https://web.archive.org/web/20261207214929/https://www.viber.com/app/uploads/viber-encryption-overview.pdf"
+  },
+  {
+   "app": "threema",
+   "layer": "L7 linking source 1",
+   "result": "found",
+   "checked_url": "https://threema.com/press-files/2_documentation/cryptography_whitepaper.pdf"
+  },
+  {
+   "app": "threema",
+   "layer": "L7 linking source 2",
+   "result": "found",
+   "checked_url": "https://github.com/threema-ch/threema-android/blob/991a8e16e6355eb5f11f4eb64df224337b1871a4/domain/libthreema/threema-protocols/src/md-d2d-rendezvous.proto#L49"
+  },
+  {
+   "app": "threema",
+   "layer": "L7 linking source 3",
+   "result": "found",
+   "checked_url": "https://github.com/threema-ch/threema-android/blob/991a8e16e6355eb5f11f4eb64df224337b1871a4/domain/libthreema/threema-protocols/src/md-d2d-rendezvous.proto#L300"
+  },
+  {
+   "app": "imessage",
+   "layer": "L7 linking source 1",
+   "result": "found",
+   "checked_url": "https://support.apple.com/guide/security/secure-keychain-syncing-sec0a319b35f/web"
+  },
+  {
+   "app": "imessage",
+   "layer": "L7 linking source 2",
+   "result": "found",
+   "checked_url": "https://support.apple.com/guide/security/secure-keychain-syncing-sec0a319b35f/web"
+  },
+  {
+   "app": "imessage",
+   "layer": "L7 linking source 3",
+   "result": "found",
+   "checked_url": "https://support.apple.com/guide/security/secure-keychain-syncing-sec0a319b35f/web"
+  },
+  {
+   "app": "imessage",
+   "layer": "L7 linking source 4",
+   "result": "found",
+   "checked_url": "https://security.apple.com/blog/imessage-pq3/"
+  },
+  {
+   "app": "messenger",
+   "layer": "L7 linking source 1",
+   "result": "found",
+   "checked_url": "https://engineering.fb.com/wp-content/uploads/2026/05/Minos-Updates-2026-Encrypted-Backups-White-Paper.pdf"
+  },
+  {
+   "app": "messenger",
+   "layer": "L7 linking source 2",
+   "result": "found",
+   "checked_url": "https://engineering.fb.com/wp-content/uploads/2026/05/Minos-Updates-2026-Encrypted-Backups-White-Paper.pdf"
+  },
+  {
+   "app": "messenger",
+   "layer": "L7 linking source 3",
+   "result": "found",
+   "checked_url": "https://engineering.fb.com/wp-content/uploads/2026/05/Minos-Updates-2026-Encrypted-Backups-White-Paper.pdf"
+  },
+  {
+   "app": "messenger",
+   "layer": "L7 linking source 4",
+   "result": "found",
+   "checked_url": "https://engineering.fb.com/wp-content/uploads/2026/05/Minos-Updates-2026-Encrypted-Backups-White-Paper.pdf"
+  },
+  {
+   "app": "google-messages",
+   "layer": "L7 linking source 1",
+   "result": "found",
+   "checked_url": "https://www.gstatic.com/messages/papers/messages_e2ee.pdf"
+  },
+  {
+   "app": "google-messages",
+   "layer": "L7 linking source 2",
+   "result": "found",
+   "checked_url": "https://www.gstatic.com/messages/papers/messages_e2ee.pdf"
+  },
+  {
+   "app": "google-messages",
+   "layer": "L7 linking source 3",
+   "result": "found",
+   "checked_url": "https://support.google.com/messages/answer/7611075?hl=en"
+  },
+  {
+   "app": "wire",
+   "layer": "L7 linking source 1",
+   "result": "found",
+   "checked_url": "https://wire-docs.wire.com/download/Wire+Security+Whitepaper.pdf"
+  },
+  {
+   "app": "wire",
+   "layer": "L7 linking source 2",
+   "result": "found",
+   "checked_url": "https://wire-docs.wire.com/download/Wire+Security+Whitepaper.pdf"
+  },
+  {
+   "app": "wire",
+   "layer": "L7 linking source 3",
+   "result": "found",
+   "checked_url": "https://wire-docs.wire.com/download/Wire+Security+Whitepaper.pdf"
+  },
+  {
+   "app": "element",
+   "layer": "L7 linking source 1",
+   "result": "found",
+   "checked_url": "https://spec.matrix.org/v1.20/client-server-api/"
+  },
+  {
+   "app": "element",
+   "layer": "L7 linking source 2",
+   "result": "found",
+   "checked_url": "https://spec.matrix.org/v1.20/client-server-api/"
+  },
+  {
+   "app": "element",
+   "layer": "L7 linking source 3",
+   "result": "found",
+   "checked_url": "https://spec.matrix.org/v1.20/client-server-api/"
+  },
+  {
+   "app": "element",
+   "layer": "L7 linking source 4",
+   "result": "found",
+   "checked_url": "https://github.com/matrix-org/matrix-spec-proposals/blob/e0a9359671ada422a37fd73515dd3c76800e80cf/proposals/4388-secure-qr-channel.md#L706"
+  },
+  {
+   "app": "element",
+   "layer": "L7 linking source 5",
+   "result": "found",
+   "checked_url": "https://github.com/matrix-org/matrix-spec-proposals/blob/e0a9359671ada422a37fd73515dd3c76800e80cf/proposals/4388-secure-qr-channel.md#L722"
+  },
+  {
+   "app": "session",
+   "layer": "L7 linking source 1",
+   "result": "found",
+   "checked_url": "https://getsession.org/faq"
+  },
+  {
+   "app": "session",
+   "layer": "L7 linking source 2",
+   "result": "found",
+   "checked_url": "https://getsession.org/faq"
+  },
+  {
+   "app": "simplex",
+   "layer": "L7 linking source 1",
+   "result": "found",
+   "checked_url": "https://github.com/simplex-chat/simplexmq/blob/30d3edf0e272c2da0af64f83dce9b7d53a5f1eb2/protocol/xrcp.md#L19"
+  },
+  {
+   "app": "simplex",
+   "layer": "L7 linking source 2",
+   "result": "found",
+   "checked_url": "https://github.com/simplex-chat/simplexmq/blob/30d3edf0e272c2da0af64f83dce9b7d53a5f1eb2/protocol/xrcp.md#L257"
+  },
+  {
+   "app": "simplex",
+   "layer": "L7 linking source 3",
+   "result": "found",
+   "checked_url": "https://github.com/simplex-chat/simplexmq/blob/30d3edf0e272c2da0af64f83dce9b7d53a5f1eb2/src/Simplex/RemoteControl/Client.hs#L226"
+  },
+  {
+   "app": "discord",
+   "layer": "L7 linking source 1",
+   "result": "found",
+   "checked_url": "https://github.com/discord/dave-protocol/blob/1b2b706ad4a562ede5c2ef901f9d77f6dbe79446/protocol.md#L142"
+  },
+  {
+   "app": "discord",
+   "layer": "L7 linking source 2",
+   "result": "found",
+   "checked_url": "https://github.com/discord/dave-protocol/blob/1b2b706ad4a562ede5c2ef901f9d77f6dbe79446/protocol.md#L671"
+  }
+ ]
+}
