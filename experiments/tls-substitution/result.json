@@ -1,0 +1,884 @@
+{
+ "when": "2026-12-22T22:00:12Z",
+ "flavours": {
+  "platform": {
+   "provider_log": [
+    "provider: platform"
+   ],
+   "connections": {
+    "www.googletagmanager.com": {
+     "offered": [
+      "x25519",
+      "secp256r1",
+      "secp384r1"
+     ],
+     "selected": "x25519",
+     "fp": "65828ee4e998",
+     "ext_order": [
+      0,
+      23,
+      65281,
+      10,
+      11,
+      35,
+      16,
+      5,
+      13
+     ]
+    },
+    "clientservices.googleapis.com": {
+     "offered": [
+      "x25519",
+      "secp256r1",
+      "secp384r1"
+     ],
+     "selected": "x25519",
+     "fp": "8a589b9633c7",
+     "ext_order": [
+      0,
+      23,
+      65281,
+      10,
+      11,
+      35,
+      16,
+      5,
+      13,
+      51,
+      45,
+      43,
+      21
+     ]
+    },
+    "firebaseinstallations.googleapis.com": {
+     "offered": [
+      "x25519",
+      "secp256r1",
+      "secp384r1"
+     ],
+     "selected": "x25519",
+     "fp": "65828ee4e998",
+     "ext_order": [
+      0,
+      23,
+      65281,
+      10,
+      11,
+      35,
+      16,
+      5,
+      13
+     ]
+    },
+    "www.google.com": {
+     "offered": [
+      "x25519",
+      "secp256r1",
+      "secp384r1"
+     ],
+     "selected": "x25519",
+     "fp": "f8150bbaf4fa",
+     "ext_order": [
+      17513,
+      13,
+      0,
+      16,
+      43,
+      10,
+      57,
+      27,
+      45,
+      51
+     ]
+    },
+    "dl.google.com": {
+     "offered": [
+      "x25519",
+      "secp256r1",
+      "secp384r1"
+     ],
+     "selected": "x25519",
+     "fp": "0f52347c17f2",
+     "ext_order": [
+      0,
+      23,
+      65281,
+      10,
+      11,
+      5,
+      13,
+      51,
+      45,
+      43
+     ]
+    },
+    "www.googleadservices.com": {
+     "offered": [
+      "x25519",
+      "secp256r1",
+      "secp384r1"
+     ],
+     "selected": "x25519",
+     "fp": "65828ee4e998",
+     "ext_order": [
+      0,
+      23,
+      65281,
+      10,
+      11,
+      35,
+      16,
+      5,
+      13
+     ]
+    },
+    "digitalassetlinks.googleapis.com": {
+     "offered": [
+      "x25519",
+      "secp256r1",
+      "secp384r1"
+     ],
+     "selected": "x25519",
+     "fp": "60d655c40e72",
+     "ext_order": [
+      0,
+      23,
+      65281,
+      10,
+      11,
+      16,
+      5,
+      13,
+      51,
+      45,
+      43,
+      21
+     ]
+    },
+    "www.gstatic.com": {
+     "offered": [
+      "x25519",
+      "secp256r1",
+      "secp384r1"
+     ],
+     "selected": "x25519",
+     "fp": "3ee21a1d11f2",
+     "ext_order": [
+      17513,
+      51,
+      43,
+      45,
+      16,
+      10,
+      0,
+      57,
+      27,
+      13
+     ]
+    },
+    "fonts.gstatic.com": {
+     "offered": [
+      "x25519",
+      "secp256r1",
+      "secp384r1"
+     ],
+     "selected": "x25519",
+     "fp": "cb17de9ab111",
+     "ext_order": [
+      0,
+      23,
+      65281,
+      10,
+      11,
+      5,
+      13,
+      51,
+      45,
+      43,
+      41
+     ]
+    },
+    "gstatic.com": {
+     "offered": [
+      "x25519",
+      "secp256r1",
+      "secp384r1"
+     ],
+     "selected": "x25519",
+     "fp": "0f52347c17f2",
+     "ext_order": [
+      0,
+      23,
+      65281,
+      10,
+      11,
+      5,
+      13,
+      51,
+      45,
+      43
+     ]
+    },
+    "storage.googleapis.com": {
+     "offered": [
+      "x25519",
+      "secp256r1",
+      "secp384r1"
+     ],
+     "selected": "x25519",
+     "fp": "e40208d86de3",
+     "ext_order": [
+      0,
+      23,
+      65281,
+      10,
+      11,
+      5,
+      13,
+      51,
+      45,
+      43,
+      21
+     ]
+    },
+    "prod-nginz-https.wire.com": {
+     "offered": [
+      "x25519",
+      "secp256r1",
+      "secp384r1"
+     ],
+     "selected": "x25519",
+     "fp": "8a589b9633c7",
+     "ext_order": [
+      0,
+      23,
+      65281,
+      10,
+      11,
+      35,
+      16,
+      5,
+      13,
+      51,
+      45,
+      43,
+      21
+     ]
+    },
+    "www.googleapis.com": {
+     "offered": [
+      "x25519",
+      "secp256r1",
+      "secp384r1"
+     ],
+     "selected": "x25519",
+     "fp": "5dc6cddc9948",
+     "ext_order": [
+      43,
+      16,
+      10,
+      45,
+      57,
+      27,
+      51,
+      0,
+      17513,
+      13
+     ]
+    },
+    "discord.com": {
+     "offered": [
+      "x25519",
+      "secp256r1",
+      "secp384r1"
+     ],
+     "selected": "x25519",
+     "fp": "8a589b9633c7",
+     "ext_order": [
+      0,
+      23,
+      65281,
+      10,
+      11,
+      35,
+      16,
+      5,
+      13,
+      51,
+      45,
+      43,
+      21
+     ]
+    },
+    "secure.viber.com": {
+     "offered": [
+      "x25519",
+      "secp256r1",
+      "secp384r1"
+     ],
+     "selected": "x25519",
+     "fp": "8a589b9633c7",
+     "ext_order": [
+      0,
+      23,
+      65281,
+      10,
+      11,
+      35,
+      16,
+      5,
+      13,
+      51,
+      45,
+      43,
+      21
+     ]
+    },
+    "static.whatsapp.net": {
+     "offered": [
+      "x25519",
+      "secp256r1",
+      "secp384r1"
+     ],
+     "selected": "x25519",
+     "fp": "8a589b9633c7",
+     "ext_order": [
+      0,
+      23,
+      65281,
+      10,
+      11,
+      35,
+      16,
+      5,
+      13,
+      51,
+      45,
+      43,
+      21
+     ]
+    },
+    "cdn.signal.org": {
+     "offered": [
+      "x25519",
+      "secp256r1",
+      "secp384r1"
+     ],
+     "selected": "x25519",
+     "fp": "8a589b9633c7",
+     "ext_order": [
+      0,
+      23,
+      65281,
+      10,
+      11,
+      35,
+      16,
+      5,
+      13,
+      51,
+      45,
+      43,
+      21
+     ]
+    },
+    "b-graph.facebook.com": {
+     "offered": [
+      "x25519",
+      "secp256r1",
+      "secp384r1"
+     ],
+     "selected": "x25519",
+     "fp": "8a589b9633c7",
+     "ext_order": [
+      0,
+      23,
+      65281,
+      10,
+      11,
+      35,
+      16,
+      5,
+      13,
+      51,
+      45,
+      43,
+      21
+     ]
+    },
+    "app.element.io": {
+     "offered": [
+      "x25519",
+      "secp256r1",
+      "secp384r1"
+     ],
+     "selected": "x25519",
+     "fp": "8a589b9633c7",
+     "ext_order": [
+      0,
+      23,
+      65281,
+      10,
+      11,
+      35,
+      16,
+      5,
+      13,
+      51,
+      45,
+      43,
+      21
+     ]
+    },
+    "remoteprovisioning.googleapis.com": {
+     "offered": [
+      "x25519",
+      "secp256r1",
+      "secp384r1"
+     ],
+     "selected": "x25519",
+     "fp": "8a589b9633c7",
+     "ext_order": [
+      0,
+      23,
+      65281,
+      10,
+      11,
+      35,
+      16,
+      5,
+      13,
+      51,
+      45,
+      43,
+      21
+     ]
+    },
+    "web.threema.ch": {
+     "offered": [
+      "x25519",
+      "secp256r1",
+      "secp384r1"
+     ],
+     "selected": "x25519",
+     "fp": "8a589b9633c7",
+     "ext_order": [
+      0,
+      23,
+      65281,
+      10,
+      11,
+      35,
+      16,
+      5,
+      13,
+      51,
+      45,
+      43,
+      21
+     ]
+    },
+    "tenor.googleapis.com": {
+     "offered": [
+      "x25519",
+      "secp256r1",
+      "secp384r1"
+     ],
+     "selected": "x25519",
+     "fp": "13c86ec3d7b5",
+     "ext_order": [
+      17513,
+      13,
+      45,
+      16,
+      57,
+      10,
+      51,
+      27,
+      0,
+      43
+     ]
+    },
+    "www.youtube.com": {
+     "offered": [
+      "x25519",
+      "secp256r1",
+      "secp384r1"
+     ],
+     "selected": "x25519",
+     "fp": "2bdf7df9fa66",
+     "ext_order": [
+      51,
+      0,
+      13,
+      10,
+      27,
+      17513,
+      45,
+      16,
+      43,
+      57
+     ]
+    },
+    "gmscompliance-pa.googleapis.com": {
+     "offered": [
+      "x25519",
+      "secp256r1",
+      "secp384r1"
+     ],
+     "selected": "x25519",
+     "fp": "60d655c40e72",
+     "ext_order": [
+      0,
+      23,
+      65281,
+      10,
+      11,
+      16,
+      5,
+      13,
+      51,
+      45,
+      43,
+      21
+     ]
+    },
+    "voilatile-pa.googleapis.com": {
+     "offered": [
+      "x25519",
+      "secp256r1",
+      "secp384r1"
+     ],
+     "selected": "x25519",
+     "fp": "60d655c40e72",
+     "ext_order": [
+      0,
+      23,
+      65281,
+      10,
+      11,
+      16,
+      5,
+      13,
+      51,
+      45,
+      43,
+      21
+     ]
+    }
+   }
+  },
+  "bundled": {
+   "provider_log": [
+    "provider: bundled conscrypt org.conscrypt.Conscrypt$Version@139f22e"
+   ],
+   "connections": {
+    "www.gstatic.com": {
+     "offered": [
+      "x25519",
+      "secp256r1",
+      "secp384r1"
+     ],
+     "selected": "x25519",
+     "fp": "8a589b9633c7",
+     "ext_order": [
+      0,
+      23,
+      65281,
+      10,
+      11,
+      35,
+      16,
+      5,
+      13,
+      51,
+      45,
+      43,
+      21
+     ]
+    },
+    "www.google.com": {
+     "offered": [
+      "x25519",
+      "secp256r1",
+      "secp384r1"
+     ],
+     "selected": "x25519",
+     "fp": "bdb5083057c6",
+     "ext_order": [
+      0,
+      23,
+      65281,
+      10,
+      11,
+      35,
+      16,
+      5,
+      13,
+      51,
+      45,
+      43,
+      41
+     ]
+    },
+    "android.googleapis.com": {
+     "offered": [
+      "x25519",
+      "secp256r1",
+      "secp384r1"
+     ],
+     "selected": "x25519",
+     "fp": "a55b0c5c64d8",
+     "ext_order": [
+      0,
+      23,
+      65281,
+      10,
+      11,
+      5,
+      13,
+      51,
+      45,
+      43,
+      21
+     ]
+    },
+    "prod-nginz-https.wire.com": {
+     "offered": [
+      "X25519MLKEM768",
+      "x25519",
+      "secp256r1",
+      "secp384r1"
+     ],
+     "selected": "X25519MLKEM768",
+     "fp": "f978a4dc2906",
+     "ext_order": [
+      0,
+      23,
+      65281,
+      10,
+      11,
+      35,
+      16,
+      5,
+      13,
+      51,
+      45,
+      43
+     ]
+    },
+    "discord.com": {
+     "offered": [
+      "X25519MLKEM768",
+      "x25519",
+      "secp256r1",
+      "secp384r1"
+     ],
+     "selected": "X25519MLKEM768",
+     "fp": "f978a4dc2906",
+     "ext_order": [
+      0,
+      23,
+      65281,
+      10,
+      11,
+      35,
+      16,
+      5,
+      13,
+      51,
+      45,
+      43
+     ]
+    },
+    "secure.viber.com": {
+     "offered": [
+      "X25519MLKEM768",
+      "x25519",
+      "secp256r1",
+      "secp384r1"
+     ],
+     "selected": "X25519MLKEM768",
+     "fp": "f978a4dc2906",
+     "ext_order": [
+      0,
+      23,
+      65281,
+      10,
+      11,
+      35,
+      16,
+      5,
+      13,
+      51,
+      45,
+      43
+     ]
+    },
+    "static.whatsapp.net": {
+     "offered": [
+      "X25519MLKEM768",
+      "x25519",
+      "secp256r1",
+      "secp384r1"
+     ],
+     "selected": "X25519MLKEM768",
+     "fp": "f978a4dc2906",
+     "ext_order": [
+      0,
+      23,
+      65281,
+      10,
+      11,
+      35,
+      16,
+      5,
+      13,
+      51,
+      45,
+      43
+     ]
+    },
+    "cdn.signal.org": {
+     "offered": [
+      "X25519MLKEM768",
+      "x25519",
+      "secp256r1",
+      "secp384r1"
+     ],
+     "selected": "X25519MLKEM768",
+     "fp": "f978a4dc2906",
+     "ext_order": [
+      0,
+      23,
+      65281,
+      10,
+      11,
+      35,
+      16,
+      5,
+      13,
+      51,
+      45,
+      43
+     ]
+    },
+    "b-graph.facebook.com": {
+     "offered": [
+      "X25519MLKEM768",
+      "x25519",
+      "secp256r1",
+      "secp384r1"
+     ],
+     "selected": "X25519MLKEM768",
+     "fp": "f978a4dc2906",
+     "ext_order": [
+      0,
+      23,
+      65281,
+      10,
+      11,
+      35,
+      16,
+      5,
+      13,
+      51,
+      45,
+      43
+     ]
+    },
+    "app.element.io": {
+     "offered": [
+      "X25519MLKEM768",
+      "x25519",
+      "secp256r1",
+      "secp384r1"
+     ],
+     "selected": "X25519MLKEM768",
+     "fp": "f978a4dc2906",
+     "ext_order": [
+      0,
+      23,
+      65281,
+      10,
+      11,
+      35,
+      16,
+      5,
+      13,
+      51,
+      45,
+      43
+     ]
+    },
+    "web.threema.ch": {
+     "offered": [
+      "X25519MLKEM768",
+      "x25519",
+      "secp256r1",
+      "secp384r1"
+     ],
+     "selected": "X25519MLKEM768",
+     "fp": "f978a4dc2906",
+     "ext_order": [
+      0,
+      23,
+      65281,
+      10,
+      11,
+      35,
+      16,
+      5,
+      13,
+      51,
+      45,
+      43
+     ]
+    },
+    "android.apis.google.com": {
+     "offered": [
+      "x25519",
+      "secp256r1",
+      "secp384r1"
+     ],
+     "selected": "x25519",
+     "fp": "a55b0c5c64d8",
+     "ext_order": [
+      0,
+      23,
+      65281,
+      10,
+      11,
+      5,
+      13,
+      51,
+      45,
+      43,
+      21
+     ]
+    },
+    "youtubei.googleapis.com": {
+     "offered": [
+      "x25519",
+      "secp256r1",
+      "secp384r1"
+     ],
+     "selected": "x25519",
+     "fp": "d184a1fdae31",
+     "ext_order": [
+      57,
+      51,
+      43,
+      13,
+      45,
+      0,
+      27,
+      10,
+      17513,
+      16
+     ]
+    }
+   }
+  }
+ }
+}
