@@ -1,5 +1,21 @@
 [
  {
+  "date": "2026-12-25",
+  "kind": "web",
+  "target": "https://web.whatsapp.com/",
+  "app": "whatsapp",
+  "summary": "ML-DSA/Dilithium strings in web client: 2 -> 0",
+  "level": "important"
+ },
+ {
+  "date": "2026-12-25",
+  "kind": "web",
+  "target": "https://web.whatsapp.com/",
+  "app": "whatsapp",
+  "summary": "X-Wing strings in web client: 2 -> 0",
+  "level": "important"
+ },
+ {
   "date": "2026-12-24",
   "kind": "web",
   "target": "https://web.whatsapp.com/",
