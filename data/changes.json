@@ -1,5 +1,29 @@
 [
  {
+  "date": "2026-12-26",
+  "kind": "web",
+  "target": "https://web.whatsapp.com/",
+  "app": "whatsapp",
+  "summary": "ML-DSA/Dilithium strings in web client: 0 -> 2",
+  "level": "important"
+ },
+ {
+  "date": "2026-12-26",
+  "kind": "web",
+  "target": "https://web.whatsapp.com/",
+  "app": "whatsapp",
+  "summary": "X-Wing strings in web client: 0 -> 2",
+  "level": "important"
+ },
+ {
+  "date": "2026-12-26",
+  "kind": "docs",
+  "target": "Accelerating Meta's Migration to Post-Quantum Cryptography (Engineering at Meta)",
+  "app": "whatsapp",
+  "summary": "Document text changed (no change in post-quantum wording)",
+  "level": "info"
+ },
+ {
   "date": "2026-12-25",
   "kind": "web",
   "target": "https://web.whatsapp.com/",
