@@ -121,7 +121,7 @@
     { tone: "bad", stat: `${cnt("L6", "pq")} of ${apps.length}`, unit: "apps have a quantum-safe safety-number check",
       title: "Safety numbers would not catch a quantum attacker.",
       text: `A safety number is a fingerprint of the old-style key. An attacker who breaks that key gets the same fingerprint, so the check still passes.`,
-      detail: `The hash is not the weak point: a quantum computer does not break SHA-512. The weak point is what gets hashed, the classical identity public key. An attacker who derives the matching private key (Shor's algorithm) can act as that user with the same public key, so the code is unchanged and still matches.`,
+      detail: `The hash is not the weak point: a quantum computer does not break SHA-512. The weak point is what gets hashed, the classical identity public key. An attacker who derives the matching private key (Shor's algorithm) can act as that user with the same public key, so the code is unchanged and still matches. What would fix this: fingerprint a post-quantum key instead, deliver that fingerprint over two separate channels (for example a QR scan and a text message), and let the app compare every copy itself and accept only when all match. One observed channel is then not enough. No app we track does this yet.`,
       href: "#apps", link: `See the “${esc(lname("L6"))}” column` },
     (() => {
       const la = (linking && linking.apps) || {}, ids = Object.keys(la);
@@ -131,7 +131,7 @@
         title: "Adding a device: what is kept off the network matters more than the encryption used.",
         text: `Adding a phone or laptop often sends secret keys or old chats to it. In ${c("can")} apps the service could open a recording of that later with a quantum computer. In ${c("cannot")} apps it stays closed, because a needed value travels only in the QR code, never over the network. ${cnt("L7", "pq")} of ${apps.length} apps check the new device in a quantum-safe way.`,
         detail: `${c("nothing")} apps send nothing secret, and ${c("unknown")} do not document enough to tell. Signal's linking uses classical X25519, yet a recording cannot be opened by the network or the server, because the new device's public key is only in the QR code. ` +
-          `Authentication of the new device is post-quantum in ${cnt("L7", "pq")} of ${apps.length} apps (a strong secret key in the QR code counts) and classical in ${cnt("L7", "classical")}; that matters only against an attacker who has a quantum computer at the time.`,
+          `Authentication of the new device is post-quantum in ${cnt("L7", "pq")} of ${apps.length} apps (a strong secret key in the QR code counts) and classical in ${cnt("L7", "classical")}; that matters only against an attacker who has a quantum computer at the time. What would fix this: pin the new device's post-quantum key only after its fingerprint arrives over two separate channels (the QR code plus a message to the account's phone or email) and all copies match; an attacker then has to control every channel at once, not just see the QR code. No app we track does this yet.`,
         href: "#link-chart", link: "See each app" };
     })(),
     (() => {
