@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-28T02:05:57+00:00",
+ "generated": "2026-12-29T00:41:47+00:00",
  "lab_days": [
   "2026-12-07",
   "2026-12-08",
@@ -19,7 +19,8 @@
   "2026-12-25",
   "2026-12-26",
   "2026-12-27",
-  "2026-12-28"
+  "2026-12-28",
+  "2026-12-29"
  ],
  "scan_days": [
   "2026-12-06",
@@ -42,7 +43,8 @@
   "2026-12-24",
   "2026-12-25",
   "2026-12-26",
-  "2026-12-27"
+  "2026-12-27",
+  "2026-12-28"
  ],
  "missing_lab_days": [
   "2026-12-10",
@@ -52,28 +54,28 @@
  "matched": {
   "unit_note": "connection-day = one distinct (app, protocol, host, offered groups, selected group) signature on one day, as the lab records them (repeated identical connections on a day count once); pair = one (app, host, offered or not) on the latest day",
   "all_days_connection_days": {
-   "negotiated": 98,
-   "app_gap": 280,
+   "negotiated": 105,
+   "app_gap": 298,
    "server_gap": 0,
-   "classical": 19,
-   "unmatched": 4,
-   "total": 401
+   "classical": 20,
+   "unmatched": 1,
+   "total": 424
   },
-  "latest_day": "2026-12-28",
+  "latest_day": "2026-12-29",
   "latest_day_connections": {
    "negotiated": 7,
-   "app_gap": 11,
+   "app_gap": 15,
    "server_gap": 0,
    "classical": 1,
-   "unmatched": 3,
-   "total": 22
+   "unmatched": 0,
+   "total": 23
   },
   "latest_day_pairs": {
    "negotiated": 7,
-   "app_gap": 11,
+   "app_gap": 13,
    "server_gap": 0,
    "classical": 1,
-   "unmatched": 2,
+   "unmatched": 0,
    "total": 21
   },
   "by_app_latest": {
@@ -87,11 +89,11 @@
    },
    "messenger": {
     "negotiated": 0,
-    "app_gap": 4,
+    "app_gap": 8,
     "server_gap": 0,
     "classical": 0,
-    "unmatched": 3,
-    "total": 7
+    "unmatched": 0,
+    "total": 8
    },
    "signal": {
     "negotiated": 3,
@@ -129,61 +131,61 @@
   "by_app_all_days": {
    "discord": {
     "negotiated": 0,
-    "app_gap": 14,
+    "app_gap": 15,
     "server_gap": 0,
     "classical": 0,
     "unmatched": 0,
-    "total": 14
+    "total": 15
    },
    "messenger": {
     "negotiated": 0,
-    "app_gap": 126,
+    "app_gap": 137,
     "server_gap": 0,
     "classical": 0,
-    "unmatched": 4,
-    "total": 130
+    "unmatched": 1,
+    "total": 138
    },
    "signal": {
-    "negotiated": 49,
+    "negotiated": 52,
     "app_gap": 8,
     "server_gap": 0,
     "classical": 0,
     "unmatched": 0,
-    "total": 57
+    "total": 60
    },
    "viber": {
-    "negotiated": 15,
-    "app_gap": 76,
+    "negotiated": 16,
+    "app_gap": 80,
     "server_gap": 0,
-    "classical": 19,
+    "classical": 20,
     "unmatched": 0,
-    "total": 110
+    "total": 116
    },
    "whatsapp": {
-    "negotiated": 34,
-    "app_gap": 39,
+    "negotiated": 37,
+    "app_gap": 40,
     "server_gap": 0,
     "classical": 0,
     "unmatched": 0,
-    "total": 73
+    "total": 77
    },
    "wire": {
     "negotiated": 0,
-    "app_gap": 17,
+    "app_gap": 18,
     "server_gap": 0,
     "classical": 0,
     "unmatched": 0,
-    "total": 17
+    "total": 18
    }
   },
   "server_accepts_pq_share": {
-   "k": 378,
-   "n": 397,
+   "k": 403,
+   "n": 423,
    "unit": "connection-days with a scan"
   },
   "app_offers_pq_share": {
-   "k": 98,
-   "n": 401,
+   "k": 105,
+   "n": 424,
    "unit": "connection-days"
   },
   "classes": {
@@ -196,44 +198,44 @@
   },
   "by_stack": {
    "boringssl-app": {
-    "negotiated": 6,
+    "negotiated": 7,
     "app_gap": 0,
     "server_gap": 0,
     "classical": 0,
     "unmatched": 0,
-    "total": 6
+    "total": 7
    },
    "chromium": {
-    "negotiated": 6,
+    "negotiated": 7,
     "app_gap": 0,
     "server_gap": 0,
     "classical": 0,
     "unmatched": 0,
-    "total": 6
+    "total": 7
    },
    "conscrypt-bundled": {
-    "negotiated": 12,
+    "negotiated": 14,
     "app_gap": 0,
     "server_gap": 0,
     "classical": 0,
     "unmatched": 0,
-    "total": 12
+    "total": 14
    },
    "conscrypt-platform": {
     "negotiated": 0,
-    "app_gap": 34,
+    "app_gap": 40,
     "server_gap": 0,
-    "classical": 6,
+    "classical": 7,
     "unmatched": 0,
-    "total": 40
+    "total": 47
    },
    "fizz": {
-    "negotiated": 18,
-    "app_gap": 46,
+    "negotiated": 21,
+    "app_gap": 58,
     "server_gap": 0,
     "classical": 0,
-    "unmatched": 3,
-    "total": 67
+    "unmatched": 0,
+    "total": 79
    }
   },
   "stack_note": "conscrypt-platform = Android's built-in TLS library; conscrypt-bundled = a newer copy shipped inside the app; fizz = Meta's own library; boringssl-app = the app's own BoringSSL (e.g. libsignal-net); chromium = WebView/Cronet"
@@ -241,27 +243,27 @@
  "sensitivity": {
   "note": "Descriptive only. Independent units are apps and operators, not connection-days.",
   "all": {
-   "negotiated": 98,
-   "app_gap": 280,
+   "negotiated": 105,
+   "app_gap": 298,
    "server_gap": 0,
-   "classical": 19,
-   "unmatched": 4,
-   "total": 401,
-   "app_offered": 98,
-   "non_pq_matched": 299,
-   "app_gap_share_of_non_pq": 0.936
+   "classical": 20,
+   "unmatched": 1,
+   "total": 424,
+   "app_offered": 105,
+   "non_pq_matched": 318,
+   "app_gap_share_of_non_pq": 0.937
   },
   "by_operator": {
    "AMAZON-02": {
-    "negotiated": 44,
-    "app_gap": 99,
+    "negotiated": 47,
+    "app_gap": 104,
     "server_gap": 0,
-    "classical": 14,
+    "classical": 15,
     "unmatched": 0,
-    "total": 157,
-    "app_offered": 44,
-    "non_pq_matched": 113,
-    "app_gap_share_of_non_pq": 0.876
+    "total": 166,
+    "app_offered": 47,
+    "non_pq_matched": 119,
+    "app_gap_share_of_non_pq": 0.874
    },
    "AMAZON-AES": {
     "negotiated": 0,
@@ -275,25 +277,25 @@
     "app_gap_share_of_non_pq": 0.0
    },
    "CLOUDFLARENET": {
-    "negotiated": 19,
-    "app_gap": 14,
+    "negotiated": 20,
+    "app_gap": 15,
     "server_gap": 0,
     "classical": 0,
     "unmatched": 0,
-    "total": 33,
-    "app_offered": 19,
-    "non_pq_matched": 14,
+    "total": 35,
+    "app_offered": 20,
+    "non_pq_matched": 15,
     "app_gap_share_of_non_pq": 1.0
    },
    "FACEBOOK": {
-    "negotiated": 34,
-    "app_gap": 165,
+    "negotiated": 37,
+    "app_gap": 177,
     "server_gap": 0,
     "classical": 0,
-    "unmatched": 4,
-    "total": 203,
-    "app_offered": 34,
-    "non_pq_matched": 165,
+    "unmatched": 1,
+    "total": 215,
+    "app_offered": 37,
+    "non_pq_matched": 177,
     "app_gap_share_of_non_pq": 1.0
    },
    "unknown": {
@@ -310,127 +312,127 @@
   },
   "leave_one_app_out": {
    "discord": {
-    "negotiated": 98,
-    "app_gap": 266,
+    "negotiated": 105,
+    "app_gap": 283,
     "server_gap": 0,
-    "classical": 19,
-    "unmatched": 4,
-    "total": 387,
-    "app_offered": 98,
-    "non_pq_matched": 285,
-    "app_gap_share_of_non_pq": 0.933
+    "classical": 20,
+    "unmatched": 1,
+    "total": 409,
+    "app_offered": 105,
+    "non_pq_matched": 303,
+    "app_gap_share_of_non_pq": 0.934
    },
    "messenger": {
-    "negotiated": 98,
-    "app_gap": 154,
+    "negotiated": 105,
+    "app_gap": 161,
     "server_gap": 0,
-    "classical": 19,
+    "classical": 20,
     "unmatched": 0,
-    "total": 271,
-    "app_offered": 98,
-    "non_pq_matched": 173,
+    "total": 286,
+    "app_offered": 105,
+    "non_pq_matched": 181,
     "app_gap_share_of_non_pq": 0.89
    },
    "signal": {
-    "negotiated": 49,
-    "app_gap": 272,
+    "negotiated": 53,
+    "app_gap": 290,
     "server_gap": 0,
-    "classical": 19,
-    "unmatched": 4,
-    "total": 344,
-    "app_offered": 49,
-    "non_pq_matched": 291,
+    "classical": 20,
+    "unmatched": 1,
+    "total": 364,
+    "app_offered": 53,
+    "non_pq_matched": 310,
     "app_gap_share_of_non_pq": 0.935
    },
    "viber": {
-    "negotiated": 83,
-    "app_gap": 204,
+    "negotiated": 89,
+    "app_gap": 218,
     "server_gap": 0,
     "classical": 0,
-    "unmatched": 4,
-    "total": 291,
-    "app_offered": 83,
-    "non_pq_matched": 204,
+    "unmatched": 1,
+    "total": 308,
+    "app_offered": 89,
+    "non_pq_matched": 218,
     "app_gap_share_of_non_pq": 1.0
    },
    "whatsapp": {
-    "negotiated": 64,
-    "app_gap": 241,
+    "negotiated": 68,
+    "app_gap": 258,
     "server_gap": 0,
-    "classical": 19,
-    "unmatched": 4,
-    "total": 328,
-    "app_offered": 64,
-    "non_pq_matched": 260,
-    "app_gap_share_of_non_pq": 0.927
+    "classical": 20,
+    "unmatched": 1,
+    "total": 347,
+    "app_offered": 68,
+    "non_pq_matched": 278,
+    "app_gap_share_of_non_pq": 0.928
    },
    "wire": {
-    "negotiated": 98,
-    "app_gap": 263,
+    "negotiated": 105,
+    "app_gap": 280,
     "server_gap": 0,
-    "classical": 19,
-    "unmatched": 4,
-    "total": 384,
-    "app_offered": 98,
-    "non_pq_matched": 282,
+    "classical": 20,
+    "unmatched": 1,
+    "total": 406,
+    "app_offered": 105,
+    "non_pq_matched": 300,
     "app_gap_share_of_non_pq": 0.933
    }
   },
   "leave_one_operator_out": {
    "AMAZON-02": {
-    "negotiated": 54,
-    "app_gap": 181,
+    "negotiated": 58,
+    "app_gap": 194,
     "server_gap": 0,
     "classical": 5,
-    "unmatched": 4,
-    "total": 244,
-    "app_offered": 54,
-    "non_pq_matched": 186,
-    "app_gap_share_of_non_pq": 0.973
+    "unmatched": 1,
+    "total": 258,
+    "app_offered": 58,
+    "non_pq_matched": 199,
+    "app_gap_share_of_non_pq": 0.975
    },
    "AMAZON-AES": {
-    "negotiated": 98,
-    "app_gap": 280,
+    "negotiated": 105,
+    "app_gap": 298,
     "server_gap": 0,
-    "classical": 14,
-    "unmatched": 4,
-    "total": 396,
-    "app_offered": 98,
-    "non_pq_matched": 294,
+    "classical": 15,
+    "unmatched": 1,
+    "total": 419,
+    "app_offered": 105,
+    "non_pq_matched": 313,
     "app_gap_share_of_non_pq": 0.952
    },
    "CLOUDFLARENET": {
-    "negotiated": 79,
-    "app_gap": 266,
+    "negotiated": 85,
+    "app_gap": 283,
     "server_gap": 0,
-    "classical": 19,
-    "unmatched": 4,
-    "total": 368,
-    "app_offered": 79,
-    "non_pq_matched": 285,
-    "app_gap_share_of_non_pq": 0.933
+    "classical": 20,
+    "unmatched": 1,
+    "total": 389,
+    "app_offered": 85,
+    "non_pq_matched": 303,
+    "app_gap_share_of_non_pq": 0.934
    },
    "FACEBOOK": {
-    "negotiated": 64,
-    "app_gap": 115,
+    "negotiated": 68,
+    "app_gap": 121,
     "server_gap": 0,
-    "classical": 19,
+    "classical": 20,
     "unmatched": 0,
-    "total": 198,
-    "app_offered": 64,
-    "non_pq_matched": 134,
+    "total": 209,
+    "app_offered": 68,
+    "non_pq_matched": 141,
     "app_gap_share_of_non_pq": 0.858
    },
    "unknown": {
-    "negotiated": 97,
-    "app_gap": 278,
+    "negotiated": 104,
+    "app_gap": 296,
     "server_gap": 0,
-    "classical": 19,
-    "unmatched": 4,
-    "total": 398,
-    "app_offered": 97,
-    "non_pq_matched": 297,
-    "app_gap_share_of_non_pq": 0.936
+    "classical": 20,
+    "unmatched": 1,
+    "total": 421,
+    "app_offered": 104,
+    "non_pq_matched": 316,
+    "app_gap_share_of_non_pq": 0.937
    }
   },
   "apps_where_app_gap_dominates": [
@@ -452,7 +454,7 @@
   ]
  },
  "app_level": {
-  "latest_day": "2026-12-28",
+  "latest_day": "2026-12-29",
   "apps_run": [
    "briar",
    "discord",
@@ -611,40 +613,40 @@
   }
  ],
  "stability": {
-  "overall_class_agreement": 0.963,
+  "overall_class_agreement": 0.965,
   "by_app": {
    "discord": {
-    "days": 14,
+    "days": 15,
     "versions": 5,
     "class_agreement_within_version": 1.0,
     "host_set_jaccard_mean": 1.0
    },
    "messenger": {
-    "days": 19,
+    "days": 20,
     "versions": 3,
     "class_agreement_within_version": 1.0,
-    "host_set_jaccard_mean": 0.408
+    "host_set_jaccard_mean": 0.424
    },
    "signal": {
-    "days": 19,
+    "days": 20,
     "versions": 4,
     "class_agreement_within_version": 1.0,
     "host_set_jaccard_mean": 1.0
    },
    "viber": {
-    "days": 19,
+    "days": 20,
     "versions": 4,
-    "class_agreement_within_version": 0.789,
-    "host_set_jaccard_mean": 0.981
+    "class_agreement_within_version": 0.8,
+    "host_set_jaccard_mean": 0.982
    },
    "whatsapp": {
-    "days": 19,
+    "days": 20,
     "versions": 7,
     "class_agreement_within_version": 1.0,
     "host_set_jaccard_mean": 1.0
    },
    "wire": {
-    "days": 17,
+    "days": 18,
     "versions": 2,
     "class_agreement_within_version": 1.0,
     "host_set_jaccard_mean": 1.0
@@ -653,8 +655,8 @@
  },
  "web_clients": {
   "whatsapp": {
-   "days": 21,
-   "days_with_pq_names": 7,
+   "days": 22,
+   "days_with_pq_names": 8,
    "first_day_with_pq_names": "2026-12-12",
    "pq_days": [
     {
@@ -718,11 +720,21 @@
       "PQXDH": 19
      },
      "scripts": 9
+    },
+    {
+     "day": "2026-12-28",
+     "hits": {
+      "ML-KEM/Kyber": 164,
+      "ML-DSA/Dilithium": 2,
+      "X-Wing": 2,
+      "PQXDH": 19
+     },
+     "scripts": 9
     }
    ]
   },
   "element": {
-   "days": 21,
+   "days": 22,
    "days_with_pq_names": 0,
    "first_day_with_pq_names": null,
    "pq_days": []
@@ -734,7 +746,7 @@
    "pq_days": []
   },
   "wire": {
-   "days": 21,
+   "days": 22,
    "days_with_pq_names": 0,
    "first_day_with_pq_names": null,
    "pq_days": []
@@ -887,13 +899,13 @@
   "hosts": {
    "b-graph.facebook.com": {
     "app": "messenger",
-    "ip": "57.144.20.1",
+    "ip": "157.240.254.35",
     "asn": 32934,
     "operator": "FACEBOOK - Meta Platforms, Inc., US"
    },
    "lookaside.facebook.com": {
     "app": "messenger",
-    "ip": "157.240.254.7",
+    "ip": "57.144.194.128",
     "asn": 32934,
     "operator": "FACEBOOK - Meta Platforms, Inc., US"
    },
@@ -903,9 +915,9 @@
     "asn": 32934,
     "operator": "FACEBOOK - Meta Platforms, Inc., US"
    },
-   "scontent-lga3-2.xx.fbcdn.net": {
+   "scontent-ord5-1.xx.fbcdn.net": {
     "app": "messenger",
-    "ip": "157.240.241.1",
+    "ip": "57.144.204.128",
     "asn": 32934,
     "operator": "FACEBOOK - Meta Platforms, Inc., US"
    },
@@ -923,13 +935,13 @@
    },
    "discord.com": {
     "app": "discord",
-    "ip": "162.159.135.232",
+    "ip": "162.159.128.233",
     "asn": 13335,
     "operator": "CLOUDFLARENET - Cloudflare, Inc., US"
    },
    "abff.viber.com": {
     "app": "viber",
-    "ip": "18.160.249.2",
+    "ip": "18.160.249.120",
     "asn": 16509,
     "operator": "AMAZON-02 - Amazon.com, Inc., US"
    },
@@ -941,13 +953,13 @@
    },
    "content.cdn.viber.com": {
     "app": "viber",
-    "ip": "99.86.77.17",
+    "ip": "99.86.77.6",
     "asn": 16509,
     "operator": "AMAZON-02 - Amazon.com, Inc., US"
    },
    "data-events.cdn.viber.com": {
     "app": "viber",
-    "ip": "3.170.152.65",
+    "ip": "3.170.152.56",
     "asn": 16509,
     "operator": "AMAZON-02 - Amazon.com, Inc., US"
    },
@@ -959,7 +971,7 @@
    },
    "cdn.signal.org": {
     "app": "signal",
-    "ip": "3.171.22.129",
+    "ip": "3.171.22.48",
     "asn": 16509,
     "operator": "AMAZON-02 - Amazon.com, Inc., US"
    },
@@ -971,13 +983,13 @@
    },
    "updates2.signal.org": {
     "app": "signal",
-    "ip": "104.18.26.44",
+    "ip": "104.18.27.44",
     "asn": 13335,
     "operator": "CLOUDFLARENET - Cloudflare, Inc., US"
    },
    "api.whatsapp.net": {
     "app": "whatsapp",
-    "ip": "157.240.254.60",
+    "ip": "57.144.195.32",
     "asn": 32934,
     "operator": "FACEBOOK - Meta Platforms, Inc., US"
    },
@@ -989,7 +1001,7 @@
    },
    "v.whatsapp.net": {
     "app": "whatsapp",
-    "ip": "57.144.21.32",
+    "ip": "57.144.195.32",
     "asn": 32934,
     "operator": "FACEBOOK - Meta Platforms, Inc., US"
    },
@@ -1020,7 +1032,7 @@
     "b-graph.facebook.com",
     "lookaside.facebook.com",
     "scontent-dfw5-2.xx.fbcdn.net",
-    "scontent-lga3-2.xx.fbcdn.net",
+    "scontent-ord5-1.xx.fbcdn.net",
     "static-dfw5-2.xx.fbcdn.net",
     "static.whatsapp.net",
     "v.whatsapp.net",
@@ -1181,6 +1193,14 @@
     "pq_offered": 0,
     "pq_selected": 0,
     "class": "no_vendor_tls"
+   },
+   {
+    "day": "2026-12-29",
+    "version": "1.5.24",
+    "vendor_tls": 0,
+    "pq_offered": 0,
+    "pq_selected": 0,
+    "class": "no_vendor_tls"
    }
   ],
   "discord": [
@@ -1335,6 +1355,14 @@
     "pq_offered": 0,
     "pq_selected": 0,
     "class": "none"
+   },
+   {
+    "day": "2026-12-29",
+    "version": "359.24 - Stable",
+    "vendor_tls": 1,
+    "pq_offered": 0,
+    "pq_selected": 0,
+    "class": "none"
    }
   ],
   "element": [
@@ -1468,6 +1496,14 @@
    },
    {
     "day": "2026-12-28",
+    "version": "26.12.3",
+    "vendor_tls": 0,
+    "pq_offered": 0,
+    "pq_selected": 0,
+    "class": "no_vendor_tls"
+   },
+   {
+    "day": "2026-12-29",
     "version": "26.12.3",
     "vendor_tls": 0,
     "pq_offered": 0,
@@ -1627,6 +1663,14 @@
     "pq_offered": 0,
     "pq_selected": 0,
     "class": "none"
+   },
+   {
+    "day": "2026-12-29",
+    "version": "591.1.0.72.94",
+    "vendor_tls": 8,
+    "pq_offered": 0,
+    "pq_selected": 0,
+    "class": "none"
    }
   ],
   "session": [
@@ -1760,6 +1804,14 @@
    },
    {
     "day": "2026-12-28",
+    "version": "1.33.12",
+    "vendor_tls": 0,
+    "pq_offered": 0,
+    "pq_selected": 0,
+    "class": "no_vendor_tls"
+   },
+   {
+    "day": "2026-12-29",
     "version": "1.33.12",
     "vendor_tls": 0,
     "pq_offered": 0,
@@ -1919,6 +1971,14 @@
     "pq_offered": 3,
     "pq_selected": 3,
     "class": "all"
+   },
+   {
+    "day": "2026-12-29",
+    "version": "8.39.5",
+    "vendor_tls": 3,
+    "pq_offered": 3,
+    "pq_selected": 3,
+    "class": "all"
    }
   ],
   "simplex": [
@@ -2052,6 +2112,14 @@
    },
    {
     "day": "2026-12-28",
+    "version": "7.1.10",
+    "vendor_tls": 0,
+    "pq_offered": 0,
+    "pq_selected": 0,
+    "class": "no_vendor_tls"
+   },
+   {
+    "day": "2026-12-29",
     "version": "7.1.10",
     "vendor_tls": 0,
     "pq_offered": 0,
@@ -2211,6 +2279,14 @@
     "pq_offered": 0,
     "pq_selected": 0,
     "class": "no_vendor_tls"
+   },
+   {
+    "day": "2026-12-29",
+    "version": "13.4.6",
+    "vendor_tls": 0,
+    "pq_offered": 0,
+    "pq_selected": 0,
+    "class": "no_vendor_tls"
    }
   ],
   "threema": [
@@ -2360,6 +2436,14 @@
    },
    {
     "day": "2026-12-28",
+    "version": "6.5.3l",
+    "vendor_tls": 0,
+    "pq_offered": 0,
+    "pq_selected": 0,
+    "class": "no_vendor_tls"
+   },
+   {
+    "day": "2026-12-29",
     "version": "6.5.3l",
     "vendor_tls": 0,
     "pq_offered": 0,
@@ -2519,6 +2603,14 @@
     "pq_offered": 1,
     "pq_selected": 1,
     "class": "some"
+   },
+   {
+    "day": "2026-12-29",
+    "version": "29.11.2.0",
+    "vendor_tls": 6,
+    "pq_offered": 1,
+    "pq_selected": 1,
+    "class": "some"
    }
   ],
   "whatsapp": [
@@ -2673,6 +2765,14 @@
     "pq_offered": 3,
     "pq_selected": 3,
     "class": "some"
+   },
+   {
+    "day": "2026-12-29",
+    "version": "2.27.1.71",
+    "vendor_tls": 4,
+    "pq_offered": 3,
+    "pq_selected": 3,
+    "class": "some"
    }
   ],
   "wire": [
@@ -2811,16 +2911,24 @@
     "pq_offered": 0,
     "pq_selected": 0,
     "class": "none"
+   },
+   {
+    "day": "2026-12-29",
+    "version": "4.40.0-59243-prod",
+    "vendor_tls": 1,
+    "pq_offered": 0,
+    "pq_selected": 0,
+    "class": "none"
    }
   ]
  },
  "connections_latest_day": [
   {
-   "day": "2026-12-28",
+   "day": "2026-12-29",
    "app": "messenger",
    "version": "591.1.0.72.94",
    "host": "b-graph.facebook.com",
-   "ip": "57.144.20.1",
+   "ip": "157.240.254.35",
    "proto": "QUIC",
    "offered": [
     "x25519",
@@ -2831,16 +2939,16 @@
    "app_offered_pq": false,
    "negotiated_pq": false,
    "server_accepts_pq": true,
-   "server_scan_day": "2026-12-27",
+   "server_scan_day": "2026-12-28",
    "class": "app_gap",
    "operator": "FACEBOOK"
   },
   {
-   "day": "2026-12-28",
+   "day": "2026-12-29",
    "app": "messenger",
    "version": "591.1.0.72.94",
    "host": "lookaside.facebook.com",
-   "ip": "157.240.254.7",
+   "ip": "57.144.194.128",
    "proto": "QUIC",
    "offered": [
     "x25519",
@@ -2851,12 +2959,12 @@
    "app_offered_pq": false,
    "negotiated_pq": false,
    "server_accepts_pq": true,
-   "server_scan_day": "2026-12-27",
+   "server_scan_day": "2026-12-28",
    "class": "app_gap",
    "operator": "FACEBOOK"
   },
   {
-   "day": "2026-12-28",
+   "day": "2026-12-29",
    "app": "messenger",
    "version": "591.1.0.72.94",
    "host": "scontent-dfw5-2.xx.fbcdn.net",
@@ -2870,13 +2978,13 @@
    "stack": "fizz",
    "app_offered_pq": false,
    "negotiated_pq": false,
-   "server_accepts_pq": null,
-   "server_scan_day": null,
-   "class": "unmatched",
+   "server_accepts_pq": true,
+   "server_scan_day": "2026-12-28",
+   "class": "app_gap",
    "operator": "FACEBOOK"
   },
   {
-   "day": "2026-12-28",
+   "day": "2026-12-29",
    "app": "messenger",
    "version": "591.1.0.72.94",
    "host": "scontent-dfw5-2.xx.fbcdn.net",
@@ -2890,17 +2998,37 @@
    "stack": "fizz",
    "app_offered_pq": false,
    "negotiated_pq": false,
-   "server_accepts_pq": null,
-   "server_scan_day": null,
-   "class": "unmatched",
+   "server_accepts_pq": true,
+   "server_scan_day": "2026-12-28",
+   "class": "app_gap",
    "operator": "FACEBOOK"
   },
   {
-   "day": "2026-12-28",
+   "day": "2026-12-29",
    "app": "messenger",
    "version": "591.1.0.72.94",
-   "host": "scontent-lga3-2.xx.fbcdn.net",
-   "ip": "157.240.241.1",
+   "host": "scontent-ord5-1.xx.fbcdn.net",
+   "ip": "57.144.204.128",
+   "proto": "TLS",
+   "offered": [
+    "x25519",
+    "secp256r1"
+   ],
+   "selected": "x25519",
+   "stack": "fizz",
+   "app_offered_pq": false,
+   "negotiated_pq": false,
+   "server_accepts_pq": true,
+   "server_scan_day": "2026-12-20",
+   "class": "app_gap",
+   "operator": "FACEBOOK"
+  },
+  {
+   "day": "2026-12-29",
+   "app": "messenger",
+   "version": "591.1.0.72.94",
+   "host": "scontent-ord5-1.xx.fbcdn.net",
+   "ip": "57.144.204.128",
    "proto": "QUIC",
    "offered": [
     "x25519",
@@ -2911,12 +3039,12 @@
    "app_offered_pq": false,
    "negotiated_pq": false,
    "server_accepts_pq": true,
-   "server_scan_day": "2026-12-27",
+   "server_scan_day": "2026-12-20",
    "class": "app_gap",
    "operator": "FACEBOOK"
   },
   {
-   "day": "2026-12-28",
+   "day": "2026-12-29",
    "app": "messenger",
    "version": "591.1.0.72.94",
    "host": "static-dfw5-2.xx.fbcdn.net",
@@ -2930,13 +3058,13 @@
    "stack": "fizz",
    "app_offered_pq": false,
    "negotiated_pq": false,
-   "server_accepts_pq": null,
-   "server_scan_day": null,
-   "class": "unmatched",
+   "server_accepts_pq": true,
+   "server_scan_day": "2026-12-28",
+   "class": "app_gap",
    "operator": "FACEBOOK"
   },
   {
-   "day": "2026-12-28",
+   "day": "2026-12-29",
    "app": "messenger",
    "version": "591.1.0.72.94",
    "host": "z-m-gateway.facebook.com",
@@ -2951,16 +3079,16 @@
    "app_offered_pq": false,
    "negotiated_pq": false,
    "server_accepts_pq": true,
-   "server_scan_day": "2026-12-27",
+   "server_scan_day": "2026-12-28",
    "class": "app_gap",
    "operator": "FACEBOOK"
   },
   {
-   "day": "2026-12-28",
+   "day": "2026-12-29",
    "app": "discord",
    "version": "359.24 - Stable",
    "host": "discord.com",
-   "ip": "162.159.135.232",
+   "ip": "162.159.128.233",
    "proto": "TLS",
    "offered": [
     "x25519",
@@ -2972,16 +3100,16 @@
    "app_offered_pq": false,
    "negotiated_pq": false,
    "server_accepts_pq": true,
-   "server_scan_day": "2026-12-27",
+   "server_scan_day": "2026-12-28",
    "class": "app_gap",
    "operator": "CLOUDFLARENET"
   },
   {
-   "day": "2026-12-28",
+   "day": "2026-12-29",
    "app": "viber",
    "version": "29.11.2.0",
    "host": "abff.viber.com",
-   "ip": "18.160.249.2",
+   "ip": "18.160.249.120",
    "proto": "TLS",
    "offered": [
     "x25519",
@@ -2993,12 +3121,12 @@
    "app_offered_pq": false,
    "negotiated_pq": false,
    "server_accepts_pq": true,
-   "server_scan_day": "2026-12-27",
+   "server_scan_day": "2026-12-28",
    "class": "app_gap",
    "operator": "AMAZON-02"
   },
   {
-   "day": "2026-12-28",
+   "day": "2026-12-29",
    "app": "viber",
    "version": "29.11.2.0",
    "host": "abtest.api.viber.com",
@@ -3014,16 +3142,16 @@
    "app_offered_pq": false,
    "negotiated_pq": false,
    "server_accepts_pq": false,
-   "server_scan_day": "2026-12-27",
+   "server_scan_day": "2026-12-28",
    "class": "classical",
    "operator": "AMAZON-02"
   },
   {
-   "day": "2026-12-28",
+   "day": "2026-12-29",
    "app": "viber",
    "version": "29.11.2.0",
    "host": "content.cdn.viber.com",
-   "ip": "99.86.77.17",
+   "ip": "99.86.77.6",
    "proto": "TLS",
    "offered": [
     "x25519",
@@ -3035,16 +3163,16 @@
    "app_offered_pq": false,
    "negotiated_pq": false,
    "server_accepts_pq": true,
-   "server_scan_day": "2026-12-27",
+   "server_scan_day": "2026-12-28",
    "class": "app_gap",
    "operator": "AMAZON-02"
   },
   {
-   "day": "2026-12-28",
+   "day": "2026-12-29",
    "app": "viber",
    "version": "29.11.2.0",
    "host": "content.cdn.viber.com",
-   "ip": "99.86.77.17",
+   "ip": "99.86.77.6",
    "proto": "TLS",
    "offered": [
     "X25519MLKEM768",
@@ -3057,16 +3185,16 @@
    "app_offered_pq": true,
    "negotiated_pq": true,
    "server_accepts_pq": true,
-   "server_scan_day": "2026-12-27",
+   "server_scan_day": "2026-12-28",
    "class": "negotiated",
    "operator": "AMAZON-02"
   },
   {
-   "day": "2026-12-28",
+   "day": "2026-12-29",
    "app": "viber",
    "version": "29.11.2.0",
    "host": "data-events.cdn.viber.com",
-   "ip": "3.170.152.65",
+   "ip": "3.170.152.56",
    "proto": "TLS",
    "offered": [
     "x25519",
@@ -3078,12 +3206,12 @@
    "app_offered_pq": false,
    "negotiated_pq": false,
    "server_accepts_pq": true,
-   "server_scan_day": "2026-12-27",
+   "server_scan_day": "2026-12-28",
    "class": "app_gap",
    "operator": "AMAZON-02"
   },
   {
-   "day": "2026-12-28",
+   "day": "2026-12-29",
    "app": "viber",
    "version": "29.11.2.0",
    "host": "secure.viber.com",
@@ -3099,16 +3227,16 @@
    "app_offered_pq": false,
    "negotiated_pq": false,
    "server_accepts_pq": true,
-   "server_scan_day": "2026-12-27",
+   "server_scan_day": "2026-12-28",
    "class": "app_gap",
    "operator": "AMAZON-02"
   },
   {
-   "day": "2026-12-28",
+   "day": "2026-12-29",
    "app": "signal",
    "version": "8.39.5",
    "host": "cdn.signal.org",
-   "ip": "3.171.22.129",
+   "ip": "3.171.22.48",
    "proto": "TLS",
    "offered": [
     "X25519MLKEM768",
@@ -3121,12 +3249,12 @@
    "app_offered_pq": true,
    "negotiated_pq": true,
    "server_accepts_pq": true,
-   "server_scan_day": "2026-12-27",
+   "server_scan_day": "2026-12-28",
    "class": "negotiated",
    "operator": "AMAZON-02"
   },
   {
-   "day": "2026-12-28",
+   "day": "2026-12-29",
    "app": "signal",
    "version": "8.39.5",
    "host": "grpc.chat.signal.org",
@@ -3143,16 +3271,16 @@
    "app_offered_pq": true,
    "negotiated_pq": true,
    "server_accepts_pq": true,
-   "server_scan_day": "2026-12-27",
+   "server_scan_day": "2026-12-28",
    "class": "negotiated",
    "operator": "AMAZON-02"
   },
   {
-   "day": "2026-12-28",
+   "day": "2026-12-29",
    "app": "signal",
    "version": "8.39.5",
    "host": "updates2.signal.org",
-   "ip": "104.18.26.44",
+   "ip": "104.18.27.44",
    "proto": "TLS",
    "offered": [
     "X25519MLKEM768",
@@ -3165,16 +3293,16 @@
    "app_offered_pq": true,
    "negotiated_pq": true,
    "server_accepts_pq": true,
-   "server_scan_day": "2026-12-27",
+   "server_scan_day": "2026-12-28",
    "class": "negotiated",
    "operator": "CLOUDFLARENET"
   },
   {
-   "day": "2026-12-28",
+   "day": "2026-12-29",
    "app": "whatsapp",
    "version": "2.27.1.71",
    "host": "api.whatsapp.net",
-   "ip": "157.240.254.60",
+   "ip": "57.144.195.32",
    "proto": "QUIC",
    "offered": [
     "X25519MLKEM768",
@@ -3186,12 +3314,12 @@
    "app_offered_pq": true,
    "negotiated_pq": true,
    "server_accepts_pq": true,
-   "server_scan_day": "2026-12-27",
+   "server_scan_day": "2026-12-28",
    "class": "negotiated",
    "operator": "FACEBOOK"
   },
   {
-   "day": "2026-12-28",
+   "day": "2026-12-29",
    "app": "whatsapp",
    "version": "2.27.1.71",
    "host": "static.whatsapp.net",
@@ -3207,16 +3335,16 @@
    "app_offered_pq": true,
    "negotiated_pq": true,
    "server_accepts_pq": true,
-   "server_scan_day": "2026-12-27",
+   "server_scan_day": "2026-12-28",
    "class": "negotiated",
    "operator": "FACEBOOK"
   },
   {
-   "day": "2026-12-28",
+   "day": "2026-12-29",
    "app": "whatsapp",
    "version": "2.27.1.71",
    "host": "v.whatsapp.net",
-   "ip": "57.144.21.32",
+   "ip": "57.144.195.32",
    "proto": "QUIC",
    "offered": [
     "X25519MLKEM768",
@@ -3228,16 +3356,16 @@
    "app_offered_pq": true,
    "negotiated_pq": true,
    "server_accepts_pq": true,
-   "server_scan_day": "2026-12-27",
+   "server_scan_day": "2026-12-28",
    "class": "negotiated",
    "operator": "FACEBOOK"
   },
   {
-   "day": "2026-12-28",
+   "day": "2026-12-29",
    "app": "whatsapp",
    "version": "2.27.1.71",
    "host": "v.whatsapp.net",
-   "ip": "57.144.21.32",
+   "ip": "57.144.195.32",
    "proto": "QUIC",
    "offered": [
     "x25519",
@@ -3248,12 +3376,12 @@
    "app_offered_pq": false,
    "negotiated_pq": false,
    "server_accepts_pq": true,
-   "server_scan_day": "2026-12-27",
+   "server_scan_day": "2026-12-28",
    "class": "app_gap",
    "operator": "FACEBOOK"
   },
   {
-   "day": "2026-12-28",
+   "day": "2026-12-29",
    "app": "wire",
    "version": "4.40.0-59243-prod",
    "host": "prod-nginz-https.wire.com",
@@ -3269,7 +3397,7 @@
    "app_offered_pq": false,
    "negotiated_pq": false,
    "server_accepts_pq": true,
-   "server_scan_day": "2026-12-27",
+   "server_scan_day": "2026-12-28",
    "class": "app_gap",
    "operator": "AMAZON-02"
   }
@@ -3848,6 +3976,10 @@
    "operator": "AMAZON-02 - Amazon.com, Inc., US"
   },
   "3.171.22.129": {
+   "asn": 16509,
+   "operator": "AMAZON-02 - Amazon.com, Inc., US"
+  },
+  "18.160.249.120": {
    "asn": 16509,
    "operator": "AMAZON-02 - Amazon.com, Inc., US"
   }
