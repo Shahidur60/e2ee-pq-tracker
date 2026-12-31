@@ -1,5 +1,13 @@
 [
  {
+  "date": "2026-12-31",
+  "kind": "code",
+  "target": "simplex-chat/simplexmq",
+  "app": "simplexmq",
+  "summary": "post-quantum KEM references: 40 -> 41",
+  "level": "info"
+ },
+ {
   "date": "2026-12-30",
   "kind": "docs",
   "target": "Accelerating Meta's Migration to Post-Quantum Cryptography (Engineering at Meta)",
