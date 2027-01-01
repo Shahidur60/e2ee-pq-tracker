@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-31T02:21:47+00:00",
- "started": "2026-12-31T01:55:05+00:00",
+ "generated": "2027-01-01T02:30:55+00:00",
+ "started": "2027-01-01T02:06:16+00:00",
  "emulator": {
   "abis": "x86_64,arm64-v8a",
   "sdk": "34",
@@ -191,25 +191,67 @@
    },
    "splits": [],
    "run": {
-    "started": "2026-12-31T02:00:57+00:00",
+    "started": "2027-01-01T02:10:25+00:00",
     "emulator_image": "google/sdk_gphone64_x86_64/emu64xa:14/UE1A.230829.050/12077443:userdebug/dev-keys",
     "install": "Performing Streamed Install\nSuccess",
-    "t0": 1798682496.1578891,
+    "t0": 1798769455.7107801,
     "launched": true,
     "onboarding": [],
     "foreground": "com.facebook.orca/com.facebook.bloks.messenger.activity.MSGBloksActivity",
     "crashed": false,
-    "t1": 1798682586.2075047,
+    "t1": 1798769545.7498486,
     "seconds": 90,
-    "pcap_bytes": 39284822
+    "pcap_bytes": 124382601
    },
    "traffic": {
     "tls": [
      {
+      "stack": "conscrypt-platform",
+      "proto": "TLS",
+      "sni": "b-graph.facebook.com",
+      "ip": "57.144.194.1",
+      "port": "443",
+      "offered": [
+       "x25519",
+       "secp256r1",
+       "secp384r1"
+      ],
+      "key_shares": [
+       "x25519"
+      ],
+      "selected": "x25519",
+      "tls_version": "1.3",
+      "stack_fp": "8a589b9633c7",
+      "alpn": [
+       "http/1.1"
+      ],
+      "grease": false,
+      "n_ciphers": 17,
+      "ext_order": [
+       0,
+       23,
+       65281,
+       10,
+       11,
+       35,
+       16,
+       5,
+       13,
+       51,
+       45,
+       43,
+       21
+      ],
+      "pq_offered": false,
+      "pq_selected": false,
+      "category": "vendor",
+      "system": false
+     },
+     {
       "stack": "fizz",
       "proto": "QUIC",
       "sni": "b-graph.facebook.com",
-      "ip": "57.144.230.1",
+      "ip": "57.144.194.1",
       "port": "443",
       "offered": [
        "x25519",
@@ -245,7 +287,7 @@
       "stack": "fizz",
       "proto": "QUIC",
       "sni": "lookaside.facebook.com",
-      "ip": "57.144.196.128",
+      "ip": "57.144.20.128",
       "port": "443",
       "offered": [
        "x25519",
@@ -280,8 +322,8 @@
      {
       "stack": "fizz",
       "proto": "TLS",
-      "sni": "scontent-iad6-1.xx.fbcdn.net",
-      "ip": "57.145.2.128",
+      "sni": "scontent-dfw6-1.xx.fbcdn.net",
+      "ip": "57.144.200.128",
       "port": "443",
       "offered": [
        "x25519",
@@ -315,8 +357,79 @@
      {
       "stack": "fizz",
       "proto": "QUIC",
-      "sni": "scontent-iad6-1.xx.fbcdn.net",
-      "ip": "57.145.2.128",
+      "sni": "scontent-dfw6-1.xx.fbcdn.net",
+      "ip": "57.144.200.128",
+      "port": "443",
+      "offered": [
+       "x25519",
+       "secp256r1"
+      ],
+      "key_shares": [
+       "x25519"
+      ],
+      "selected": "x25519",
+      "tls_version": "1.3",
+      "stack_fp": "a4f35e0be31c",
+      "alpn": [
+       "h3-alias-02"
+      ],
+      "grease": false,
+      "n_ciphers": 1,
+      "ext_order": [
+       0,
+       43,
+       10,
+       51,
+       13,
+       16,
+       45,
+       57
+      ],
+      "pq_offered": false,
+      "pq_selected": false,
+      "category": "vendor",
+      "system": false
+     },
+     {
+      "stack": "fizz",
+      "proto": "TLS",
+      "sni": "scontent-ord5-2.xx.fbcdn.net",
+      "ip": "157.240.254.7",
+      "port": "443",
+      "offered": [
+       "x25519",
+       "secp256r1"
+      ],
+      "key_shares": [
+       "x25519"
+      ],
+      "selected": "x25519",
+      "tls_version": "1.3",
+      "stack_fp": "d9846d77d739",
+      "alpn": [
+       "h2"
+      ],
+      "grease": false,
+      "n_ciphers": 1,
+      "ext_order": [
+       0,
+       43,
+       10,
+       51,
+       13,
+       16,
+       45
+      ],
+      "pq_offered": false,
+      "pq_selected": false,
+      "category": "vendor",
+      "system": false
+     },
+     {
+      "stack": "fizz",
+      "proto": "QUIC",
+      "sni": "scontent-ord5-2.xx.fbcdn.net",
+      "ip": "157.240.254.7",
       "port": "443",
       "offered": [
        "x25519",
@@ -351,44 +464,8 @@
      {
       "stack": "fizz",
       "proto": "QUIC",
-      "sni": "scontent-lga3-2.xx.fbcdn.net",
-      "ip": "157.240.241.1",
-      "port": "443",
-      "offered": [
-       "x25519",
-       "secp256r1"
-      ],
-      "key_shares": [
-       "x25519"
-      ],
-      "selected": "x25519",
-      "tls_version": "1.3",
-      "stack_fp": "a4f35e0be31c",
-      "alpn": [
-       "h3-alias-02"
-      ],
-      "grease": false,
-      "n_ciphers": 1,
-      "ext_order": [
-       0,
-       43,
-       10,
-       51,
-       13,
-       16,
-       45,
-       57
-      ],
-      "pq_offered": false,
-      "pq_selected": false,
-      "category": "vendor",
-      "system": false
-     },
-     {
-      "stack": "fizz",
-      "proto": "QUIC",
-      "sni": "static-iad6-1.xx.fbcdn.net",
-      "ip": "57.145.2.128",
+      "sni": "static-ord5-2.xx.fbcdn.net",
+      "ip": "157.240.254.7",
       "port": "443",
       "offered": [
        "x25519",
@@ -424,7 +501,7 @@
       "stack": "fizz",
       "proto": "QUIC",
       "sni": "z-m-gateway.facebook.com",
-      "ip": "57.144.230.3",
+      "ip": "157.240.254.33",
       "port": "443",
       "offered": [
        "x25519",
@@ -460,7 +537,7 @@
       "stack": "other",
       "proto": "TLS",
       "sni": "android.apis.google.com",
-      "ip": "172.253.62.113",
+      "ip": "173.194.42.102",
       "port": "443",
       "offered": [
        "x25519",
@@ -472,7 +549,7 @@
       ],
       "selected": "x25519",
       "tls_version": "1.3",
-      "stack_fp": "cb17de9ab111",
+      "stack_fp": "a55b0c5c64d8",
       "alpn": [],
       "grease": false,
       "n_ciphers": 17,
@@ -487,7 +564,39 @@
        51,
        45,
        43,
-       41
+       21
+      ],
+      "pq_offered": false,
+      "pq_selected": false,
+      "category": "third",
+      "system": false
+     },
+     {
+      "stack": "other",
+      "proto": "TLS",
+      "sni": "c.tenor.com",
+      "ip": "192.179.16.132",
+      "port": "443",
+      "offered": [
+       "x25519",
+       "secp256r1",
+       "secp384r1"
+      ],
+      "key_shares": [],
+      "selected": "x25519",
+      "tls_version": "1.2",
+      "stack_fp": "14c7cb71fc06",
+      "alpn": [],
+      "grease": false,
+      "n_ciphers": 12,
+      "ext_order": [
+       0,
+       23,
+       65281,
+       10,
+       11,
+       5,
+       13
       ],
       "pq_offered": false,
       "pq_selected": false,
@@ -498,7 +607,7 @@
       "stack": "other",
       "proto": "TLS",
       "sni": "digitalassetlinks.googleapis.com",
-      "ip": "172.217.114.4",
+      "ip": "172.217.112.4",
       "port": "443",
       "offered": [
        "x25519",
@@ -539,7 +648,7 @@
       "stack": "other",
       "proto": "TLS",
       "sni": "digitalassetlinks.googleapis.com",
-      "ip": "172.217.114.4",
+      "ip": "172.217.112.4",
       "port": "443",
       "offered": [
        "x25519",
@@ -575,7 +684,7 @@
       "stack": "other",
       "proto": "TLS",
       "sni": "firebaseinstallations.googleapis.com",
-      "ip": "172.217.113.4",
+      "ip": "172.217.112.4",
       "port": "443",
       "offered": [
        "x25519",
@@ -608,46 +717,10 @@
       "system": false
      },
      {
-      "stack": "other",
-      "proto": "TLS",
-      "sni": "infinitedata-pa.googleapis.com",
-      "ip": "172.217.119.4",
-      "port": "443",
-      "offered": [
-       "x25519",
-       "secp256r1",
-       "secp384r1"
-      ],
-      "key_shares": [],
-      "selected": "x25519",
-      "tls_version": "1.2",
-      "stack_fp": "0e72c7715a40",
-      "alpn": [
-       "h2"
-      ],
-      "grease": false,
-      "n_ciphers": 6,
-      "ext_order": [
-       0,
-       23,
-       65281,
-       10,
-       11,
-       35,
-       16,
-       5,
-       13
-      ],
-      "pq_offered": false,
-      "pq_selected": false,
-      "category": "third",
-      "system": false
-     },
-     {
       "stack": "chromium",
       "proto": "TLS",
       "sni": "instantmessaging-pa.googleapis.com",
-      "ip": "172.217.119.4",
+      "ip": "172.217.116.4",
       "port": "443",
       "offered": [
        "x25519",
@@ -659,7 +732,7 @@
       ],
       "selected": "x25519",
       "tls_version": "1.3",
-      "stack_fp": "0365177591bd",
+      "stack_fp": "be4cc4fb0972",
       "alpn": [
        "h2",
        "http/1.1"
@@ -667,21 +740,21 @@
       "grease": true,
       "n_ciphers": 15,
       "ext_order": [
-       43,
-       5,
+       65281,
+       0,
+       23,
+       18,
+       27,
+       51,
        16,
+       10,
+       11,
+       43,
+       35,
+       5,
+       45,
        13,
        17513,
-       35,
-       27,
-       0,
-       51,
-       45,
-       65281,
-       11,
-       10,
-       18,
-       23,
        21
       ],
       "pq_offered": false,
@@ -693,7 +766,7 @@
       "stack": "other",
       "proto": "QUIC",
       "sni": "instantmessaging-pa.googleapis.com",
-      "ip": "172.217.119.4",
+      "ip": "172.217.116.4",
       "port": "443",
       "offered": [
        "x25519",
@@ -705,23 +778,55 @@
       ],
       "selected": "x25519",
       "tls_version": "1.3",
-      "stack_fp": "ae26812ce5f9",
+      "stack_fp": "ecfbdb1d5d1f",
       "alpn": [
        "h3"
       ],
       "grease": false,
       "n_ciphers": 3,
       "ext_order": [
-       13,
        27,
-       0,
-       10,
+       16,
        51,
+       10,
        57,
-       43,
        17513,
+       43,
        45,
-       16
+       13,
+       0
+      ],
+      "pq_offered": false,
+      "pq_selected": false,
+      "category": "third",
+      "system": false
+     },
+     {
+      "stack": "other",
+      "proto": "TLS",
+      "sni": "media.tenor.com",
+      "ip": "172.217.114.4",
+      "port": "443",
+      "offered": [
+       "x25519",
+       "secp256r1",
+       "secp384r1"
+      ],
+      "key_shares": [],
+      "selected": "x25519",
+      "tls_version": "1.2",
+      "stack_fp": "14c7cb71fc06",
+      "alpn": [],
+      "grease": false,
+      "n_ciphers": 12,
+      "ext_order": [
+       0,
+       23,
+       65281,
+       10,
+       11,
+       5,
+       13
       ],
       "pq_offered": false,
       "pq_selected": false,
@@ -732,7 +837,7 @@
       "stack": "other",
       "proto": "TLS",
       "sni": "mtalk.google.com",
-      "ip": "172.253.63.188",
+      "ip": "192.178.212.188",
       "port": "5228",
       "offered": [
        "x25519",
@@ -761,42 +866,6 @@
        45,
        43,
        21
-      ],
-      "pq_offered": false,
-      "pq_selected": false,
-      "category": "third",
-      "system": false
-     },
-     {
-      "stack": "other",
-      "proto": "TLS",
-      "sni": "pagead2.googlesyndication.com",
-      "ip": "142.251.153.155",
-      "port": "443",
-      "offered": [
-       "x25519",
-       "secp256r1",
-       "secp384r1"
-      ],
-      "key_shares": [],
-      "selected": "x25519",
-      "tls_version": "1.2",
-      "stack_fp": "65828ee4e998",
-      "alpn": [
-       "http/1.1"
-      ],
-      "grease": false,
-      "n_ciphers": 14,
-      "ext_order": [
-       0,
-       23,
-       65281,
-       10,
-       11,
-       35,
-       16,
-       5,
-       13
       ],
       "pq_offered": false,
       "pq_selected": false,
@@ -843,7 +912,7 @@
       "stack": "other",
       "proto": "TLS",
       "sni": "voilatile-pa.googleapis.com",
-      "ip": "172.217.114.4",
+      "ip": "172.217.113.4",
       "port": "443",
       "offered": [
        "x25519",
@@ -884,7 +953,7 @@
       "stack": "chromium",
       "proto": "TLS",
       "sni": "www.googleapis.com",
-      "ip": "172.217.118.4",
+      "ip": "172.217.119.4",
       "port": "443",
       "offered": [
        "x25519",
@@ -896,7 +965,7 @@
       ],
       "selected": "x25519",
       "tls_version": "1.3",
-      "stack_fp": "c078468ccf90",
+      "stack_fp": "45aad5c9293f",
       "alpn": [
        "h2",
        "http/1.1"
@@ -904,21 +973,21 @@
       "grease": true,
       "n_ciphers": 15,
       "ext_order": [
-       51,
-       45,
-       11,
-       10,
-       18,
-       65281,
-       17513,
-       16,
-       43,
        13,
        23,
        27,
-       5,
-       0,
+       11,
+       45,
        35,
+       43,
+       51,
+       0,
+       5,
+       16,
+       65281,
+       10,
+       18,
+       17513,
        21
       ],
       "pq_offered": false,
@@ -930,7 +999,7 @@
       "stack": "other",
       "proto": "QUIC",
       "sni": "www.googleapis.com",
-      "ip": "172.217.118.4",
+      "ip": "172.217.116.4",
       "port": "443",
       "offered": [
        "x25519",
@@ -942,24 +1011,24 @@
       ],
       "selected": "x25519",
       "tls_version": "1.3",
-      "stack_fp": "906a436d1ea5",
+      "stack_fp": "a1c9ec3eda7c",
       "alpn": [
        "h3"
       ],
       "grease": false,
       "n_ciphers": 3,
       "ext_order": [
-       0,
-       16,
        57,
-       43,
-       10,
-       13,
-       51,
        17513,
-       42,
+       0,
+       13,
        45,
+       43,
        27,
+       42,
+       51,
+       10,
+       16,
        41
       ],
       "pq_offered": false,
@@ -970,8 +1039,8 @@
      {
       "stack": "chromium",
       "proto": "TLS",
-      "sni": "android.googleapis.com",
-      "ip": "172.217.118.4",
+      "sni": "youtubei.googleapis.com",
+      "ip": "172.217.112.4",
       "port": "443",
       "offered": [
        "x25519",
@@ -983,7 +1052,7 @@
       ],
       "selected": "x25519",
       "tls_version": "1.3",
-      "stack_fp": "758435341be7",
+      "stack_fp": "8380dda7eb66",
       "alpn": [
        "h2",
        "http/1.1"
@@ -991,21 +1060,109 @@
       "grease": true,
       "n_ciphers": 15,
       "ext_order": [
-       11,
-       0,
-       43,
-       23,
-       16,
-       27,
-       17513,
-       18,
        10,
+       16,
        13,
        51,
-       35,
-       5,
+       18,
        65281,
+       0,
+       27,
        45,
+       17513,
+       35,
+       11,
+       23,
+       43,
+       5,
+       21
+      ],
+      "pq_offered": false,
+      "pq_selected": false,
+      "category": "third",
+      "system": false
+     },
+     {
+      "stack": "chromium",
+      "proto": "TLS",
+      "sni": "android.googleapis.com",
+      "ip": "172.217.116.4",
+      "port": "443",
+      "offered": [
+       "x25519",
+       "secp256r1",
+       "secp384r1"
+      ],
+      "key_shares": [
+       "x25519"
+      ],
+      "selected": "x25519",
+      "tls_version": "1.3",
+      "stack_fp": "4e9cd41799db",
+      "alpn": [
+       "h2",
+       "http/1.1"
+      ],
+      "grease": true,
+      "n_ciphers": 15,
+      "ext_order": [
+       35,
+       45,
+       16,
+       65281,
+       0,
+       18,
+       51,
+       13,
+       23,
+       11,
+       17513,
+       43,
+       10,
+       5,
+       27,
+       21
+      ],
+      "pq_offered": false,
+      "pq_selected": false,
+      "category": "system",
+      "system": true
+     },
+     {
+      "stack": "conscrypt-platform",
+      "proto": "TLS",
+      "sni": "dl.google.com",
+      "ip": "142.251.144.7",
+      "port": "443",
+      "offered": [
+       "x25519",
+       "secp256r1",
+       "secp384r1"
+      ],
+      "key_shares": [
+       "x25519"
+      ],
+      "selected": "x25519",
+      "tls_version": "1.3",
+      "stack_fp": "8a589b9633c7",
+      "alpn": [
+       "http/1.1"
+      ],
+      "grease": false,
+      "n_ciphers": 17,
+      "ext_order": [
+       0,
+       23,
+       65281,
+       10,
+       11,
+       35,
+       16,
+       5,
+       13,
+       51,
+       45,
+       43,
        21
       ],
       "pq_offered": false,
@@ -1015,9 +1172,9 @@
      },
      {
       "stack": "other",
-      "proto": "TLS",
+      "proto": "QUIC",
       "sni": "dl.google.com",
-      "ip": "142.251.146.7",
+      "ip": "142.251.145.7",
       "port": "443",
       "offered": [
        "x25519",
@@ -1029,21 +1186,23 @@
       ],
       "selected": "x25519",
       "tls_version": "1.3",
-      "stack_fp": "0f52347c17f2",
-      "alpn": [],
+      "stack_fp": "8d6b6528fef0",
+      "alpn": [
+       "h3"
+      ],
       "grease": false,
-      "n_ciphers": 15,
+      "n_ciphers": 3,
       "ext_order": [
        0,
-       23,
-       65281,
-       10,
-       11,
-       5,
-       13,
-       51,
        45,
-       43
+       13,
+       10,
+       57,
+       17513,
+       43,
+       51,
+       27,
+       16
       ],
       "pq_offered": false,
       "pq_selected": false,
@@ -1053,8 +1212,40 @@
      {
       "stack": "other",
       "proto": "TLS",
-      "sni": "hosted-compute-request-orchestrator-prod-iad-01.githubapp.com",
-      "ip": "140.82.112.24",
+      "sni": "fonts.gstatic.com",
+      "ip": "173.194.42.94",
+      "port": "443",
+      "offered": [
+       "x25519",
+       "secp256r1",
+       "secp384r1"
+      ],
+      "key_shares": [],
+      "selected": "x25519",
+      "tls_version": "1.2",
+      "stack_fp": "14c7cb71fc06",
+      "alpn": [],
+      "grease": false,
+      "n_ciphers": 12,
+      "ext_order": [
+       0,
+       23,
+       65281,
+       10,
+       11,
+       5,
+       13
+      ],
+      "pq_offered": false,
+      "pq_selected": false,
+      "category": "system",
+      "system": true
+     },
+     {
+      "stack": "other",
+      "proto": "TLS",
+      "sni": "hosted-compute-request-orchestrator-gccus02-02.githubapp.com",
+      "ip": "140.82.114.23",
       "port": "443",
       "offered": [
        "X25519MLKEM768",
@@ -1099,9 +1290,9 @@
      },
      {
       "stack": "other",
-      "proto": "TLS",
-      "sni": "www.gstatic.com",
-      "ip": "142.251.156.120",
+      "proto": "QUIC",
+      "sni": "play.googleapis.com",
+      "ip": "172.217.118.4",
       "port": "443",
       "offered": [
        "x25519",
@@ -1113,10 +1304,89 @@
       ],
       "selected": "x25519",
       "tls_version": "1.3",
-      "stack_fp": "0f52347c17f2",
+      "stack_fp": "11518d2f95f2",
+      "alpn": [
+       "h3"
+      ],
+      "grease": false,
+      "n_ciphers": 3,
+      "ext_order": [
+       51,
+       27,
+       0,
+       57,
+       17513,
+       45,
+       13,
+       16,
+       10,
+       43
+      ],
+      "pq_offered": false,
+      "pq_selected": false,
+      "category": "system",
+      "system": true
+     },
+     {
+      "stack": "conscrypt-platform",
+      "proto": "TLS",
+      "sni": "www.google.com",
+      "ip": "142.251.156.119",
+      "port": "443",
+      "offered": [
+       "x25519",
+       "secp256r1",
+       "secp384r1"
+      ],
+      "key_shares": [
+       "x25519"
+      ],
+      "selected": "x25519",
+      "tls_version": "1.3",
+      "stack_fp": "bdb5083057c6",
+      "alpn": [
+       "http/1.1"
+      ],
+      "grease": false,
+      "n_ciphers": 17,
+      "ext_order": [
+       0,
+       23,
+       65281,
+       10,
+       11,
+       35,
+       16,
+       5,
+       13,
+       51,
+       45,
+       43,
+       41
+      ],
+      "pq_offered": false,
+      "pq_selected": false,
+      "category": "system",
+      "system": true
+     },
+     {
+      "stack": "other",
+      "proto": "TLS",
+      "sni": "www.gstatic.com",
+      "ip": "142.251.152.120",
+      "port": "443",
+      "offered": [
+       "x25519",
+       "secp256r1",
+       "secp384r1"
+      ],
+      "key_shares": [],
+      "selected": "x25519",
+      "tls_version": "1.2",
+      "stack_fp": "14c7cb71fc06",
       "alpn": [],
       "grease": false,
-      "n_ciphers": 15,
+      "n_ciphers": 12,
       "ext_order": [
        0,
        23,
@@ -1124,10 +1394,49 @@
        10,
        11,
        5,
+       13
+      ],
+      "pq_offered": false,
+      "pq_selected": false,
+      "category": "system",
+      "system": true
+     },
+     {
+      "stack": "conscrypt-platform",
+      "proto": "TLS",
+      "sni": "www.gstatic.com",
+      "ip": "142.251.152.120",
+      "port": "443",
+      "offered": [
+       "x25519",
+       "secp256r1",
+       "secp384r1"
+      ],
+      "key_shares": [
+       "x25519"
+      ],
+      "selected": "x25519",
+      "tls_version": "1.3",
+      "stack_fp": "8a589b9633c7",
+      "alpn": [
+       "http/1.1"
+      ],
+      "grease": false,
+      "n_ciphers": 17,
+      "ext_order": [
+       0,
+       23,
+       65281,
+       10,
+       11,
+       35,
+       16,
+       5,
        13,
        51,
        45,
-       43
+       43,
+       21
       ],
       "pq_offered": false,
       "pq_selected": false,
@@ -1138,30 +1447,29 @@
     "other_tcp": [],
     "dns_names": [
      "b-graph.facebook.com",
-     "dl.google.com",
-     "firebaseinstallations.googleapis.com",
-     "hosted-compute-request-orchestrator-prod-iad-01.githubapp.com",
+     "c.tenor.com",
+     "hosted-compute-request-orchestrator-gccus02-02.githubapp.com",
      "instantmessaging-pa.googleapis.com",
      "lookaside.facebook.com",
-     "pagead2.googlesyndication.com",
+     "portal.fb.com",
      "rcs-acs-tmo-us.jibe.google.com",
-     "scontent-iad6-1.xx.fbcdn.net",
-     "scontent-lga3-2.xx.fbcdn.net",
-     "star-mini.c10r.facebook.com",
+     "scontent-dfw6-1.xx.fbcdn.net",
+     "scontent-ord5-2.xx.fbcdn.net",
+     "www.googleapis.com",
      "z-m-gateway.facebook.com"
     ],
-    "pcap_bytes": 39284822
+    "pcap_bytes": 124382601
    },
    "summary": {
     "version": "591.1.0.72.94",
     "apk_ok": true,
     "ran": true,
     "run_error": "",
-    "app_tls": 7,
+    "app_tls": 9,
     "app_tls_pq_offered": 0,
     "app_tls_pq_selected": 0,
     "other_tcp": 0,
-    "third_party_tls": 13,
+    "third_party_tls": 14,
     "signing_keys": [
      {
       "key": "RSA 1024",
@@ -1376,7 +1684,7 @@
     "/home/runner/work/e2ee-pq-tracker/e2ee-pq-tracker/lab-work/google-messages-play-px_9a/com.google.android.apps.messaging/com.google.android.apps.messaging.config.xxhdpi.apk"
    ],
    "run": {
-    "started": "2026-12-31T02:21:40+00:00",
+    "started": "2027-01-01T02:30:49+00:00",
     "emulator_image": "Android/sdk_phone64_x86_64/emu64x:14/UE1A.230829.036.A1/11228894:userdebug/test-keys",
     "install": "adb: failed to finalize session\nFailure [INSTALL_FAILED_MISSING_SPLIT: Missing split for com.google.android.apps.messaging]",
     "error": "install failed"
@@ -1543,17 +1851,17 @@
     "/home/runner/work/e2ee-pq-tracker/e2ee-pq-tracker/lab-work/discord-play-px_9a/com.discord/com.discord.config.en.apk"
    ],
    "run": {
-    "started": "2026-12-31T02:03:07+00:00",
+    "started": "2027-01-01T02:12:26+00:00",
     "emulator_image": "google/sdk_gphone64_x86_64/emu64xa:14/UE1A.230829.050/12077443:userdebug/dev-keys",
     "install": "Success",
-    "t0": 1798682594.0669773,
+    "t0": 1798769550.9060042,
     "launched": true,
     "onboarding": [],
     "foreground": "com.google.android.apps.nexuslauncher/.NexusLauncherActivity",
     "crashed": true,
-    "t1": 1798682684.1033518,
+    "t1": 1798769640.931155,
     "seconds": 90,
-    "pcap_bytes": 1643846
+    "pcap_bytes": 18083731
    },
    "traffic": {
     "tls": [
@@ -1561,7 +1869,7 @@
       "stack": "conscrypt-platform",
       "proto": "TLS",
       "sni": "discord.com",
-      "ip": "162.159.135.232",
+      "ip": "162.159.138.232",
       "port": "443",
       "offered": [
        "x25519",
@@ -1603,7 +1911,7 @@
       "stack": "other",
       "proto": "TLS",
       "sni": "digitalassetlinks.googleapis.com",
-      "ip": "172.217.114.4",
+      "ip": "172.217.112.4",
       "port": "443",
       "offered": [
        "x25519",
@@ -1644,7 +1952,7 @@
       "stack": "conscrypt-platform",
       "proto": "TLS",
       "sni": "firebaseinstallations.googleapis.com",
-      "ip": "172.217.113.4",
+      "ip": "172.217.112.4",
       "port": "443",
       "offered": [
        "x25519",
@@ -1686,7 +1994,7 @@
       "stack": "other",
       "proto": "TLS",
       "sni": "geller-pa.googleapis.com",
-      "ip": "172.217.117.4",
+      "ip": "172.217.112.4",
       "port": "443",
       "offered": [
        "x25519",
@@ -1722,7 +2030,7 @@
       "stack": "other",
       "proto": "TLS",
       "sni": "geller-pa.googleapis.com",
-      "ip": "172.217.117.4",
+      "ip": "172.217.112.4",
       "port": "443",
       "offered": [
        "x25519",
@@ -1756,46 +2064,10 @@
       "system": false
      },
      {
-      "stack": "other",
-      "proto": "TLS",
-      "sni": "infinitedata-pa.googleapis.com",
-      "ip": "172.217.119.4",
-      "port": "443",
-      "offered": [
-       "x25519",
-       "secp256r1",
-       "secp384r1"
-      ],
-      "key_shares": [],
-      "selected": "x25519",
-      "tls_version": "1.2",
-      "stack_fp": "0e72c7715a40",
-      "alpn": [
-       "h2"
-      ],
-      "grease": false,
-      "n_ciphers": 6,
-      "ext_order": [
-       0,
-       23,
-       65281,
-       10,
-       11,
-       35,
-       16,
-       5,
-       13
-      ],
-      "pq_offered": false,
-      "pq_selected": false,
-      "category": "third",
-      "system": false
-     },
-     {
       "stack": "conscrypt-platform",
       "proto": "TLS",
       "sni": "qbrere.cdn-settings.appsflyersdk.com",
-      "ip": "18.67.76.27",
+      "ip": "13.227.87.75",
       "port": "443",
       "offered": [
        "x25519",
@@ -1836,49 +2108,8 @@
      {
       "stack": "other",
       "proto": "QUIC",
-      "sni": "www.googleapis.com",
-      "ip": "172.217.114.4",
-      "port": "443",
-      "offered": [
-       "x25519",
-       "secp256r1",
-       "secp384r1"
-      ],
-      "key_shares": [
-       "x25519"
-      ],
-      "selected": "x25519",
-      "tls_version": "1.3",
-      "stack_fp": "a235b3746365",
-      "alpn": [
-       "h3"
-      ],
-      "grease": false,
-      "n_ciphers": 3,
-      "ext_order": [
-       43,
-       0,
-       42,
-       13,
-       17513,
-       45,
-       51,
-       27,
-       16,
-       57,
-       10,
-       41
-      ],
-      "pq_offered": false,
-      "pq_selected": false,
-      "category": "third",
-      "system": false
-     },
-     {
-      "stack": "other",
-      "proto": "QUIC",
       "sni": "android.googleapis.com",
-      "ip": "172.217.118.4",
+      "ip": "172.217.116.4",
       "port": "443",
       "offered": [
        "x25519",
@@ -1890,108 +2121,23 @@
       ],
       "selected": "x25519",
       "tls_version": "1.3",
-      "stack_fp": "d623571a9cc5",
+      "stack_fp": "71c271a73741",
       "alpn": [
        "h3"
       ],
       "grease": false,
       "n_ciphers": 3,
       "ext_order": [
-       10,
-       16,
-       13,
-       17513,
        45,
-       57,
-       0,
-       51,
-       27,
-       43
-      ],
-      "pq_offered": false,
-      "pq_selected": false,
-      "category": "system",
-      "system": true
-     },
-     {
-      "stack": "chromium",
-      "proto": "TLS",
-      "sni": "dl.google.com",
-      "ip": "142.251.148.7",
-      "port": "443",
-      "offered": [
-       "x25519",
-       "secp256r1",
-       "secp384r1"
-      ],
-      "key_shares": [
-       "x25519"
-      ],
-      "selected": "x25519",
-      "tls_version": "1.3",
-      "stack_fp": "c4bd52848f42",
-      "alpn": [
-       "h2",
-       "http/1.1"
-      ],
-      "grease": true,
-      "n_ciphers": 15,
-      "ext_order": [
-       35,
-       23,
        16,
-       27,
-       5,
+       10,
        17513,
-       0,
        13,
-       11,
-       51,
-       65281,
+       0,
        43,
-       10,
-       45,
-       18,
-       21
-      ],
-      "pq_offered": false,
-      "pq_selected": false,
-      "category": "system",
-      "system": true
-     },
-     {
-      "stack": "other",
-      "proto": "QUIC",
-      "sni": "dl.google.com",
-      "ip": "142.251.148.7",
-      "port": "443",
-      "offered": [
-       "x25519",
-       "secp256r1",
-       "secp384r1"
-      ],
-      "key_shares": [
-       "x25519"
-      ],
-      "selected": "x25519",
-      "tls_version": "1.3",
-      "stack_fp": "545aabd2592d",
-      "alpn": [
-       "h3"
-      ],
-      "grease": false,
-      "n_ciphers": 3,
-      "ext_order": [
-       17513,
-       10,
-       13,
-       0,
-       16,
        57,
        27,
-       51,
-       45,
-       43
+       51
       ],
       "pq_offered": false,
       "pq_selected": false,
@@ -2001,7 +2147,7 @@
      {
       "stack": "other",
       "proto": "TLS",
-      "sni": "hosted-compute-request-orchestrator-prod-iad-01.githubapp.com",
+      "sni": "hosted-compute-request-orchestrator-gccus02-02.githubapp.com",
       "ip": "140.82.114.24",
       "port": "443",
       "offered": [
@@ -2046,48 +2192,43 @@
       "system": true
      },
      {
-      "stack": "other",
+      "stack": "conscrypt-platform",
       "proto": "TLS",
-      "sni": "hosted-compute-watchdog-prod-iad-01.githubapp.com",
-      "ip": "140.82.112.23",
+      "sni": "www.google.com",
+      "ip": "142.251.155.119",
       "port": "443",
       "offered": [
-       "X25519MLKEM768",
-       "SecP256r1MLKEM768",
-       "SecP384r1MLKEM1024",
        "x25519",
        "secp256r1",
-       "secp384r1",
-       "secp521r1"
+       "secp384r1"
       ],
       "key_shares": [
-       "X25519MLKEM768",
        "x25519"
       ],
       "selected": "x25519",
       "tls_version": "1.3",
-      "stack_fp": "9127dc0490ff",
+      "stack_fp": "bdb5083057c6",
       "alpn": [
-       "h2",
        "http/1.1"
       ],
       "grease": false,
-      "n_ciphers": 13,
+      "n_ciphers": 17,
       "ext_order": [
        0,
-       11,
-       65281,
        23,
-       18,
-       5,
+       65281,
        10,
-       13,
-       50,
+       11,
+       35,
        16,
+       5,
+       13,
+       51,
+       45,
        43,
-       51
+       41
       ],
-      "pq_offered": true,
+      "pq_offered": false,
       "pq_selected": false,
       "category": "system",
       "system": true
@@ -2095,14 +2236,14 @@
     ],
     "other_tcp": [],
     "dns_names": [
+     "connectivitycheck.gstatic.com",
      "discord.com",
-     "dl.google.com",
      "geller-pa.googleapis.com",
-     "hosted-compute-request-orchestrator-prod-iad-01.githubapp.com",
-     "hosted-compute-watchdog-prod-iad-01.githubapp.com",
-     "qbrere.cdn-settings.appsflyersdk.com"
+     "hosted-compute-request-orchestrator-gccus02-02.githubapp.com",
+     "qbrere.cdn-settings.appsflyersdk.com",
+     "www.google.com"
     ],
-    "pcap_bytes": 1643846
+    "pcap_bytes": 18083731
    },
    "summary": {
     "version": "359.24 - Stable",
@@ -2113,7 +2254,7 @@
     "app_tls_pq_offered": 0,
     "app_tls_pq_selected": 0,
     "other_tcp": 0,
-    "third_party_tls": 7,
+    "third_party_tls": 5,
     "signing_keys": [
      {
       "key": "RSA 1024",
@@ -2275,17 +2416,17 @@
     "/home/runner/work/e2ee-pq-tracker/e2ee-pq-tracker/lab-work/viber-play-px_9a/com.viber.voip/com.viber.voip.SnapCamera.config.xxhdpi.apk"
    ],
    "run": {
-    "started": "2026-12-31T02:04:44+00:00",
+    "started": "2027-01-01T02:14:01+00:00",
     "emulator_image": "google/sdk_gphone64_x86_64/emu64xa:14/UE1A.230829.050/12077443:userdebug/dev-keys",
     "install": "Success",
-    "t0": 1798682693.4913259,
+    "t0": 1798769647.8659751,
     "launched": true,
     "onboarding": [],
     "foreground": "com.viber.voip/.splash.SplashActivity",
     "crashed": false,
-    "t1": 1798682783.532076,
+    "t1": 1798769737.8932412,
     "seconds": 90,
-    "pcap_bytes": 3218095
+    "pcap_bytes": 3298023
    },
    "traffic": {
     "tls": [
@@ -2293,7 +2434,7 @@
       "stack": "conscrypt-platform",
       "proto": "TLS",
       "sni": "abff.viber.com",
-      "ip": "13.227.65.104",
+      "ip": "18.160.249.2",
       "port": "443",
       "offered": [
        "x25519",
@@ -2336,7 +2477,7 @@
       "stack": "conscrypt-platform",
       "proto": "TLS",
       "sni": "abtest.api.viber.com",
-      "ip": "184.194.101.127",
+      "ip": "34.227.126.220",
       "port": "443",
       "offered": [
        "x25519",
@@ -2379,7 +2520,7 @@
       "stack": "conscrypt-platform",
       "proto": "TLS",
       "sni": "content.cdn.viber.com",
-      "ip": "3.171.38.122",
+      "ip": "99.86.77.51",
       "port": "443",
       "offered": [
        "x25519",
@@ -2422,7 +2563,7 @@
       "stack": "chromium",
       "proto": "TLS",
       "sni": "content.cdn.viber.com",
-      "ip": "3.171.38.122",
+      "ip": "99.86.77.51",
       "port": "443",
       "offered": [
        "X25519MLKEM768",
@@ -2436,7 +2577,7 @@
       ],
       "selected": "X25519MLKEM768",
       "tls_version": "1.3",
-      "stack_fp": "b669ff994d47",
+      "stack_fp": "05068e055ff9",
       "alpn": [
        "h2",
        "http/1.1"
@@ -2444,22 +2585,22 @@
       "grease": true,
       "n_ciphers": 15,
       "ext_order": [
+       10,
        51,
-       16,
-       43,
-       45,
-       11,
-       18,
-       27,
-       17613,
-       65281,
-       35,
-       13,
        5,
-       23,
-       0,
+       43,
+       16,
+       27,
        65037,
-       10
+       13,
+       23,
+       65281,
+       17613,
+       0,
+       45,
+       18,
+       11,
+       35
       ],
       "pq_offered": true,
       "pq_selected": true,
@@ -2470,7 +2611,7 @@
       "stack": "conscrypt-platform",
       "proto": "TLS",
       "sni": "data-events.cdn.viber.com",
-      "ip": "3.171.61.51",
+      "ip": "3.170.152.56",
       "port": "443",
       "offered": [
        "x25519",
@@ -2513,7 +2654,7 @@
       "stack": "conscrypt-platform",
       "proto": "TLS",
       "sni": "secure.viber.com",
-      "ip": "3.162.103.24",
+      "ip": "3.167.152.121",
       "port": "443",
       "offered": [
        "x25519",
@@ -2556,7 +2697,7 @@
       "stack": "conscrypt-platform",
       "proto": "TLS",
       "sni": "acr.amplreq.com",
-      "ip": "18.160.10.111",
+      "ip": "143.204.204.69",
       "port": "443",
       "offered": [
        "x25519",
@@ -2599,7 +2740,7 @@
       "stack": "other",
       "proto": "QUIC",
       "sni": "android.apis.google.com",
-      "ip": "172.253.122.102",
+      "ip": "173.194.42.102",
       "port": "443",
       "offered": [
        "x25519",
@@ -2611,23 +2752,23 @@
       ],
       "selected": "x25519",
       "tls_version": "1.3",
-      "stack_fp": "ee6ba8bcdd7c",
+      "stack_fp": "ebce8b68eec0",
       "alpn": [
        "h3"
       ],
       "grease": false,
       "n_ciphers": 3,
       "ext_order": [
+       0,
+       51,
        45,
        13,
-       43,
-       57,
        10,
-       27,
-       51,
-       0,
        17513,
-       16
+       16,
+       43,
+       27,
+       57
       ],
       "pq_offered": false,
       "pq_selected": false,
@@ -2638,7 +2779,7 @@
       "stack": "conscrypt-platform",
       "proto": "TLS",
       "sni": "api.mixpanel.com",
-      "ip": "130.211.34.183",
+      "ip": "35.186.241.51",
       "port": "443",
       "offered": [
        "x25519",
@@ -2723,7 +2864,7 @@
       "stack": "other",
       "proto": "TLS",
       "sni": "app-measurement.com",
-      "ip": "172.253.122.102",
+      "ip": "173.194.42.139",
       "port": "443",
       "offered": [
        "x25519",
@@ -2759,7 +2900,7 @@
       "stack": "conscrypt-platform",
       "proto": "TLS",
       "sni": "app.adjust.com",
-      "ip": "185.151.204.9",
+      "ip": "185.151.204.10",
       "port": "443",
       "offered": [
        "x25519",
@@ -2801,7 +2942,7 @@
       "stack": "other",
       "proto": "TLS",
       "sni": "digitalassetlinks.googleapis.com",
-      "ip": "172.217.114.4",
+      "ip": "172.217.112.4",
       "port": "443",
       "offered": [
        "x25519",
@@ -2884,7 +3025,7 @@
       "stack": "conscrypt-platform",
       "proto": "TLS",
       "sni": "firebase-settings.crashlytics.com",
-      "ip": "172.253.63.94",
+      "ip": "173.194.42.94",
       "port": "443",
       "offered": [
        "x25519",
@@ -2926,7 +3067,7 @@
       "stack": "conscrypt-platform",
       "proto": "TLS",
       "sni": "firebaseinstallations.googleapis.com",
-      "ip": "172.217.113.4",
+      "ip": "172.217.112.4",
       "port": "443",
       "offered": [
        "x25519",
@@ -2968,7 +3109,7 @@
       "stack": "conscrypt-platform",
       "proto": "TLS",
       "sni": "firebaselogging.googleapis.com",
-      "ip": "172.217.117.4",
+      "ip": "172.217.119.4",
       "port": "443",
       "offered": [
        "x25519",
@@ -3010,7 +3151,7 @@
       "stack": "conscrypt-platform",
       "proto": "TLS",
       "sni": "update.googleapis.com",
-      "ip": "172.253.62.113",
+      "ip": "173.194.206.139",
       "port": "443",
       "offered": [
        "x25519",
@@ -3094,7 +3235,7 @@
       "stack": "conscrypt-platform",
       "proto": "TLS",
       "sni": "www.cust-service.com",
-      "ip": "3.170.42.127",
+      "ip": "18.172.134.105",
       "port": "443",
       "offered": [
        "x25519",
@@ -3137,7 +3278,7 @@
       "stack": "other",
       "proto": "QUIC",
       "sni": "www.googleapis.com",
-      "ip": "172.217.114.4",
+      "ip": "172.217.112.4",
       "port": "443",
       "offered": [
        "x25519",
@@ -3149,24 +3290,24 @@
       ],
       "selected": "x25519",
       "tls_version": "1.3",
-      "stack_fp": "410ef03be9be",
+      "stack_fp": "63b74955c16d",
       "alpn": [
        "h3"
       ],
       "grease": false,
       "n_ciphers": 3,
       "ext_order": [
-       51,
        16,
-       42,
+       13,
+       43,
        57,
+       17513,
+       51,
+       27,
        10,
        0,
+       42,
        45,
-       13,
-       27,
-       43,
-       17513,
        41
       ],
       "pq_offered": false,
@@ -3176,9 +3317,50 @@
      },
      {
       "stack": "other",
+      "proto": "QUIC",
+      "sni": "android.googleapis.com",
+      "ip": "172.217.116.4",
+      "port": "443",
+      "offered": [
+       "x25519",
+       "secp256r1",
+       "secp384r1"
+      ],
+      "key_shares": [
+       "x25519"
+      ],
+      "selected": "x25519",
+      "tls_version": "1.3",
+      "stack_fp": "c1396cd80b54",
+      "alpn": [
+       "h3"
+      ],
+      "grease": false,
+      "n_ciphers": 3,
+      "ext_order": [
+       51,
+       0,
+       42,
+       16,
+       10,
+       57,
+       43,
+       17513,
+       45,
+       27,
+       13,
+       41
+      ],
+      "pq_offered": false,
+      "pq_selected": false,
+      "category": "system",
+      "system": true
+     },
+     {
+      "stack": "other",
       "proto": "TLS",
-      "sni": "hosted-compute-request-orchestrator-prod-iad-01.githubapp.com",
-      "ip": "140.82.114.23",
+      "sni": "hosted-compute-request-orchestrator-gccus02-02.githubapp.com",
+      "ip": "140.82.113.23",
       "port": "443",
       "offered": [
        "X25519MLKEM768",
@@ -3220,6 +3402,48 @@
       "pq_selected": false,
       "category": "system",
       "system": true
+     },
+     {
+      "stack": "conscrypt-platform",
+      "proto": "TLS",
+      "sni": "www.google.com",
+      "ip": "142.251.151.119",
+      "port": "443",
+      "offered": [
+       "x25519",
+       "secp256r1",
+       "secp384r1"
+      ],
+      "key_shares": [
+       "x25519"
+      ],
+      "selected": "x25519",
+      "tls_version": "1.3",
+      "stack_fp": "bdb5083057c6",
+      "alpn": [
+       "http/1.1"
+      ],
+      "grease": false,
+      "n_ciphers": 17,
+      "ext_order": [
+       0,
+       23,
+       65281,
+       10,
+       11,
+       35,
+       16,
+       5,
+       13,
+       51,
+       45,
+       43,
+       41
+      ],
+      "pq_offered": false,
+      "pq_selected": false,
+      "category": "system",
+      "system": true
      }
     ],
     "other_tcp": [],
@@ -3231,19 +3455,19 @@
      "api.snapkit.com",
      "app-measurement.com",
      "app.adjust.com",
-     "clients.l.google.com",
      "content.cdn.viber.com",
      "data-events.cdn.viber.com",
      "edgedl.me.gvt1.com",
      "firebase-settings.crashlytics.com",
-     "firebaselogging.googleapis.com",
-     "hosted-compute-request-orchestrator-prod-iad-01.githubapp.com",
+     "glb-2a3c35-public-internal.githubapp.com",
      "secure.viber.com",
      "update.googleapis.com",
      "venetia.iad.appboy.com",
-     "www.cust-service.com"
+     "www.cust-service.com",
+     "www.google.com",
+     "www.googleapis.com"
     ],
-    "pcap_bytes": 3218095
+    "pcap_bytes": 3298023
    },
    "summary": {
     "version": "29.11.2.0",
@@ -3522,17 +3746,17 @@
     ]
    },
    "run": {
-    "started": "2026-12-31T02:06:24+00:00",
+    "started": "2027-01-01T02:15:38+00:00",
     "emulator_image": "google/sdk_gphone64_x86_64/emu64xa:14/UE1A.230829.050/12077443:userdebug/dev-keys",
     "install": "Performing Streamed Install\nSuccess",
-    "t0": 1798682789.9341202,
+    "t0": 1798769742.6972296,
     "launched": true,
     "onboarding": [],
     "foreground": "org.thoughtcrime.securesms/org.signal.registration.RegistrationActivity",
     "crashed": false,
-    "t1": 1798682879.9724376,
+    "t1": 1798769832.7252042,
     "seconds": 90,
-    "pcap_bytes": 16672920
+    "pcap_bytes": 16758078
    },
    "traffic": {
     "tls": [
@@ -3540,7 +3764,7 @@
       "stack": "conscrypt-bundled",
       "proto": "TLS",
       "sni": "cdn.signal.org",
-      "ip": "18.160.18.106",
+      "ip": "3.171.22.129",
       "port": "443",
       "offered": [
        "X25519MLKEM768",
@@ -3584,7 +3808,7 @@
       "stack": "boringssl-app",
       "proto": "TLS",
       "sni": "grpc.chat.signal.org",
-      "ip": "76.223.66.180",
+      "ip": "15.197.251.99",
       "port": "443",
       "offered": [
        "X25519MLKEM768",
@@ -3666,7 +3890,7 @@
       "stack": "other",
       "proto": "TLS",
       "sni": "digitalassetlinks.googleapis.com",
-      "ip": "172.217.114.4",
+      "ip": "172.217.113.4",
       "port": "443",
       "offered": [
        "x25519",
@@ -3707,7 +3931,7 @@
       "stack": "other",
       "proto": "QUIC",
       "sni": "www.googleapis.com",
-      "ip": "172.217.116.4",
+      "ip": "172.217.112.4",
       "port": "443",
       "offered": [
        "x25519",
@@ -3719,24 +3943,24 @@
       ],
       "selected": "x25519",
       "tls_version": "1.3",
-      "stack_fp": "78d5b9fdd5fb",
+      "stack_fp": "93c899d6ec9c",
       "alpn": [
        "h3"
       ],
       "grease": false,
       "n_ciphers": 3,
       "ext_order": [
-       42,
-       10,
-       51,
        45,
+       51,
+       0,
+       43,
        13,
+       42,
+       57,
+       10,
+       27,
        16,
        17513,
-       0,
-       57,
-       43,
-       27,
        41
       ],
       "pq_offered": false,
@@ -3747,8 +3971,8 @@
      {
       "stack": "other",
       "proto": "TLS",
-      "sni": "hosted-compute-request-orchestrator-prod-iad-01.githubapp.com",
-      "ip": "140.82.113.24",
+      "sni": "hosted-compute-request-orchestrator-gccus02-02.githubapp.com",
+      "ip": "140.82.112.24",
       "port": "443",
       "offered": [
        "X25519MLKEM768",
@@ -3796,11 +4020,11 @@
     "dns_names": [
      "cdn.signal.org",
      "digitalassetlinks.googleapis.com",
+     "glb-2a3c35-public-internal.githubapp.com",
      "grpc.chat.signal.org",
-     "hosted-compute-request-orchestrator-prod-iad-01.githubapp.com",
      "updates2.signal.org"
     ],
-    "pcap_bytes": 16672920
+    "pcap_bytes": 16758078
    },
    "summary": {
     "version": "8.39.5",
@@ -4037,17 +4261,17 @@
     ]
    },
    "run": {
-    "started": "2026-12-31T02:08:00+00:00",
+    "started": "2027-01-01T02:17:13+00:00",
     "emulator_image": "google/sdk_gphone64_x86_64/emu64xa:14/UE1A.230829.050/12077443:userdebug/dev-keys",
     "install": "Performing Streamed Install\nSuccess",
-    "t0": 1798682891.3218143,
+    "t0": 1798769840.4579866,
     "launched": true,
     "onboarding": [],
     "foreground": "com.whatsapp/.registration.app.EULA",
     "crashed": false,
-    "t1": 1798682981.3557777,
+    "t1": 1798769930.491047,
     "seconds": 90,
-    "pcap_bytes": 2605964
+    "pcap_bytes": 2577656
    },
    "traffic": {
     "tls": [
@@ -4055,7 +4279,7 @@
       "stack": "fizz",
       "proto": "QUIC",
       "sni": "api.whatsapp.net",
-      "ip": "57.144.231.32",
+      "ip": "157.240.254.60",
       "port": "443",
       "offered": [
        "X25519MLKEM768",
@@ -4092,7 +4316,7 @@
       "stack": "fizz",
       "proto": "QUIC",
       "sni": "static.whatsapp.net",
-      "ip": "57.144.231.32",
+      "ip": "57.144.21.32",
       "port": "443",
       "offered": [
        "X25519MLKEM768",
@@ -4129,7 +4353,7 @@
       "stack": "fizz",
       "proto": "QUIC",
       "sni": "v.whatsapp.net",
-      "ip": "57.144.219.32",
+      "ip": "57.144.195.32",
       "port": "443",
       "offered": [
        "X25519MLKEM768",
@@ -4159,43 +4383,6 @@
       ],
       "pq_offered": true,
       "pq_selected": true,
-      "category": "vendor",
-      "system": false
-     },
-     {
-      "stack": "fizz",
-      "proto": "QUIC",
-      "sni": "v.whatsapp.net",
-      "ip": "57.144.219.32",
-      "port": "443",
-      "offered": [
-       "x25519",
-       "secp256r1"
-      ],
-      "key_shares": [
-       "x25519"
-      ],
-      "selected": "x25519",
-      "tls_version": "1.3",
-      "stack_fp": "1d9e1b39077f",
-      "alpn": [
-       "h3-alias-02"
-      ],
-      "grease": false,
-      "n_ciphers": 1,
-      "ext_order": [
-       0,
-       43,
-       10,
-       51,
-       13,
-       16,
-       45,
-       57,
-       41
-      ],
-      "pq_offered": false,
-      "pq_selected": false,
       "category": "vendor",
       "system": false
      },
@@ -4203,7 +4390,7 @@
       "stack": "other",
       "proto": "QUIC",
       "sni": "android.apis.google.com",
-      "ip": "142.251.167.139",
+      "ip": "173.194.193.100",
       "port": "443",
       "offered": [
        "x25519",
@@ -4215,24 +4402,24 @@
       ],
       "selected": "x25519",
       "tls_version": "1.3",
-      "stack_fp": "0d7db10eb035",
+      "stack_fp": "2133fbab5f98",
       "alpn": [
        "h3"
       ],
       "grease": false,
       "n_ciphers": 3,
       "ext_order": [
-       13,
-       16,
        57,
-       27,
-       45,
-       0,
        43,
        10,
+       45,
        51,
-       17513,
        42,
+       16,
+       0,
+       13,
+       17513,
+       27,
        41
       ],
       "pq_offered": false,
@@ -4244,48 +4431,7 @@
       "stack": "other",
       "proto": "TLS",
       "sni": "digitalassetlinks.googleapis.com",
-      "ip": "172.217.119.4",
-      "port": "443",
-      "offered": [
-       "x25519",
-       "secp256r1",
-       "secp384r1"
-      ],
-      "key_shares": [
-       "x25519"
-      ],
-      "selected": "x25519",
-      "tls_version": "1.3",
-      "stack_fp": "60d655c40e72",
-      "alpn": [
-       "h2"
-      ],
-      "grease": false,
-      "n_ciphers": 17,
-      "ext_order": [
-       0,
-       23,
-       65281,
-       10,
-       11,
-       16,
-       5,
-       13,
-       51,
-       45,
-       43,
-       21
-      ],
-      "pq_offered": false,
-      "pq_selected": false,
-      "category": "third",
-      "system": false
-     },
-     {
-      "stack": "other",
-      "proto": "TLS",
-      "sni": "digitalassetlinks.googleapis.com",
-      "ip": "172.217.119.4",
+      "ip": "172.217.113.4",
       "port": "443",
       "offered": [
        "x25519",
@@ -4295,7 +4441,7 @@
       "key_shares": [],
       "selected": "x25519",
       "tls_version": "1.2",
-      "stack_fp": "65828ee4e998",
+      "stack_fp": "a8521ce4d7e9",
       "alpn": [
        "http/1.1"
       ],
@@ -4310,7 +4456,8 @@
        35,
        16,
        5,
-       13
+       13,
+       21
       ],
       "pq_offered": false,
       "pq_selected": false,
@@ -4321,7 +4468,7 @@
       "stack": "conscrypt-platform",
       "proto": "TLS",
       "sni": "firebaseinstallations.googleapis.com",
-      "ip": "172.217.113.4",
+      "ip": "172.217.115.4",
       "port": "443",
       "offered": [
        "x25519",
@@ -4362,8 +4509,8 @@
      {
       "stack": "other",
       "proto": "TLS",
-      "sni": "hosted-compute-request-orchestrator-prod-iad-01.githubapp.com",
-      "ip": "140.82.114.23",
+      "sni": "hosted-compute-request-orchestrator-gccus02-02.githubapp.com",
+      "ip": "140.82.112.24",
       "port": "443",
       "offered": [
        "X25519MLKEM768",
@@ -4410,23 +4557,25 @@
     "other_tcp": [],
     "dns_names": [
      "2.android.pool.ntp.org",
+     "android.apis.google.com",
      "api.whatsapp.net",
      "firebaseinstallations.googleapis.com",
-     "hosted-compute-request-orchestrator-prod-iad-01.githubapp.com",
+     "hosted-compute-request-orchestrator-gccus02-02.githubapp.com",
+     "static.whatsapp.net",
      "v.whatsapp.net"
     ],
-    "pcap_bytes": 2605964
+    "pcap_bytes": 2577656
    },
    "summary": {
     "version": "2.27.1.71",
     "apk_ok": true,
     "ran": true,
     "run_error": "",
-    "app_tls": 4,
+    "app_tls": 3,
     "app_tls_pq_offered": 3,
     "app_tls_pq_selected": 3,
     "other_tcp": 0,
-    "third_party_tls": 4,
+    "third_party_tls": 3,
     "signing_keys": [
      {
       "key": "DSA 1024",
@@ -4622,17 +4771,17 @@
     ]
    },
    "run": {
-    "started": "2026-12-31T02:09:41+00:00",
+    "started": "2027-01-01T02:18:50+00:00",
     "emulator_image": "google/sdk_gphone64_x86_64/emu64xa:14/UE1A.230829.050/12077443:userdebug/dev-keys",
     "install": "Performing Streamed Install\nSuccess",
-    "t0": 1798682987.0525224,
+    "t0": 1798769935.0904481,
     "launched": true,
     "onboarding": [],
     "foreground": "org.telegram.messenger.web/org.telegram.messenger.DefaultIcon",
     "crashed": false,
-    "t1": 1798683077.0902777,
+    "t1": 1798770025.1187863,
     "seconds": 90,
-    "pcap_bytes": 562160
+    "pcap_bytes": 526632
    },
    "traffic": {
     "tls": [
@@ -4640,7 +4789,7 @@
       "stack": "conscrypt-platform",
       "proto": "TLS",
       "sni": "firebaseinstallations.googleapis.com",
-      "ip": "172.217.113.4",
+      "ip": "172.217.115.4",
       "port": "443",
       "offered": [
        "x25519",
@@ -4682,7 +4831,7 @@
       "stack": "other",
       "proto": "QUIC",
       "sni": "android.googleapis.com",
-      "ip": "172.217.114.4",
+      "ip": "172.217.119.4",
       "port": "443",
       "offered": [
        "x25519",
@@ -4694,24 +4843,24 @@
       ],
       "selected": "x25519",
       "tls_version": "1.3",
-      "stack_fp": "41da03089bf4",
+      "stack_fp": "034242f8d454",
       "alpn": [
        "h3"
       ],
       "grease": false,
       "n_ciphers": 3,
       "ext_order": [
-       17513,
        27,
-       10,
-       42,
-       16,
-       13,
        57,
        45,
+       13,
        43,
+       16,
        0,
+       42,
+       10,
        51,
+       17513,
        41
       ],
       "pq_offered": false,
@@ -4722,55 +4871,8 @@
      {
       "stack": "other",
       "proto": "TLS",
-      "sni": "hosted-compute-request-orchestrator-prod-iad-01.githubapp.com",
-      "ip": "140.82.114.24",
-      "port": "443",
-      "offered": [
-       "X25519MLKEM768",
-       "SecP256r1MLKEM768",
-       "SecP384r1MLKEM1024",
-       "x25519",
-       "secp256r1",
-       "secp384r1",
-       "secp521r1"
-      ],
-      "key_shares": [
-       "X25519MLKEM768",
-       "x25519"
-      ],
-      "selected": "x25519",
-      "tls_version": "1.3",
-      "stack_fp": "9127dc0490ff",
-      "alpn": [
-       "h2",
-       "http/1.1"
-      ],
-      "grease": false,
-      "n_ciphers": 13,
-      "ext_order": [
-       0,
-       11,
-       65281,
-       23,
-       18,
-       5,
-       10,
-       13,
-       50,
-       16,
-       43,
-       51
-      ],
-      "pq_offered": true,
-      "pq_selected": false,
-      "category": "system",
-      "system": true
-     },
-     {
-      "stack": "other",
-      "proto": "TLS",
-      "sni": "hosted-compute-watchdog-prod-iad-01.githubapp.com",
-      "ip": "140.82.114.24",
+      "sni": "hosted-compute-request-orchestrator-gccus02-02.githubapp.com",
+      "ip": "140.82.113.24",
       "port": "443",
       "offered": [
        "X25519MLKEM768",
@@ -4816,22 +4918,16 @@
     ],
     "other_tcp": [
      {
-      "host": "149.154.167.41",
-      "port": "443",
-      "connections": 4
-     },
-     {
       "host": "149.154.167.51",
       "port": "443",
-      "connections": 8
+      "connections": 12
      }
     ],
     "dns_names": [
      "android.googleapis.com",
-     "firebaseinstallations.googleapis.com",
-     "hosted-compute-request-orchestrator-prod-iad-01.githubapp.com"
+     "hosted-compute-request-orchestrator-gccus02-02.githubapp.com"
     ],
-    "pcap_bytes": 562160
+    "pcap_bytes": 526632
    },
    "summary": {
     "version": "13.5.0",
@@ -4841,7 +4937,7 @@
     "app_tls": 0,
     "app_tls_pq_offered": 0,
     "app_tls_pq_selected": 0,
-    "other_tcp": 2,
+    "other_tcp": 1,
     "third_party_tls": 1,
     "signing_keys": [
      {
@@ -4975,17 +5071,17 @@
     ]
    },
    "run": {
-    "started": "2026-12-31T02:11:17+00:00",
+    "started": "2027-01-01T02:20:25+00:00",
     "emulator_image": "google/sdk_gphone64_x86_64/emu64xa:14/UE1A.230829.050/12077443:userdebug/dev-keys",
     "install": "Performing Streamed Install\nSuccess",
-    "t0": 1798683083.8607419,
+    "t0": 1798770030.507508,
     "launched": true,
     "onboarding": [],
     "foreground": "chat.simplex.app/.MainActivity_default",
     "crashed": false,
-    "t1": 1798683173.8898988,
+    "t1": 1798770120.5332892,
     "seconds": 90,
-    "pcap_bytes": 229015
+    "pcap_bytes": 264208
    },
    "traffic": {
     "tls": [
@@ -4993,7 +5089,7 @@
       "stack": "other",
       "proto": "TLS",
       "sni": "digitalassetlinks.googleapis.com",
-      "ip": "172.217.119.4",
+      "ip": "172.217.113.4",
       "port": "443",
       "offered": [
        "x25519",
@@ -5033,8 +5129,8 @@
      {
       "stack": "other",
       "proto": "TLS",
-      "sni": "hosted-compute-request-orchestrator-prod-iad-01.githubapp.com",
-      "ip": "140.82.114.24",
+      "sni": "hosted-compute-request-orchestrator-gccus02-02.githubapp.com",
+      "ip": "140.82.113.23",
       "port": "443",
       "offered": [
        "X25519MLKEM768",
@@ -5082,7 +5178,7 @@
     "dns_names": [
      "glb-2a3c35-public-internal.githubapp.com"
     ],
-    "pcap_bytes": 229015
+    "pcap_bytes": 264208
    },
    "summary": {
     "version": "7.1.10",
@@ -5287,17 +5383,17 @@
     ]
    },
    "run": {
-    "started": "2026-12-31T02:12:54+00:00",
+    "started": "2027-01-01T02:22:00+00:00",
     "emulator_image": "google/sdk_gphone64_x86_64/emu64xa:14/UE1A.230829.050/12077443:userdebug/dev-keys",
     "install": "Performing Streamed Install\nSuccess",
-    "t0": 1798683178.4004228,
+    "t0": 1798770124.3922398,
     "launched": true,
     "onboarding": [],
     "foreground": "network.loki.messenger/org.thoughtcrime.securesms.onboarding.landing.LandingActivity",
     "crashed": false,
-    "t1": 1798683268.4333367,
+    "t1": 1798770214.4164026,
     "seconds": 90,
-    "pcap_bytes": 219697
+    "pcap_bytes": 218687
    },
    "traffic": {
     "tls": [
@@ -5305,7 +5401,7 @@
       "stack": "other",
       "proto": "QUIC",
       "sni": "android.apis.google.com",
-      "ip": "172.253.139.100",
+      "ip": "192.178.209.139",
       "port": "443",
       "offered": [
        "x25519",
@@ -5317,24 +5413,24 @@
       ],
       "selected": "x25519",
       "tls_version": "1.3",
-      "stack_fp": "38686422dc7e",
+      "stack_fp": "44aeac5cf227",
       "alpn": [
        "h3"
       ],
       "grease": false,
       "n_ciphers": 3,
       "ext_order": [
-       0,
-       10,
-       27,
-       42,
        57,
-       17513,
-       51,
-       16,
-       13,
-       43,
        45,
+       17513,
+       16,
+       27,
+       51,
+       43,
+       13,
+       42,
+       10,
+       0,
        41
       ],
       "pq_offered": false,
@@ -5346,7 +5442,7 @@
       "stack": "conscrypt-platform",
       "proto": "TLS",
       "sni": "firebaseinstallations.googleapis.com",
-      "ip": "172.217.113.4",
+      "ip": "172.217.115.4",
       "port": "443",
       "offered": [
        "x25519",
@@ -5388,7 +5484,7 @@
       "stack": "conscrypt-platform",
       "proto": "TLS",
       "sni": "firebaselogging.googleapis.com",
-      "ip": "172.217.118.4",
+      "ip": "172.217.114.4",
       "port": "443",
       "offered": [
        "x25519",
@@ -5429,8 +5525,8 @@
      {
       "stack": "other",
       "proto": "TLS",
-      "sni": "hosted-compute-request-orchestrator-prod-iad-01.githubapp.com",
-      "ip": "140.82.114.24",
+      "sni": "hosted-compute-request-orchestrator-gccus02-02.githubapp.com",
+      "ip": "140.82.113.24",
       "port": "443",
       "offered": [
        "X25519MLKEM768",
@@ -5476,8 +5572,8 @@
      {
       "stack": "other",
       "proto": "TLS",
-      "sni": "hosted-compute-watchdog-prod-iad-01.githubapp.com",
-      "ip": "140.82.114.24",
+      "sni": "hosted-compute-watchdog-gccus02-02.githubapp.com",
+      "ip": "140.82.114.23",
       "port": "443",
       "offered": [
        "X25519MLKEM768",
@@ -5523,12 +5619,11 @@
     ],
     "other_tcp": [],
     "dns_names": [
-     "android.apis.google.com",
-     "clients.l.google.com",
      "firebaselogging.googleapis.com",
-     "hosted-compute-watchdog-prod-iad-01.githubapp.com"
+     "glb-2a3c35-public-internal.githubapp.com",
+     "hosted-compute-watchdog-gccus02-02.githubapp.com"
     ],
-    "pcap_bytes": 219697
+    "pcap_bytes": 218687
    },
    "summary": {
     "version": "1.33.12",
@@ -5748,17 +5843,17 @@
     ]
    },
    "run": {
-    "started": "2026-12-31T02:14:28+00:00",
+    "started": "2027-01-01T02:23:34+00:00",
     "emulator_image": "google/sdk_gphone64_x86_64/emu64xa:14/UE1A.230829.050/12077443:userdebug/dev-keys",
     "install": "Performing Streamed Install\nSuccess",
-    "t0": 1798683273.3501213,
+    "t0": 1798770218.351075,
     "launched": true,
     "onboarding": [],
     "foreground": "io.element.android.x/.MainActivity",
     "crashed": false,
-    "t1": 1798683363.3791616,
+    "t1": 1798770308.3743727,
     "seconds": 90,
-    "pcap_bytes": 228304
+    "pcap_bytes": 206152
    },
    "traffic": {
     "tls": [
@@ -5766,7 +5861,7 @@
       "stack": "other",
       "proto": "TLS",
       "sni": "digitalassetlinks.googleapis.com",
-      "ip": "172.217.112.4",
+      "ip": "172.217.118.4",
       "port": "443",
       "offered": [
        "x25519",
@@ -5806,8 +5901,55 @@
      {
       "stack": "other",
       "proto": "TLS",
-      "sni": "hosted-compute-request-orchestrator-prod-iad-01.githubapp.com",
-      "ip": "140.82.113.24",
+      "sni": "hosted-compute-request-orchestrator-gccus02-02.githubapp.com",
+      "ip": "140.82.114.24",
+      "port": "443",
+      "offered": [
+       "X25519MLKEM768",
+       "SecP256r1MLKEM768",
+       "SecP384r1MLKEM1024",
+       "x25519",
+       "secp256r1",
+       "secp384r1",
+       "secp521r1"
+      ],
+      "key_shares": [
+       "X25519MLKEM768",
+       "x25519"
+      ],
+      "selected": "x25519",
+      "tls_version": "1.3",
+      "stack_fp": "9127dc0490ff",
+      "alpn": [
+       "h2",
+       "http/1.1"
+      ],
+      "grease": false,
+      "n_ciphers": 13,
+      "ext_order": [
+       0,
+       11,
+       65281,
+       23,
+       18,
+       5,
+       10,
+       13,
+       50,
+       16,
+       43,
+       51
+      ],
+      "pq_offered": true,
+      "pq_selected": false,
+      "category": "system",
+      "system": true
+     },
+     {
+      "stack": "other",
+      "proto": "TLS",
+      "sni": "hosted-compute-watchdog-gccus02-02.githubapp.com",
+      "ip": "140.82.114.24",
       "port": "443",
       "offered": [
        "X25519MLKEM768",
@@ -5854,9 +5996,9 @@
     "other_tcp": [],
     "dns_names": [
      "digitalassetlinks.googleapis.com",
-     "glb-2a3c35-public-internal.githubapp.com"
+     "hosted-compute-request-orchestrator-gccus02-02.githubapp.com"
     ],
-    "pcap_bytes": 228304
+    "pcap_bytes": 206152
    },
    "summary": {
     "version": "26.12.3",
@@ -6098,17 +6240,17 @@
     ]
    },
    "run": {
-    "started": "2026-12-31T02:16:03+00:00",
+    "started": "2027-01-01T02:25:08+00:00",
     "emulator_image": "google/sdk_gphone64_x86_64/emu64xa:14/UE1A.230829.050/12077443:userdebug/dev-keys",
     "install": "Performing Streamed Install\nSuccess",
-    "t0": 1798683368.126577,
+    "t0": 1798770312.1465893,
     "launched": true,
     "onboarding": [],
     "foreground": "com.wire/.android.ui.WireActivity",
     "crashed": false,
-    "t1": 1798683458.1552303,
+    "t1": 1798770402.1736867,
     "seconds": 90,
-    "pcap_bytes": 217635
+    "pcap_bytes": 232407
    },
    "traffic": {
     "tls": [
@@ -6159,7 +6301,7 @@
       "stack": "other",
       "proto": "QUIC",
       "sni": "android.apis.google.com",
-      "ip": "64.233.180.100",
+      "ip": "192.178.209.139",
       "port": "443",
       "offered": [
        "x25519",
@@ -6171,24 +6313,24 @@
       ],
       "selected": "x25519",
       "tls_version": "1.3",
-      "stack_fp": "bab970336c79",
+      "stack_fp": "b731240e66dc",
       "alpn": [
        "h3"
       ],
       "grease": false,
       "n_ciphers": 3,
       "ext_order": [
-       45,
-       17513,
+       57,
+       43,
+       10,
+       42,
        27,
        51,
-       0,
-       43,
-       57,
-       42,
-       10,
        13,
+       45,
        16,
+       0,
+       17513,
        41
       ],
       "pq_offered": false,
@@ -6200,7 +6342,7 @@
       "stack": "conscrypt-platform",
       "proto": "TLS",
       "sni": "firebaseinstallations.googleapis.com",
-      "ip": "172.217.119.4",
+      "ip": "172.217.117.4",
       "port": "443",
       "offered": [
        "x25519",
@@ -6241,8 +6383,8 @@
      {
       "stack": "other",
       "proto": "TLS",
-      "sni": "hosted-compute-request-orchestrator-prod-iad-01.githubapp.com",
-      "ip": "140.82.112.23",
+      "sni": "hosted-compute-request-orchestrator-gccus02-02.githubapp.com",
+      "ip": "140.82.113.23",
       "port": "443",
       "offered": [
        "X25519MLKEM768",
@@ -6289,10 +6431,10 @@
     "other_tcp": [],
     "dns_names": [
      "firebaseinstallations.googleapis.com",
-     "hosted-compute-request-orchestrator-prod-iad-01.githubapp.com",
+     "hosted-compute-request-orchestrator-gccus02-02.githubapp.com",
      "prod-nginz-https.wire.com"
     ],
-    "pcap_bytes": 217635
+    "pcap_bytes": 232407
    },
    "summary": {
     "version": "4.41.0-62100-prod",
@@ -6496,17 +6638,17 @@
     ]
    },
    "run": {
-    "started": "2026-12-31T02:17:38+00:00",
+    "started": "2027-01-01T02:26:42+00:00",
     "emulator_image": "google/sdk_gphone64_x86_64/emu64xa:14/UE1A.230829.050/12077443:userdebug/dev-keys",
     "install": "Performing Streamed Install\nSuccess",
-    "t0": 1798683462.9267356,
+    "t0": 1798770406.153097,
     "launched": true,
     "onboarding": [],
     "foreground": "ch.threema.app.libre/ch.threema.app.activities.EnterSerialActivity",
     "crashed": false,
-    "t1": 1798683552.955508,
+    "t1": 1798770496.1779504,
     "seconds": 90,
-    "pcap_bytes": 191471
+    "pcap_bytes": 237997
    },
    "traffic": {
     "tls": [
@@ -6514,7 +6656,7 @@
       "stack": "other",
       "proto": "TLS",
       "sni": "digitalassetlinks.googleapis.com",
-      "ip": "172.217.112.4",
+      "ip": "172.217.118.4",
       "port": "443",
       "offered": [
        "x25519",
@@ -6554,8 +6696,8 @@
      {
       "stack": "other",
       "proto": "TLS",
-      "sni": "hosted-compute-request-orchestrator-prod-iad-01.githubapp.com",
-      "ip": "140.82.112.23",
+      "sni": "hosted-compute-request-orchestrator-gccus02-02.githubapp.com",
+      "ip": "140.82.113.24",
       "port": "443",
       "offered": [
        "X25519MLKEM768",
@@ -6597,13 +6739,147 @@
       "pq_selected": false,
       "category": "system",
       "system": true
+     },
+     {
+      "stack": "other",
+      "proto": "TLS",
+      "sni": "hosted-compute-watchdog-gccus02-02.githubapp.com",
+      "ip": "140.82.112.24",
+      "port": "443",
+      "offered": [
+       "X25519MLKEM768",
+       "SecP256r1MLKEM768",
+       "SecP384r1MLKEM1024",
+       "x25519",
+       "secp256r1",
+       "secp384r1",
+       "secp521r1"
+      ],
+      "key_shares": [
+       "X25519MLKEM768",
+       "x25519"
+      ],
+      "selected": "x25519",
+      "tls_version": "1.3",
+      "stack_fp": "9127dc0490ff",
+      "alpn": [
+       "h2",
+       "http/1.1"
+      ],
+      "grease": false,
+      "n_ciphers": 13,
+      "ext_order": [
+       0,
+       11,
+       65281,
+       23,
+       18,
+       5,
+       10,
+       13,
+       50,
+       16,
+       43,
+       51
+      ],
+      "pq_offered": true,
+      "pq_selected": false,
+      "category": "system",
+      "system": true
+     },
+     {
+      "stack": "conscrypt-platform",
+      "proto": "TLS",
+      "sni": "www.google.com",
+      "ip": "142.251.151.119",
+      "port": "443",
+      "offered": [
+       "x25519",
+       "secp256r1",
+       "secp384r1"
+      ],
+      "key_shares": [
+       "x25519"
+      ],
+      "selected": "x25519",
+      "tls_version": "1.3",
+      "stack_fp": "bdb5083057c6",
+      "alpn": [
+       "http/1.1"
+      ],
+      "grease": false,
+      "n_ciphers": 17,
+      "ext_order": [
+       0,
+       23,
+       65281,
+       10,
+       11,
+       35,
+       16,
+       5,
+       13,
+       51,
+       45,
+       43,
+       41
+      ],
+      "pq_offered": false,
+      "pq_selected": false,
+      "category": "system",
+      "system": true
+     },
+     {
+      "stack": "other",
+      "proto": "QUIC",
+      "sni": "www.google.com",
+      "ip": "142.251.150.119",
+      "port": "443",
+      "offered": [
+       "x25519",
+       "secp256r1",
+       "secp384r1"
+      ],
+      "key_shares": [
+       "x25519"
+      ],
+      "selected": "x25519",
+      "tls_version": "1.3",
+      "stack_fp": "0095b39c209a",
+      "alpn": [
+       "h3"
+      ],
+      "grease": false,
+      "n_ciphers": 3,
+      "ext_order": [
+       17513,
+       27,
+       16,
+       0,
+       43,
+       10,
+       51,
+       42,
+       45,
+       57,
+       13,
+       41
+      ],
+      "pq_offered": false,
+      "pq_selected": false,
+      "category": "system",
+      "system": true
      }
     ],
     "other_tcp": [],
     "dns_names": [
-     "glb-2a3c35-public-internal.githubapp.com"
+     "connectivitycheck.gstatic.com",
+     "digitalassetlinks.googleapis.com",
+     "hosted-compute-request-orchestrator-gccus02-02.githubapp.com",
+     "hosted-compute-watchdog-gccus02-02.githubapp.com",
+     "www.google.com"
     ],
-    "pcap_bytes": 191471
+    "pcap_bytes": 237997
    },
    "summary": {
     "version": "6.5.3l",
@@ -6779,72 +7055,25 @@
     ]
    },
    "run": {
-    "started": "2026-12-31T02:19:13+00:00",
+    "started": "2027-01-01T02:28:16+00:00",
     "emulator_image": "google/sdk_gphone64_x86_64/emu64xa:14/UE1A.230829.050/12077443:userdebug/dev-keys",
     "install": "Performing Streamed Install\nSuccess",
-    "t0": 1798683556.9174266,
+    "t0": 1798770499.5704596,
     "launched": true,
     "onboarding": [],
     "foreground": "org.briarproject.briar.android/.account.SetupActivity",
     "crashed": false,
-    "t1": 1798683646.9490292,
+    "t1": 1798770589.5930195,
     "seconds": 90,
-    "pcap_bytes": 5628439
+    "pcap_bytes": 5731033
    },
    "traffic": {
     "tls": [
      {
       "stack": "other",
       "proto": "TLS",
-      "sni": "hosted-compute-request-orchestrator-prod-iad-01.githubapp.com",
-      "ip": "140.82.113.24",
-      "port": "443",
-      "offered": [
-       "X25519MLKEM768",
-       "SecP256r1MLKEM768",
-       "SecP384r1MLKEM1024",
-       "x25519",
-       "secp256r1",
-       "secp384r1",
-       "secp521r1"
-      ],
-      "key_shares": [
-       "X25519MLKEM768",
-       "x25519"
-      ],
-      "selected": "x25519",
-      "tls_version": "1.3",
-      "stack_fp": "9127dc0490ff",
-      "alpn": [
-       "h2",
-       "http/1.1"
-      ],
-      "grease": false,
-      "n_ciphers": 13,
-      "ext_order": [
-       0,
-       11,
-       65281,
-       23,
-       18,
-       5,
-       10,
-       13,
-       50,
-       16,
-       43,
-       51
-      ],
-      "pq_offered": true,
-      "pq_selected": false,
-      "category": "system",
-      "system": true
-     },
-     {
-      "stack": "other",
-      "proto": "TLS",
-      "sni": "hosted-compute-watchdog-prod-iad-01.githubapp.com",
-      "ip": "140.82.112.23",
+      "sni": "hosted-compute-request-orchestrator-gccus02-02.githubapp.com",
+      "ip": "140.82.114.24",
       "port": "443",
       "offered": [
        "X25519MLKEM768",
@@ -6891,7 +7120,7 @@
       "stack": "other",
       "proto": "TLS",
       "sni": "www.gstatic.com",
-      "ip": "142.251.157.120",
+      "ip": "142.251.153.120",
       "port": "443",
       "offered": [
        "x25519",
@@ -6928,11 +7157,10 @@
     ],
     "other_tcp": [],
     "dns_names": [
-     "hosted-compute-request-orchestrator-prod-iad-01.githubapp.com",
-     "hosted-compute-watchdog-prod-iad-01.githubapp.com",
+     "hosted-compute-request-orchestrator-gccus02-02.githubapp.com",
      "www.gstatic.com"
     ],
-    "pcap_bytes": 5628439
+    "pcap_bytes": 5731033
    },
    "summary": {
     "version": "1.5.24",
@@ -7239,7 +7467,7 @@
    "p256_ca": false,
    "root_found": true
   },
-  "scontent-iad6-1.xx.fbcdn.net:443": {
+  "scontent-dfw6-1.xx.fbcdn.net:443": {
    "leaf_key": "EC P-256",
    "leaf_issuer": "C=US, O=DigiCert Inc, CN=DigiCert Global G2 TLS RSA SHA256 2020 CA1",
    "chain": [
@@ -7256,7 +7484,7 @@
    "p256_ca": false,
    "root_found": true
   },
-  "scontent-lga3-2.xx.fbcdn.net:443": {
+  "scontent-ord5-2.xx.fbcdn.net:443": {
    "leaf_key": "EC P-256",
    "leaf_issuer": "C=US, O=DigiCert Inc, CN=DigiCert Global G2 TLS RSA SHA256 2020 CA1",
    "chain": [
@@ -7273,7 +7501,7 @@
    "p256_ca": false,
    "root_found": true
   },
-  "static-iad6-1.xx.fbcdn.net:443": {
+  "static-ord5-2.xx.fbcdn.net:443": {
    "leaf_key": "EC P-256",
    "leaf_issuer": "C=US, O=DigiCert Inc, CN=DigiCert Global G2 TLS RSA SHA256 2020 CA1",
    "chain": [
